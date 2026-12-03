@@ -1,0 +1,114 @@
+#version 450
+// Linux Auto SR - Coalesced Tile-Per-LR-Cell Fused 5-Tap Catmull-Rom + UINT8 DepthToSpace(r_up)
+// Optimization over per-HR-pixel shader:
+//   Each thread owns ONE LR cell (lr_x, lr_y) and writes its r_up x r_up HR output tile.
+//   Therefore all 16 threads in a wave row share the EXACT same (sy, sx) channel plane at
+//   consecutive byte addresses (lr_x, lr_x+1, ..., lr_x+15) -> 100% L1/L2 coalesced reads
+//   from VK_EXT_external_memory_host system RAM, zero integer div/mod!
+
+layout(local_size_x = 16, local_size_y = 16, local_size_z = 1) in;
+
+layout(set = 0, binding = 0) uniform sampler2D u_src_lr;
+layout(std430, set = 0, binding = 1) readonly buffer NpuOutputU32 {
+    uint data[];
+} u_npu_out;
+layout(set = 0, binding = 2, rgba8) uniform writeonly image2D u_dst_hr;
+
+layout(push_constant) uniform PushConsts {
+    uint dst_w;         // 1920
+    uint dst_h;         // 1080
+    uint lr_w;          // 640 (720p), 480 (540p), 320 (900p-direct)
+    uint lr_h;          // 360 (720p), 270 (540p), 180 (900p-direct)
+    uint r_up;          // 3 (720p), 4 (540p), 6 (900p-direct)
+    uint luma_only;     // 0 = RGB, 1 = Y-only residual
+    float out_scale;    // output dequant scale
+    float out_zp;       // output dequant zero_point
+    float res_gain;     // 1.0 normal, 0.0 bicubic bypass
+    float inv_src_w;    // 1.0 / src_w
+    float inv_src_h;    // 1.0 / src_h
+    uint src_w;
+    uint src_h;
+} pc;
+
+vec3 sample_catmull_rom_5tap(vec2 uv) {
+    vec2 tex_size = vec2(float(pc.src_w), float(pc.src_h));
+    vec2 inv_size = vec2(pc.inv_src_w, pc.inv_src_h);
+    vec2 sample_pos = uv * tex_size;
+    vec2 tc1 = floor(sample_pos - 0.5) + 0.5;
+    vec2 f = sample_pos - tc1;
+    vec2 f2 = f * f;
+    vec2 f3 = f2 * f;
+
+    vec2 w0 = f2 - 0.5 * (f3 + f);
+    vec2 w1 = 1.5 * f3 - 2.5 * f2 + 1.0;
+    vec2 w3 = 0.5 * (f3 - f2);
+    vec2 w2 = 1.0 - w0 - w1 - w3;
+
+    vec2 w12 = w1 + w2;
+    vec2 tc0 = (tc1 - 1.0) * inv_size;
+    vec2 tc3 = (tc1 + 2.0) * inv_size;
+    vec2 tc12 = (tc1 + w2 / w12) * inv_size;
+
+    vec3 result = vec3(0.0);
+    float w_sum = 0.0;
+
+    float wt = w12.x * w0.y;
+    result += textureLod(u_src_lr, vec2(tc12.x, tc0.y), 0.0).rgb * wt; w_sum += wt;
+    wt = w0.x * w12.y;
+    result += textureLod(u_src_lr, vec2(tc0.x, tc12.y), 0.0).rgb * wt; w_sum += wt;
+    wt = w12.x * w12.y;
+    result += textureLod(u_src_lr, vec2(tc12.x, tc12.y), 0.0).rgb * wt; w_sum += wt;
+    wt = w3.x * w12.y;
+    result += textureLod(u_src_lr, vec2(tc3.x, tc12.y), 0.0).rgb * wt; w_sum += wt;
+    wt = w12.x * w3.y;
+    result += textureLod(u_src_lr, vec2(tc12.x, tc3.y), 0.0).rgb * wt; w_sum += wt;
+
+    return clamp(result / w_sum, 0.0, 1.0);
+}
+
+float read_u8_dequant(uint byte_idx) {
+    uint word = u_npu_out.data[byte_idx >> 2];
+    uint byte_val = (word >> ((byte_idx & 3u) * 8u)) & 0xFFu;
+    return (float(byte_val) - pc.out_zp) * pc.out_scale;
+}
+
+void main() {
+    uint lr_x = gl_GlobalInvocationID.x;
+    uint lr_y = gl_GlobalInvocationID.y;
+    if (lr_x >= pc.lr_w || lr_y >= pc.lr_h) return;
+
+    uint r = pc.r_up;
+    uint r2 = r * r;
+    uint plane_bytes = pc.lr_w * pc.lr_h;
+    uint spatial_off = lr_y * pc.lr_w + lr_x;
+    vec2 inv_dst = vec2(1.0 / float(pc.dst_w), 1.0 / float(pc.dst_h));
+
+    uint base_x = lr_x * r;
+    uint base_y = lr_y * r;
+
+    for (uint sy = 0u; sy < r; ++sy) {
+        uint hy = base_y + sy;
+        for (uint sx = 0u; sx < r; ++sx) {
+            uint hx = base_x + sx;
+            vec2 uv = (vec2(float(hx), float(hy)) + 0.5) * inv_dst;
+            vec3 base = sample_catmull_rom_5tap(uv);
+
+            vec3 out_rgb = base;
+            if (pc.res_gain != 0.0) {
+                uint sub = sy * r + sx;
+                vec3 res;
+                if (pc.luma_only == 0u) {
+                    res = vec3(
+                        read_u8_dequant((0u * r2 + sub) * plane_bytes + spatial_off),
+                        read_u8_dequant((1u * r2 + sub) * plane_bytes + spatial_off),
+                        read_u8_dequant((2u * r2 + sub) * plane_bytes + spatial_off)
+                    );
+                } else {
+                    res = vec3(read_u8_dequant(sub * plane_bytes + spatial_off));
+                }
+                out_rgb = clamp(base + pc.res_gain * res, 0.0, 1.0);
+            }
+            imageStore(u_dst_hr, ivec2(hx, hy), vec4(out_rgb, 1.0));
+        }
+    }
+}

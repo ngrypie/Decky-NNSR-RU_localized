@@ -1,0 +1,6 @@
+=== Linux Auto SR Buffer Transfer & Sync Benchmark ===
+Payload sizes: S2D-720p INT8=3.6864 MB, 1080p INT8 Residual=8.2944 MB, Total Roundtrip=11.9808 MB (100 iters)
+[Host RAM memcpy roundtrip] mean=0.173 ms | p50=0.168 ms | p99=0.234 ms | BW=64.610 GB/s
+[amdxdna probe] /dev/accel/accel0: NOT PRESENT (workstation / no NPU)
+[Vulkan] Device 0: llvmpipe (LLVM 20.1.2, 256 bits) (API 1.4)
+[Vulkan] VK_KHR_external_memory_fd=YES | VK_EXT_external_memory_dma_buf=YES

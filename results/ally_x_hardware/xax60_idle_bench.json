@@ -1,0 +1,11 @@
+{
+  "model": "s2d_xax60_rgb_720p_pureconv_xint8_u8io.onnx",
+  "vitisai_ep_active": true,
+  "compile_load_sec": 2.95018,
+  "iters": 100,
+  "mean_ms": 6.69578,
+  "p50_ms": 6.69454,
+  "p95_ms": 6.73496,
+  "p99_ms": 6.75718,
+  "sustained_fps": 149.348
+}

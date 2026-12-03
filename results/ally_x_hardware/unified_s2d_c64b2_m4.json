@@ -1,0 +1,83 @@
+{
+  "model": "s2d_c64b2_m4_pureconv_xint8_u8io.onnx",
+  "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+  "vitisai_ep_active": true,
+  "zero_copy_mechanism": "VK_EXT_external_memory_host (posix_memalign 4KB UINT8 ring)",
+  "src_resolution": [
+    1280,
+    720
+  ],
+  "dst_resolution": [
+    1920,
+    1080
+  ],
+  "r_down": 2,
+  "r_up": 3,
+  "in_inv_scale": 128,
+  "in_zp": 128,
+  "out_scale": 0.001953125,
+  "out_zp": 128,
+  "res_gain": 1.0,
+  "rcas_sharpness": 0.0,
+  "motion_gate_mode": 0,
+  "wg_size": 16,
+  "npu_in_bytes": 2764800,
+  "npu_out_bytes": 6220800,
+  "compile_load_sec": 2.3403,
+  "iters": 150,
+  "sync_0delay": {
+    "gpu_pre_u8_us": {
+      "mean": 207.0761,
+      "p50": 213.8062,
+      "p95": 221.9417,
+      "p99": 231.4798
+    },
+    "xdna2_npu_ms": {
+      "mean": 4.6365,
+      "p50": 4.6321,
+      "p95": 4.6924,
+      "p99": 4.7161
+    },
+    "gpu_comp_u8_d2s_us": {
+      "mean": 509.336,
+      "p50": 509.3678,
+      "p95": 511.6121,
+      "p99": 513.0548
+    },
+    "gpu_total_ms_p50": 0.7232,
+    "e2e_ms": {
+      "mean": 5.9004,
+      "p50": 5.8107,
+      "p95": 5.915,
+      "p99": 6.0038
+    },
+    "sustained_fps": 169.4804
+  },
+  "async_3slot": {
+    "gpu_combined_us": {
+      "mean": 872.9867,
+      "p50": 889.7706,
+      "p95": 918.3449,
+      "p99": 935.9383
+    },
+    "gpu_budget_pct_at_60fps": 5.3386,
+    "xdna2_npu_ms": {
+      "mean": 4.8662,
+      "p50": 4.8619,
+      "p95": 4.9143,
+      "p99": 4.9549
+    },
+    "frame_ms": {
+      "mean": 4.8835,
+      "p50": 4.8806,
+      "p95": 4.9381,
+      "p99": 4.992
+    },
+    "sustained_fps": 204.7731
+  },
+  "verify_non128": 2758128,
+  "verify_lines": [
+    "[QUANT] loaded /home/user/Linux-Auto-SR/repo/deployment/onnx/npu_u8io/s2d_c64b2_m4_pureconv_xint8_u8io.io_quant.json | in_inv_scale=128 in_zp=128 out_scale=0.001953125 out_zp=128",
+    "[VERIFY slot=0] in_u8(min=128 max=255 mean=168.65 non128=2758128/2764800) | out_u8(min=0 max=255 mean=128.98 non128=2117101/6220800)"
+  ]
+}

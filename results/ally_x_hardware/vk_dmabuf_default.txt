@@ -1,0 +1,9 @@
+=== Linux Auto SR Buffer Transfer & Sync Benchmark ===
+Payload sizes: S2D-720p INT8=3.6864 MB, 1080p INT8 Residual=8.2944 MB, Total Roundtrip=11.9808 MB (300 iters)
+[Host RAM memcpy roundtrip] mean=0.539 ms | p50=0.539 ms | p99=0.581 ms | BW=20.700 GB/s
+[amdxdna probe] /dev/accel/accel0: OPENED (XDNA device present)
+[Vulkan] Device 0: AMD Ryzen AI Z2 Extreme (RADV GFX1150) (API 1.4)
+[Vulkan] VK_KHR_external_memory_fd=YES | VK_EXT_external_memory_dma_buf=YES
+[Vulkan GPU<->Staging Sync Roundtrip] mean=0.272 ms | p50=0.271 ms | p99=0.298 ms | BW=41.016 GB/s
+[DMA-BUF Export] vkGetMemoryFdKHR SUCCEEDED (fd=11)
+[amdxdna PRIME Zero-Copy Import] drmPrimeFDToHandle ret=0 handle=1

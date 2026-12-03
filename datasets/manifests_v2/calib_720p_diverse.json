@@ -1,0 +1,326 @@
+{
+  "count": 64,
+  "ratio_3d": 0.921875,
+  "items": [
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_000_kim_00.png",
+      "domain": "3d_aaa",
+      "tag": "kim_00"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_001_kim_01.png",
+      "domain": "3d_aaa",
+      "tag": "kim_01"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_002_kim_02.png",
+      "domain": "3d_aaa",
+      "tag": "kim_02"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_003_kim_03.png",
+      "domain": "3d_aaa",
+      "tag": "kim_03"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_004_kim_04.png",
+      "domain": "3d_aaa",
+      "tag": "kim_04"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_005_kim_05.png",
+      "domain": "3d_aaa",
+      "tag": "kim_05"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_006_kim_06.png",
+      "domain": "3d_aaa",
+      "tag": "kim_06"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_007_kim_07.png",
+      "domain": "3d_aaa",
+      "tag": "kim_07"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_008_kim_08.png",
+      "domain": "3d_aaa",
+      "tag": "kim_08"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_009_kim_09.png",
+      "domain": "3d_aaa",
+      "tag": "kim_09"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_010_kim_10.png",
+      "domain": "3d_aaa",
+      "tag": "kim_10"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_011_kim_11.png",
+      "domain": "3d_aaa",
+      "tag": "kim_11"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_012_kim_12.png",
+      "domain": "3d_aaa",
+      "tag": "kim_12"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_013_kim_13.png",
+      "domain": "3d_aaa",
+      "tag": "kim_13"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_014_kim_14.png",
+      "domain": "3d_aaa",
+      "tag": "kim_14"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_015_kim_15.png",
+      "domain": "3d_aaa",
+      "tag": "kim_15"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_016_kim_16.png",
+      "domain": "3d_aaa",
+      "tag": "kim_16"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_017_kim_17.png",
+      "domain": "3d_aaa",
+      "tag": "kim_17"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_018_kim_18.png",
+      "domain": "3d_aaa",
+      "tag": "kim_18"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_019_kim_19.png",
+      "domain": "3d_aaa",
+      "tag": "kim_19"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_020_kim_20.png",
+      "domain": "3d_aaa",
+      "tag": "kim_20"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_021_kim_21.png",
+      "domain": "3d_aaa",
+      "tag": "kim_21"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_022_kim_22.png",
+      "domain": "3d_aaa",
+      "tag": "kim_22"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_023_kim_23.png",
+      "domain": "3d_aaa",
+      "tag": "kim_23"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_024_kim_24.png",
+      "domain": "3d_aaa",
+      "tag": "kim_24"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_025_kim_25.png",
+      "domain": "3d_aaa",
+      "tag": "kim_25"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_026_kim_26.png",
+      "domain": "3d_aaa",
+      "tag": "kim_26"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_027_kim_27.png",
+      "domain": "3d_aaa",
+      "tag": "kim_27"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_028_kim_28.png",
+      "domain": "3d_aaa",
+      "tag": "kim_28"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_029_kim_29.png",
+      "domain": "3d_aaa",
+      "tag": "kim_29"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_030_srgd_00.png",
+      "domain": "3d_ue5",
+      "tag": "srgd_00"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_031_srgd_01.png",
+      "domain": "3d_ue5",
+      "tag": "srgd_01"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_032_srgd_02.png",
+      "domain": "3d_ue5",
+      "tag": "srgd_02"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_033_srgd_03.png",
+      "domain": "3d_ue5",
+      "tag": "srgd_03"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_034_srgd_04.png",
+      "domain": "3d_ue5",
+      "tag": "srgd_04"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_035_srgd_05.png",
+      "domain": "3d_ue5",
+      "tag": "srgd_05"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_036_srgd_06.png",
+      "domain": "3d_ue5",
+      "tag": "srgd_06"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_037_srgd_07.png",
+      "domain": "3d_ue5",
+      "tag": "srgd_07"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_038_srgd_08.png",
+      "domain": "3d_ue5",
+      "tag": "srgd_08"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_039_srgd_09.png",
+      "domain": "3d_ue5",
+      "tag": "srgd_09"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_040_srgd_10.png",
+      "domain": "3d_ue5",
+      "tag": "srgd_10"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_041_srgd_11.png",
+      "domain": "3d_ue5",
+      "tag": "srgd_11"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_042_gameir_00.png",
+      "domain": "3d_gameir",
+      "tag": "gameir_00"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_043_gameir_01.png",
+      "domain": "3d_gameir",
+      "tag": "gameir_01"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_044_gameir_02.png",
+      "domain": "3d_gameir",
+      "tag": "gameir_02"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_045_gameir_03.png",
+      "domain": "3d_gameir",
+      "tag": "gameir_03"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_046_gameir_04.png",
+      "domain": "3d_gameir",
+      "tag": "gameir_04"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_047_gameir_05.png",
+      "domain": "3d_gameir",
+      "tag": "gameir_05"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_048_gameir_06.png",
+      "domain": "3d_gameir",
+      "tag": "gameir_06"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_049_gameir_07.png",
+      "domain": "3d_gameir",
+      "tag": "gameir_07"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_050_gameir_08.png",
+      "domain": "3d_gameir",
+      "tag": "gameir_08"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_051_gameir_09.png",
+      "domain": "3d_gameir",
+      "tag": "gameir_09"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_052_gameir_10.png",
+      "domain": "3d_gameir",
+      "tag": "gameir_10"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_053_gameir_11.png",
+      "domain": "3d_gameir",
+      "tag": "gameir_11"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_054_hud_00.png",
+      "domain": "3d_hud",
+      "tag": "hud_00"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_055_hud_01.png",
+      "domain": "3d_hud",
+      "tag": "hud_01"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_056_hud_02.png",
+      "domain": "3d_hud",
+      "tag": "hud_02"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_057_hud_03.png",
+      "domain": "3d_hud",
+      "tag": "hud_03"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_058_hud_04.png",
+      "domain": "3d_hud",
+      "tag": "hud_04"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_059_rpg_00.png",
+      "domain": "2d_rpg",
+      "tag": "rpg_00"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_060_rpg_01.png",
+      "domain": "2d_rpg",
+      "tag": "rpg_01"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_061_rpg_02.png",
+      "domain": "2d_rpg",
+      "tag": "rpg_02"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_062_rpg_03.png",
+      "domain": "2d_rpg",
+      "tag": "rpg_03"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_063_rpg_04.png",
+      "domain": "2d_rpg",
+      "tag": "rpg_04"
+    }
+  ]
+}

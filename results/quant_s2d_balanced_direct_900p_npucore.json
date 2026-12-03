@@ -1,0 +1,18 @@
+{
+  "fp32_onnx": "/mnt/d/Bazzite-NPU/deployment/onnx/s2d_balanced_direct_900p_npucore_fp32.onnx",
+  "quant_onnx": "/mnt/d/Bazzite-NPU/deployment/onnx/s2d_balanced_direct_900p_npucore_xint8.onnx",
+  "preset": "XINT8",
+  "scale": "900p",
+  "r_down": 5,
+  "luma_only": false,
+  "fp32_kb": 850.81,
+  "quant_kb": 235.36,
+  "golden_3d_fp32_psnr": 42.3019,
+  "golden_3d_xint8_psnr": 42.3131,
+  "golden_3d_delta_db": 0.0112,
+  "golden_3d_res_mae_255": 0.0369,
+  "golden_2d_fp32_psnr": 26.0882,
+  "golden_2d_xint8_psnr": 26.1651,
+  "golden_2d_delta_db": 0.0769,
+  "golden_2d_res_mae_255": 0.145
+}

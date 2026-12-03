@@ -1,0 +1,41 @@
+{
+  "run_name": "s2d_nano_rgb_540p",
+  "model": "s2d_autosr_nano_rgb",
+  "scale": "540p",
+  "loss_mode": "full",
+  "steps": 4500,
+  "batch_size": 24,
+  "lr": 0.0012,
+  "amp": "bf16",
+  "seed": 42,
+  "device": "AMD Radeon RX 9070 XT",
+  "complexity": {
+    "input_shape": [
+      1,
+      3,
+      540,
+      960
+    ],
+    "output_shape": [
+      1,
+      3,
+      1080,
+      1920
+    ],
+    "params": 72848,
+    "params_k": 72.85,
+    "gmacs": 9.406,
+    "gops": 18.812,
+    "peak_act_mb_int8": 5.933,
+    "peak_act_mb_fp16": 11.865,
+    "untiled_dram_rw_mb_int8": 62.79,
+    "tile_8x8_pingpong_kb_int8": 222.0,
+    "fits_single_512kb_memtile": true,
+    "theo_50tops_floor_ms": 0.376,
+    "op_counts": {
+      "Conv2d": 8,
+      "ReLU": 7
+    },
+    "num_conv_layers": 8
+  }
+}

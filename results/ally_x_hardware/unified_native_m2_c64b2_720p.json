@@ -1,0 +1,29 @@
+{
+  "model": "s2d_c64b2_r025_m2_pureconv_xint8_u8io.onnx",
+  "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+  "vitisai_ep_active": true,
+  "zero_copy_mechanism": "VK_EXT_external_memory_host (posix_memalign 4KB UINT8 ring)",
+  "src_resolution": [1280, 720],
+  "dst_resolution": [1920, 1080],
+  "r_down": 2, "r_up": 3,
+  "in_inv_scale": 128, "in_zp": 128, "out_scale": 0.001953125, "out_zp": 128,
+  "res_gain": 1.0000, "rcas_sharpness": 0.0000, "motion_gate_mode": 0, "wg_size": 16,
+  "npu_in_bytes": 2764800, "npu_out_bytes": 6220800,
+  "compile_load_sec": 2.2922,
+  "iters": 150,
+  "sync_0delay": {
+    "gpu_pre_u8_us": {"mean": 207.4635, "p50": 214.7280, "p95": 220.3386, "p99": 224.0657},
+    "xdna2_npu_ms": {"mean": 4.6363, "p50": 4.6221, "p95": 4.7386, "p99": 4.8101},
+    "gpu_comp_u8_d2s_us": {"mean": 510.2532, "p50": 509.9689, "p95": 512.7342, "p99": 523.4345},
+    "gpu_total_ms_p50": 0.7247,
+    "e2e_ms": {"mean": 5.9153, "p50": 5.7918, "p95": 6.0623, "p99": 6.8232},
+    "sustained_fps": 169.0517
+  },
+  "async_3slot": {
+    "gpu_combined_us": {"mean": 861.1653, "p50": 868.3298, "p95": 956.0164, "p99": 1008.0754},
+    "gpu_budget_pct_at_60fps": 5.2100,
+    "xdna2_npu_ms": {"mean": 4.8643, "p50": 4.8611, "p95": 4.9231, "p99": 4.9873},
+    "frame_ms": {"mean": 4.8805, "p50": 4.8766, "p95": 4.9455, "p99": 5.0057},
+    "sustained_fps": 204.8963
+  }
+}

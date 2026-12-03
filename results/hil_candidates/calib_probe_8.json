@@ -1,0 +1,46 @@
+{
+  "count": 64,
+  "ratio_3d": 0.921875,
+  "items": [
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_000_kim_00.png",
+      "domain": "3d_aaa",
+      "tag": "kim_00"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_009_kim_09.png",
+      "domain": "3d_aaa",
+      "tag": "kim_09"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_018_kim_18.png",
+      "domain": "3d_aaa",
+      "tag": "kim_18"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_027_kim_27.png",
+      "domain": "3d_aaa",
+      "tag": "kim_27"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_036_srgd_06.png",
+      "domain": "3d_ue5",
+      "tag": "srgd_06"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_045_gameir_03.png",
+      "domain": "3d_gameir",
+      "tag": "gameir_03"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_054_hud_00.png",
+      "domain": "3d_hud",
+      "tag": "hud_00"
+    },
+    {
+      "lr_720p": "/mnt/d/Bazzite-NPU/datasets/calib_720p_v2/calib_063_rpg_04.png",
+      "domain": "2d_rpg",
+      "tag": "rpg_04"
+    }
+  ]
+}

@@ -1,0 +1,1129 @@
+[
+  {
+    "file": "s2d_balanced_direct_900p_npucore_fp32.onnx",
+    "size_kb": 850.81,
+    "opset": [
+      17
+    ],
+    "inputs": {
+      "s2d_input": [
+        1,
+        75,
+        180,
+        320
+      ]
+    },
+    "outputs": {
+      "hr_residual": [
+        1,
+        3,
+        1080,
+        1920
+      ]
+    },
+    "static_shapes": true,
+    "total_nodes": 23,
+    "op_histogram": {
+      "Conv": 10,
+      "Relu": 9,
+      "DepthToSpace": 1,
+      "Constant": 2,
+      "Clip": 1
+    },
+    "unsupported_ops": [],
+    "caution_ops": [],
+    "num_convs": 10,
+    "unaligned_internal_convs": 0,
+    "max_8x8_tile_l2_kb_int8": 241.3,
+    "fits_512kb_memtile_l2": true,
+    "xdna2_static_graph_ready": true
+  },
+  {
+    "file": "s2d_balanced_direct_900p_npucore_xint8.onnx",
+    "size_kb": 235.36,
+    "opset": [
+      17,
+      5,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "inputs": {
+      "s2d_input": [
+        1,
+        75,
+        180,
+        320
+      ]
+    },
+    "outputs": {
+      "hr_residual": [
+        1,
+        3,
+        1080,
+        1920
+      ]
+    },
+    "static_shapes": true,
+    "total_nodes": 67,
+    "op_histogram": {
+      "DequantizeLinear": 33,
+      "QuantizeLinear": 13,
+      "Conv": 10,
+      "Relu": 9,
+      "DepthToSpace": 1,
+      "Clip": 1
+    },
+    "unsupported_ops": [],
+    "caution_ops": [],
+    "num_convs": 10,
+    "unaligned_internal_convs": 0,
+    "max_8x8_tile_l2_kb_int8": 241.3,
+    "fits_512kb_memtile_l2": true,
+    "xdna2_static_graph_ready": true
+  },
+  {
+    "file": "s2d_balanced_hybrid_900p_npucore_fp32.onnx",
+    "size_kb": 694.66,
+    "opset": [
+      17
+    ],
+    "inputs": {
+      "s2d_input": [
+        1,
+        12,
+        450,
+        800
+      ]
+    },
+    "outputs": {
+      "hr_residual": [
+        1,
+        3,
+        900,
+        1600
+      ]
+    },
+    "static_shapes": true,
+    "total_nodes": 23,
+    "op_histogram": {
+      "Conv": 10,
+      "Relu": 9,
+      "DepthToSpace": 1,
+      "Constant": 2,
+      "Clip": 1
+    },
+    "unsupported_ops": [],
+    "caution_ops": [],
+    "num_convs": 10,
+    "unaligned_internal_convs": 1,
+    "max_8x8_tile_l2_kb_int8": 585.0,
+    "fits_512kb_memtile_l2": false,
+    "xdna2_static_graph_ready": true
+  },
+  {
+    "file": "s2d_balanced_hybrid_900p_npucore_xint8.onnx",
+    "size_kb": 196.45,
+    "opset": [
+      17,
+      5,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "inputs": {
+      "s2d_input": [
+        1,
+        12,
+        450,
+        800
+      ]
+    },
+    "outputs": {
+      "hr_residual": [
+        1,
+        3,
+        900,
+        1600
+      ]
+    },
+    "static_shapes": true,
+    "total_nodes": 67,
+    "op_histogram": {
+      "DequantizeLinear": 33,
+      "QuantizeLinear": 13,
+      "Conv": 10,
+      "Relu": 9,
+      "DepthToSpace": 1,
+      "Clip": 1
+    },
+    "unsupported_ops": [],
+    "caution_ops": [],
+    "num_convs": 10,
+    "unaligned_internal_convs": 1,
+    "max_8x8_tile_l2_kb_int8": 585.0,
+    "fits_512kb_memtile_l2": false,
+    "xdna2_static_graph_ready": true
+  },
+  {
+    "file": "s2d_balanced_rgb_540p_npucore_fp32.onnx",
+    "size_kb": 755.55,
+    "opset": [
+      17
+    ],
+    "inputs": {
+      "s2d_input": [
+        1,
+        12,
+        270,
+        480
+      ]
+    },
+    "outputs": {
+      "hr_residual": [
+        1,
+        3,
+        1080,
+        1920
+      ]
+    },
+    "static_shapes": true,
+    "total_nodes": 23,
+    "op_histogram": {
+      "Conv": 10,
+      "Relu": 9,
+      "DepthToSpace": 1,
+      "Constant": 2,
+      "Clip": 1
+    },
+    "unsupported_ops": [],
+    "caution_ops": [],
+    "num_convs": 10,
+    "unaligned_internal_convs": 0,
+    "max_8x8_tile_l2_kb_int8": 222.0,
+    "fits_512kb_memtile_l2": true,
+    "xdna2_static_graph_ready": true
+  },
+  {
+    "file": "s2d_balanced_rgb_540p_npucore_xint8.onnx",
+    "size_kb": 211.68,
+    "opset": [
+      17,
+      5,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "inputs": {
+      "s2d_input": [
+        1,
+        12,
+        270,
+        480
+      ]
+    },
+    "outputs": {
+      "hr_residual": [
+        1,
+        3,
+        1080,
+        1920
+      ]
+    },
+    "static_shapes": true,
+    "total_nodes": 67,
+    "op_histogram": {
+      "DequantizeLinear": 33,
+      "QuantizeLinear": 13,
+      "Conv": 10,
+      "Relu": 9,
+      "DepthToSpace": 1,
+      "Clip": 1
+    },
+    "unsupported_ops": [],
+    "caution_ops": [],
+    "num_convs": 10,
+    "unaligned_internal_convs": 0,
+    "max_8x8_tile_l2_kb_int8": 222.0,
+    "fits_512kb_memtile_l2": true,
+    "xdna2_static_graph_ready": true
+  },
+  {
+    "file": "s2d_balanced_rgb_720p_npucore_fp32.onnx",
+    "size_kb": 720.03,
+    "opset": [
+      17
+    ],
+    "inputs": {
+      "s2d_input": [
+        1,
+        12,
+        360,
+        640
+      ]
+    },
+    "outputs": {
+      "hr_residual": [
+        1,
+        3,
+        1080,
+        1920
+      ]
+    },
+    "static_shapes": true,
+    "total_nodes": 23,
+    "op_histogram": {
+      "Conv": 10,
+      "Relu": 9,
+      "DepthToSpace": 1,
+      "Constant": 2,
+      "Clip": 1
+    },
+    "unsupported_ops": [],
+    "caution_ops": [],
+    "num_convs": 10,
+    "unaligned_internal_convs": 0,
+    "max_8x8_tile_l2_kb_int8": 385.9,
+    "fits_512kb_memtile_l2": true,
+    "xdna2_static_graph_ready": true
+  },
+  {
+    "file": "s2d_balanced_rgb_720p_npucore_xint8.onnx",
+    "size_kb": 202.8,
+    "opset": [
+      17,
+      5,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "inputs": {
+      "s2d_input": [
+        1,
+        12,
+        360,
+        640
+      ]
+    },
+    "outputs": {
+      "hr_residual": [
+        1,
+        3,
+        1080,
+        1920
+      ]
+    },
+    "static_shapes": true,
+    "total_nodes": 67,
+    "op_histogram": {
+      "DequantizeLinear": 33,
+      "QuantizeLinear": 13,
+      "Conv": 10,
+      "Relu": 9,
+      "DepthToSpace": 1,
+      "Clip": 1
+    },
+    "unsupported_ops": [],
+    "caution_ops": [],
+    "num_convs": 10,
+    "unaligned_internal_convs": 0,
+    "max_8x8_tile_l2_kb_int8": 385.9,
+    "fits_512kb_memtile_l2": true,
+    "xdna2_static_graph_ready": true
+  },
+  {
+    "file": "s2d_nano_rgb_540p_npucore_fp32.onnx",
+    "size_kb": 288.15,
+    "opset": [
+      17
+    ],
+    "inputs": {
+      "s2d_input": [
+        1,
+        12,
+        270,
+        480
+      ]
+    },
+    "outputs": {
+      "hr_residual": [
+        1,
+        3,
+        1080,
+        1920
+      ]
+    },
+    "static_shapes": true,
+    "total_nodes": 19,
+    "op_histogram": {
+      "Conv": 8,
+      "Relu": 7,
+      "DepthToSpace": 1,
+      "Constant": 2,
+      "Clip": 1
+    },
+    "unsupported_ops": [],
+    "caution_ops": [],
+    "num_convs": 8,
+    "unaligned_internal_convs": 0,
+    "max_8x8_tile_l2_kb_int8": 222.0,
+    "fits_512kb_memtile_l2": true,
+    "xdna2_static_graph_ready": true
+  },
+  {
+    "file": "s2d_nano_rgb_540p_npucore_xint8.onnx",
+    "size_kb": 90.58,
+    "opset": [
+      17,
+      5,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "inputs": {
+      "s2d_input": [
+        1,
+        12,
+        270,
+        480
+      ]
+    },
+    "outputs": {
+      "hr_residual": [
+        1,
+        3,
+        1080,
+        1920
+      ]
+    },
+    "static_shapes": true,
+    "total_nodes": 55,
+    "op_histogram": {
+      "DequantizeLinear": 27,
+      "QuantizeLinear": 11,
+      "Conv": 8,
+      "Relu": 7,
+      "DepthToSpace": 1,
+      "Clip": 1
+    },
+    "unsupported_ops": [],
+    "caution_ops": [],
+    "num_convs": 8,
+    "unaligned_internal_convs": 0,
+    "max_8x8_tile_l2_kb_int8": 222.0,
+    "fits_512kb_memtile_l2": true,
+    "xdna2_static_graph_ready": true
+  },
+  {
+    "file": "s2d_nano_rgb_720p_npucore_fp32.onnx",
+    "size_kb": 264.45,
+    "opset": [
+      17
+    ],
+    "inputs": {
+      "s2d_input": [
+        1,
+        12,
+        360,
+        640
+      ]
+    },
+    "outputs": {
+      "hr_residual": [
+        1,
+        3,
+        1080,
+        1920
+      ]
+    },
+    "static_shapes": true,
+    "total_nodes": 19,
+    "op_histogram": {
+      "Conv": 8,
+      "Relu": 7,
+      "DepthToSpace": 1,
+      "Constant": 2,
+      "Clip": 1
+    },
+    "unsupported_ops": [],
+    "caution_ops": [],
+    "num_convs": 8,
+    "unaligned_internal_convs": 0,
+    "max_8x8_tile_l2_kb_int8": 257.2,
+    "fits_512kb_memtile_l2": true,
+    "xdna2_static_graph_ready": true
+  },
+  {
+    "file": "s2d_nano_rgb_720p_npucore_xint8.onnx",
+    "size_kb": 84.66,
+    "opset": [
+      17,
+      5,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "inputs": {
+      "s2d_input": [
+        1,
+        12,
+        360,
+        640
+      ]
+    },
+    "outputs": {
+      "hr_residual": [
+        1,
+        3,
+        1080,
+        1920
+      ]
+    },
+    "static_shapes": true,
+    "total_nodes": 55,
+    "op_histogram": {
+      "DequantizeLinear": 27,
+      "QuantizeLinear": 11,
+      "Conv": 8,
+      "Relu": 7,
+      "DepthToSpace": 1,
+      "Clip": 1
+    },
+    "unsupported_ops": [],
+    "caution_ops": [],
+    "num_convs": 8,
+    "unaligned_internal_convs": 0,
+    "max_8x8_tile_l2_kb_int8": 257.2,
+    "fits_512kb_memtile_l2": true,
+    "xdna2_static_graph_ready": true
+  },
+  {
+    "file": "s2d_nano_y_720p_npucore_fp32.onnx",
+    "size_kb": 235.12,
+    "opset": [
+      17
+    ],
+    "inputs": {
+      "s2d_input": [
+        1,
+        4,
+        360,
+        640
+      ]
+    },
+    "outputs": {
+      "hr_residual": [
+        1,
+        1,
+        1080,
+        1920
+      ]
+    },
+    "static_shapes": true,
+    "total_nodes": 19,
+    "op_histogram": {
+      "Conv": 8,
+      "Relu": 7,
+      "DepthToSpace": 1,
+      "Constant": 2,
+      "Clip": 1
+    },
+    "unsupported_ops": [],
+    "caution_ops": [],
+    "num_convs": 8,
+    "unaligned_internal_convs": 0,
+    "max_8x8_tile_l2_kb_int8": 257.2,
+    "fits_512kb_memtile_l2": true,
+    "xdna2_static_graph_ready": true
+  },
+  {
+    "file": "s2d_nano_y_720p_npucore_xint8.onnx",
+    "size_kb": 77.33,
+    "opset": [
+      17,
+      5,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "inputs": {
+      "s2d_input": [
+        1,
+        4,
+        360,
+        640
+      ]
+    },
+    "outputs": {
+      "hr_residual": [
+        1,
+        1,
+        1080,
+        1920
+      ]
+    },
+    "static_shapes": true,
+    "total_nodes": 55,
+    "op_histogram": {
+      "DequantizeLinear": 27,
+      "QuantizeLinear": 11,
+      "Conv": 8,
+      "Relu": 7,
+      "DepthToSpace": 1,
+      "Clip": 1
+    },
+    "unsupported_ops": [],
+    "caution_ops": [],
+    "num_convs": 8,
+    "unaligned_internal_convs": 0,
+    "max_8x8_tile_l2_kb_int8": 257.2,
+    "fits_512kb_memtile_l2": true,
+    "xdna2_static_graph_ready": true
+  },
+  {
+    "file": "s2d_pro_rgb_720p_npucore_fp32.onnx",
+    "size_kb": 1535.87,
+    "opset": [
+      17
+    ],
+    "inputs": {
+      "s2d_input": [
+        1,
+        12,
+        360,
+        640
+      ]
+    },
+    "outputs": {
+      "hr_residual": [
+        1,
+        3,
+        1080,
+        1920
+      ]
+    },
+    "static_shapes": true,
+    "total_nodes": 27,
+    "op_histogram": {
+      "Conv": 12,
+      "Relu": 11,
+      "DepthToSpace": 1,
+      "Constant": 2,
+      "Clip": 1
+    },
+    "unsupported_ops": [],
+    "caution_ops": [],
+    "num_convs": 12,
+    "unaligned_internal_convs": 0,
+    "max_8x8_tile_l2_kb_int8": 514.5,
+    "fits_512kb_memtile_l2": false,
+    "xdna2_static_graph_ready": true
+  },
+  {
+    "file": "s2d_pro_rgb_720p_npucore_xint8.onnx",
+    "size_kb": 410.99,
+    "opset": [
+      17,
+      5,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "inputs": {
+      "s2d_input": [
+        1,
+        12,
+        360,
+        640
+      ]
+    },
+    "outputs": {
+      "hr_residual": [
+        1,
+        3,
+        1080,
+        1920
+      ]
+    },
+    "static_shapes": true,
+    "total_nodes": 79,
+    "op_histogram": {
+      "DequantizeLinear": 39,
+      "QuantizeLinear": 15,
+      "Conv": 12,
+      "Relu": 11,
+      "DepthToSpace": 1,
+      "Clip": 1
+    },
+    "unsupported_ops": [],
+    "caution_ops": [],
+    "num_convs": 12,
+    "unaligned_internal_convs": 0,
+    "max_8x8_tile_l2_kb_int8": 514.5,
+    "fits_512kb_memtile_l2": false,
+    "xdna2_static_graph_ready": true
+  },
+  {
+    "file": "repgamesr_flat_y_720p_pureconv_xint8_u8io.onnx",
+    "size_kb": 86.07,
+    "opset": [
+      17,
+      5,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "inputs": {
+      "lr_input": [
+        1,
+        1,
+        720,
+        1280
+      ]
+    },
+    "outputs": {
+      "packed_residual": [
+        1,
+        9,
+        360,
+        640
+      ]
+    },
+    "static_shapes": true,
+    "total_nodes": 53,
+    "op_histogram": {
+      "DequantizeLinear": 27,
+      "Conv": 9,
+      "Relu": 8,
+      "QuantizeLinear": 9
+    },
+    "unsupported_ops": [],
+    "caution_ops": [],
+    "num_convs": 9,
+    "unaligned_internal_convs": 0,
+    "max_8x8_tile_l2_kb_int8": 963.5,
+    "fits_512kb_memtile_l2": false,
+    "xdna2_static_graph_ready": true
+  },
+  {
+    "file": "s2d_balanced_direct_900p_pureconv_xint8_u8io.onnx",
+    "size_kb": 233.67,
+    "opset": [
+      17,
+      5,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "inputs": {
+      "s2d_input": [
+        1,
+        75,
+        180,
+        320
+      ]
+    },
+    "outputs": {
+      "packed_residual": [
+        1,
+        108,
+        180,
+        320
+      ]
+    },
+    "static_shapes": true,
+    "total_nodes": 59,
+    "op_histogram": {
+      "DequantizeLinear": 30,
+      "Conv": 10,
+      "Relu": 9,
+      "QuantizeLinear": 10
+    },
+    "unsupported_ops": [],
+    "caution_ops": [],
+    "num_convs": 10,
+    "unaligned_internal_convs": 0,
+    "max_8x8_tile_l2_kb_int8": 241.3,
+    "fits_512kb_memtile_l2": true,
+    "xdna2_static_graph_ready": true
+  },
+  {
+    "file": "s2d_balanced_hybrid_900p_pureconv_xint8_u8io.onnx",
+    "size_kb": 194.76,
+    "opset": [
+      17,
+      5,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "inputs": {
+      "s2d_input": [
+        1,
+        12,
+        450,
+        800
+      ]
+    },
+    "outputs": {
+      "packed_residual": [
+        1,
+        12,
+        450,
+        800
+      ]
+    },
+    "static_shapes": true,
+    "total_nodes": 59,
+    "op_histogram": {
+      "DequantizeLinear": 30,
+      "Conv": 10,
+      "Relu": 9,
+      "QuantizeLinear": 10
+    },
+    "unsupported_ops": [],
+    "caution_ops": [],
+    "num_convs": 10,
+    "unaligned_internal_convs": 1,
+    "max_8x8_tile_l2_kb_int8": 585.0,
+    "fits_512kb_memtile_l2": false,
+    "xdna2_static_graph_ready": true
+  },
+  {
+    "file": "s2d_balanced_rgb_540p_pureconv_xint8_u8io.onnx",
+    "size_kb": 209.99,
+    "opset": [
+      17,
+      5,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "inputs": {
+      "s2d_input": [
+        1,
+        12,
+        270,
+        480
+      ]
+    },
+    "outputs": {
+      "packed_residual": [
+        1,
+        48,
+        270,
+        480
+      ]
+    },
+    "static_shapes": true,
+    "total_nodes": 59,
+    "op_histogram": {
+      "DequantizeLinear": 30,
+      "Conv": 10,
+      "Relu": 9,
+      "QuantizeLinear": 10
+    },
+    "unsupported_ops": [],
+    "caution_ops": [],
+    "num_convs": 10,
+    "unaligned_internal_convs": 0,
+    "max_8x8_tile_l2_kb_int8": 222.0,
+    "fits_512kb_memtile_l2": true,
+    "xdna2_static_graph_ready": true
+  },
+  {
+    "file": "s2d_balanced_rgb_720p_pureconv_xint8_u8io.onnx",
+    "size_kb": 201.11,
+    "opset": [
+      17,
+      5,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "inputs": {
+      "s2d_input": [
+        1,
+        12,
+        360,
+        640
+      ]
+    },
+    "outputs": {
+      "packed_residual": [
+        1,
+        27,
+        360,
+        640
+      ]
+    },
+    "static_shapes": true,
+    "total_nodes": 59,
+    "op_histogram": {
+      "DequantizeLinear": 30,
+      "Conv": 10,
+      "Relu": 9,
+      "QuantizeLinear": 10
+    },
+    "unsupported_ops": [],
+    "caution_ops": [],
+    "num_convs": 10,
+    "unaligned_internal_convs": 0,
+    "max_8x8_tile_l2_kb_int8": 385.9,
+    "fits_512kb_memtile_l2": true,
+    "xdna2_static_graph_ready": true
+  },
+  {
+    "file": "s2d_nano_rgb_540p_pureconv_xint8_u8io.onnx",
+    "size_kb": 88.9,
+    "opset": [
+      17,
+      5,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "inputs": {
+      "s2d_input": [
+        1,
+        12,
+        270,
+        480
+      ]
+    },
+    "outputs": {
+      "packed_residual": [
+        1,
+        48,
+        270,
+        480
+      ]
+    },
+    "static_shapes": true,
+    "total_nodes": 47,
+    "op_histogram": {
+      "DequantizeLinear": 24,
+      "Conv": 8,
+      "Relu": 7,
+      "QuantizeLinear": 8
+    },
+    "unsupported_ops": [],
+    "caution_ops": [],
+    "num_convs": 8,
+    "unaligned_internal_convs": 0,
+    "max_8x8_tile_l2_kb_int8": 222.0,
+    "fits_512kb_memtile_l2": true,
+    "xdna2_static_graph_ready": true
+  },
+  {
+    "file": "s2d_nano_rgb_720p_pureconv_xint8_u8io.onnx",
+    "size_kb": 82.97,
+    "opset": [
+      17,
+      5,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "inputs": {
+      "s2d_input": [
+        1,
+        12,
+        360,
+        640
+      ]
+    },
+    "outputs": {
+      "packed_residual": [
+        1,
+        27,
+        360,
+        640
+      ]
+    },
+    "static_shapes": true,
+    "total_nodes": 47,
+    "op_histogram": {
+      "DequantizeLinear": 24,
+      "Conv": 8,
+      "Relu": 7,
+      "QuantizeLinear": 8
+    },
+    "unsupported_ops": [],
+    "caution_ops": [],
+    "num_convs": 8,
+    "unaligned_internal_convs": 0,
+    "max_8x8_tile_l2_kb_int8": 257.2,
+    "fits_512kb_memtile_l2": true,
+    "xdna2_static_graph_ready": true
+  },
+  {
+    "file": "s2d_nano_y_720p_pureconv_xint8_u8io.onnx",
+    "size_kb": 75.64,
+    "opset": [
+      17,
+      5,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "inputs": {
+      "s2d_input": [
+        1,
+        4,
+        360,
+        640
+      ]
+    },
+    "outputs": {
+      "packed_residual": [
+        1,
+        9,
+        360,
+        640
+      ]
+    },
+    "static_shapes": true,
+    "total_nodes": 47,
+    "op_histogram": {
+      "DequantizeLinear": 24,
+      "Conv": 8,
+      "Relu": 7,
+      "QuantizeLinear": 8
+    },
+    "unsupported_ops": [],
+    "caution_ops": [],
+    "num_convs": 8,
+    "unaligned_internal_convs": 0,
+    "max_8x8_tile_l2_kb_int8": 257.2,
+    "fits_512kb_memtile_l2": true,
+    "xdna2_static_graph_ready": true
+  },
+  {
+    "file": "s2d_pro_rgb_720p_pureconv_xint8_u8io.onnx",
+    "size_kb": 409.3,
+    "opset": [
+      17,
+      5,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "inputs": {
+      "s2d_input": [
+        1,
+        12,
+        360,
+        640
+      ]
+    },
+    "outputs": {
+      "packed_residual": [
+        1,
+        27,
+        360,
+        640
+      ]
+    },
+    "static_shapes": true,
+    "total_nodes": 71,
+    "op_histogram": {
+      "DequantizeLinear": 36,
+      "Conv": 12,
+      "Relu": 11,
+      "QuantizeLinear": 12
+    },
+    "unsupported_ops": [],
+    "caution_ops": [],
+    "num_convs": 12,
+    "unaligned_internal_convs": 0,
+    "max_8x8_tile_l2_kb_int8": 514.5,
+    "fits_512kb_memtile_l2": false,
+    "xdna2_static_graph_ready": true
+  }
+]

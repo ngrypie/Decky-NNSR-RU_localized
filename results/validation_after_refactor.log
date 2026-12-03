@@ -1,0 +1,91 @@
+LAYER:             Searching for implicit layer manifest files
+LAYER:                In following locations:
+LAYER:                   /home/xihe/.config/vulkan/implicit_layer.d
+LAYER:                   /etc/xdg/vulkan/implicit_layer.d
+LAYER:                   /etc/vulkan/implicit_layer.d
+LAYER:                   /home/xihe/.local/share/vulkan/implicit_layer.d
+LAYER:                   /usr/local/share/vulkan/implicit_layer.d
+LAYER:                   /usr/share/vulkan/implicit_layer.d
+LAYER:                   /var/lib/snapd/desktop/vulkan/implicit_layer.d
+LAYER:                Found the following files:
+LAYER:                   /usr/share/vulkan/implicit_layer.d/VkLayer_MESA_device_select.json
+LAYER:             Searching for explicit layer manifest files
+LAYER:                In following locations:
+LAYER:                   /tmp/pytest-of-xihe/pytest-0/test_vulkan_layer_zero_npu_byp0/val_layer
+LAYER:                   /home/xihe/.config/vulkan/explicit_layer.d
+LAYER:                   /etc/xdg/vulkan/explicit_layer.d
+LAYER:                   /etc/vulkan/explicit_layer.d
+LAYER:                   /home/xihe/.local/share/vulkan/explicit_layer.d
+LAYER:                   /usr/local/share/vulkan/explicit_layer.d
+LAYER:                   /usr/share/vulkan/explicit_layer.d
+LAYER:                   /var/lib/snapd/desktop/vulkan/explicit_layer.d
+LAYER:                Found the following files:
+LAYER:                   /tmp/pytest-of-xihe/pytest-0/test_vulkan_layer_zero_npu_byp0/val_layer/VkLayer_linux_autosr.json
+LAYER:                   /usr/share/vulkan/explicit_layer.d/VkLayer_khronos_validation.json
+LAYER:                   /usr/share/vulkan/explicit_layer.d/VkLayer_MESA_overlay.json
+LAYER:                   /usr/share/vulkan/explicit_layer.d/VkLayer_INTEL_nullhw.json
+WARNING | LAYER:   env var 'VK_INSTANCE_LAYERS' defined and adding layers "VK_LAYER_LINUX_autosr:VK_LAYER_KHRONOS_validation"
+WARNING | LAYER:   env var 'VK_INSTANCE_LAYERS' defined and adding layers "VK_LAYER_LINUX_autosr:VK_LAYER_KHRONOS_validation"
+DEBUG | LAYER:     Loading layer library libVkLayer_khronos_validation.so
+INFO | LAYER:      Insert instance layer "VK_LAYER_KHRONOS_validation" (libVkLayer_khronos_validation.so)
+DEBUG | LAYER:     Loading layer library /tmp/pytest-of-xihe/pytest-0/autosr_wsl_layer_test0/layer/libVkLayer_linux_autosr.so
+INFO | LAYER:      Insert instance layer "VK_LAYER_LINUX_autosr" (/tmp/pytest-of-xihe/pytest-0/autosr_wsl_layer_test0/layer/libVkLayer_linux_autosr.so)
+DEBUG | LAYER:     Loading layer library libVkLayer_MESA_device_select.so
+INFO | LAYER:      Insert instance layer "VK_LAYER_MESA_device_select" (libVkLayer_MESA_device_select.so)
+LAYER:             vkCreateInstance layer callstack setup to:
+LAYER:                <Application>
+LAYER:                  ||
+LAYER:                <Loader>
+LAYER:                  ||
+LAYER:                VK_LAYER_MESA_device_select
+LAYER:                        Type: Implicit
+LAYER:                            Disable Env Var:  NODEVICE_SELECT
+LAYER:                        Manifest: /usr/share/vulkan/implicit_layer.d/VkLayer_MESA_device_select.json
+LAYER:                        Library:  libVkLayer_MESA_device_select.so
+LAYER:                  ||
+LAYER:                VK_LAYER_LINUX_autosr
+LAYER:                        Type: Explicit
+LAYER:                        Manifest: /tmp/pytest-of-xihe/pytest-0/test_vulkan_layer_zero_npu_byp0/val_layer/VkLayer_linux_autosr.json
+LAYER:                        Library:  /tmp/pytest-of-xihe/pytest-0/autosr_wsl_layer_test0/layer/libVkLayer_linux_autosr.so
+LAYER:                  ||
+LAYER:                VK_LAYER_KHRONOS_validation
+LAYER:                        Type: Explicit
+LAYER:                        Manifest: /usr/share/vulkan/explicit_layer.d/VkLayer_khronos_validation.json
+LAYER:                        Library:  libVkLayer_khronos_validation.so
+LAYER:                  ||
+LAYER:                <Drivers>
+[VK_LAYER_LINUX_autosr] Active (720p->1080p Native Host Upscaler) on VkInstance 0x55b5fe70f450
+INFO | LAYER:      Inserted device layer "VK_LAYER_KHRONOS_validation" (libVkLayer_khronos_validation.so)
+INFO | LAYER:      Inserted device layer "VK_LAYER_LINUX_autosr" (/tmp/pytest-of-xihe/pytest-0/autosr_wsl_layer_test0/layer/libVkLayer_linux_autosr.so)
+INFO | LAYER:      Failed to find vkGetDeviceProcAddr in layer "libVkLayer_MESA_device_select.so"
+DRIVER | LAYER:    vkCreateDevice layer callstack setup to:
+DRIVER | LAYER:       <Application>
+DRIVER | LAYER:         ||
+DRIVER | LAYER:       <Loader>
+DRIVER | LAYER:         ||
+LAYER:                VK_LAYER_LINUX_autosr
+LAYER:                        Type: Explicit
+LAYER:                        Manifest: /tmp/pytest-of-xihe/pytest-0/test_vulkan_layer_zero_npu_byp0/val_layer/VkLayer_linux_autosr.json
+LAYER:                        Library:  /tmp/pytest-of-xihe/pytest-0/autosr_wsl_layer_test0/layer/libVkLayer_linux_autosr.so
+LAYER:                  ||
+LAYER:                VK_LAYER_KHRONOS_validation
+LAYER:                        Type: Explicit
+LAYER:                        Manifest: /usr/share/vulkan/explicit_layer.d/VkLayer_khronos_validation.json
+LAYER:                        Library:  libVkLayer_khronos_validation.so
+LAYER:                  ||
+DRIVER | LAYER:       <Device>
+DRIVER | LAYER:           Using "llvmpipe (LLVM 20.1.2, 256 bits)" with driver: "libvulkan_lvp.so"
+[VK_LAYER_LINUX_autosr] ACTIVE 1280x720 -> 1920x1080 | fmt=50 | mem=MEMFD_FALLBACK | NPU_daemon=ONLINE_XDNA2 | mode=ASYNC_5SLOT_COHERENT
+[APP] SurfaceCapabilities currentExtent=1280x720
+[APP] Got 3 virtual 1280x720 swapchain images (fmt=B8G8R8A8_SRGB, pipelined=3-in-flight, present_mode=fifo, gipa_only=1)
+[APP] Recreating swapchain midway with oldSwapchain BEFORE destroying oldSwapchain...
+[VK_LAYER_LINUX_autosr] ACTIVE 1280x720 -> 1920x1080 | fmt=50 | mem=MEMFD_FALLBACK | NPU_daemon=ONLINE_XDNA2 | mode=ASYNC_5SLOT_COHERENT
+[VK_LAYER_LINUX_autosr] Destroyed swapchain 1280x720->1920x1080 | frames=15 (34.3 FPS) | NPU_frames=1
+[APP] Live oldSwapchain recreation succeeded!
+[VK_LAYER_LINUX_autosr] Destroyed swapchain 1280x720->1920x1080 | frames=15 (42.7 FPS) | NPU_frames=1
+DEBUG | LAYER:     Unloading layer library libVkLayer_MESA_device_select.so
+DEBUG | LAYER:     Unloading layer library /tmp/pytest-of-xihe/pytest-0/autosr_wsl_layer_test0/layer/libVkLayer_linux_autosr.so
+DEBUG | LAYER:     Unloading layer library libVkLayer_khronos_validation.so
+[APP] Successfully presented 30 frames through VK_LAYER_LINUX_autosr!
+[APP] Summary: frames=30 elapsed_s=0.527234 avg_fps=56.9008 present_mode=fifo
+

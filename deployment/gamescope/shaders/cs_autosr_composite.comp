@@ -1,0 +1,78 @@
+#version 460
+// Gamescope Linux Auto SR Composite Compute Shader:
+// Evaluates crisp 16-tap Catmull-Rom bicubic base upscale on GPU and fuses the
+// bounded INT8 residual produced asynchronously by the AMD XDNA 2 NPU, outputting
+// a sharp 1920x1080 frame BEFORE Gamescope composites native-1080p Steam/MangoHud overlays.
+
+layout(local_size_x = 16, local_size_y = 16, local_size_z = 1) in;
+
+layout(set = 0, binding = 0) uniform sampler2D u_srcGameTex;
+
+// Packed INT8 NPU residual output (RGBX = 4 int8 per 1080p pixel)
+layout(std430, set = 0, binding = 1) readonly buffer NpuResidualBuffer {
+    uint npu_res_rgba8[];
+};
+
+layout(rgba8, set = 0, binding = 2) writeonly uniform image2D u_dst1080p;
+
+layout(push_constant) uniform PushConstants {
+    uint dst_w;          // 1920
+    uint dst_h;          // 1080
+    float res_scale;     // XINT8 output dequant scale (e.g. 0.5 / 127.0)
+    float sharpness;     // User-adjustable blend gain (default 1.0, range 0.0..1.25)
+} pc;
+
+vec3 unpack_s8_rgb(uint word) {
+    int r = bitfieldExtract(int(word), 0, 8);
+    int g = bitfieldExtract(int(word), 8, 8);
+    int b = bitfieldExtract(int(word), 16, 8);
+    return vec3(float(r), float(g), float(b)) * pc.res_scale;
+}
+
+// Fast 4-tap Catmull-Rom cubic weights (exact match to PyTorch bicubic base)
+vec4 cubic_weights(float x) {
+    float x2 = x * x;
+    float x3 = x2 * x;
+    return vec4(
+        -0.5 * x3 + x2 - 0.5 * x,
+         1.5 * x3 - 2.5 * x2 + 1.0,
+        -1.5 * x3 + 2.0 * x2 + 0.5 * x,
+         0.5 * x3 - 0.5 * x2
+    );
+}
+
+vec3 sample_bicubic(vec2 uv) {
+    vec2 tex_sz = vec2(textureSize(u_srcGameTex, 0));
+    vec2 pos = uv * tex_sz - 0.5;
+    vec2 f = fract(pos);
+    ivec2 base = ivec2(floor(pos));
+    vec4 wx = cubic_weights(f.x);
+    vec4 wy = cubic_weights(f.y);
+    ivec2 max_c = ivec2(tex_sz) - 1;
+
+    vec3 acc = vec3(0.0);
+    for (int j = -1; j <= 2; ++j) {
+        vec3 row = vec3(0.0);
+        int sy = clamp(base.y + j, 0, max_c.y);
+        for (int i = -1; i <= 2; ++i) {
+            int sx = clamp(base.x + i, 0, max_c.x);
+            row += texelFetch(u_srcGameTex, ivec2(sx, sy), 0).rgb * wx[i + 1];
+        }
+        acc += row * wy[j + 1];
+    }
+    return clamp(acc, 0.0, 1.0);
+}
+
+void main() {
+    uint x = gl_GlobalInvocationID.x;
+    uint y = gl_GlobalInvocationID.y;
+    if (x >= pc.dst_w || y >= pc.dst_h) {
+        return;
+    }
+
+    vec2 uv = (vec2(x, y) + 0.5) / vec2(pc.dst_w, pc.dst_h);
+    vec3 base_rgb = sample_bicubic(uv);
+    vec3 npu_res = unpack_s8_rgb(npu_res_rgba8[y * pc.dst_w + x]) * pc.sharpness;
+    vec3 out_rgb = clamp(base_rgb + npu_res, 0.0, 1.0);
+    imageStore(u_dst1080p, ivec2(x, y), vec4(out_rgb, 1.0));
+}

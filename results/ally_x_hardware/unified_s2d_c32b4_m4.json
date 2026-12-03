@@ -1,0 +1,83 @@
+{
+  "model": "s2d_c32b4_m4_pureconv_xint8_u8io.onnx",
+  "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+  "vitisai_ep_active": true,
+  "zero_copy_mechanism": "VK_EXT_external_memory_host (posix_memalign 4KB UINT8 ring)",
+  "src_resolution": [
+    1280,
+    720
+  ],
+  "dst_resolution": [
+    1920,
+    1080
+  ],
+  "r_down": 2,
+  "r_up": 3,
+  "in_inv_scale": 128,
+  "in_zp": 128,
+  "out_scale": 0.001953125,
+  "out_zp": 128,
+  "res_gain": 1.0,
+  "rcas_sharpness": 0.0,
+  "motion_gate_mode": 0,
+  "wg_size": 16,
+  "npu_in_bytes": 2764800,
+  "npu_out_bytes": 6220800,
+  "compile_load_sec": 2.0045,
+  "iters": 150,
+  "sync_0delay": {
+    "gpu_pre_u8_us": {
+      "mean": 202.524,
+      "p50": 213.7261,
+      "p95": 219.2967,
+      "p99": 221.5409
+    },
+    "xdna2_npu_ms": {
+      "mean": 3.1983,
+      "p50": 3.1946,
+      "p95": 3.2391,
+      "p99": 3.2693
+    },
+    "gpu_comp_u8_d2s_us": {
+      "mean": 510.6494,
+      "p50": 510.53,
+      "p95": 513.4956,
+      "p99": 515.1788
+    },
+    "gpu_total_ms_p50": 0.7243,
+    "e2e_ms": {
+      "mean": 4.4535,
+      "p50": 4.363,
+      "p95": 4.4832,
+      "p99": 4.6015
+    },
+    "sustained_fps": 224.5418
+  },
+  "async_3slot": {
+    "gpu_combined_us": {
+      "mean": 734.688,
+      "p50": 740.527,
+      "p95": 753.3514,
+      "p99": 764.192
+    },
+    "gpu_budget_pct_at_60fps": 4.4432,
+    "xdna2_npu_ms": {
+      "mean": 3.392,
+      "p50": 3.3862,
+      "p95": 3.4781,
+      "p99": 3.5715
+    },
+    "frame_ms": {
+      "mean": 3.4063,
+      "p50": 3.4001,
+      "p95": 3.4986,
+      "p99": 3.6135
+    },
+    "sustained_fps": 293.5773
+  },
+  "verify_non128": 2758128,
+  "verify_lines": [
+    "[QUANT] loaded /home/user/Linux-Auto-SR/repo/deployment/onnx/npu_u8io/s2d_c32b4_m4_pureconv_xint8_u8io.io_quant.json | in_inv_scale=128 in_zp=128 out_scale=0.001953125 out_zp=128",
+    "[VERIFY slot=0] in_u8(min=128 max=255 mean=168.65 non128=2758128/2764800) | out_u8(min=0 max=255 mean=129.55 non128=2225613/6220800)"
+  ]
+}

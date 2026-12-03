@@ -1,0 +1,11 @@
+{
+  "model": "s2d_xax60_r025_m2_pureconv_xint8_u8io.onnx",
+  "vitisai_ep_active": true,
+  "compile_load_sec": 2.93828,
+  "iters": 150,
+  "mean_ms": 7.09244,
+  "p50_ms": 7.11789,
+  "p95_ms": 7.38839,
+  "p99_ms": 7.44626,
+  "sustained_fps": 140.995
+}

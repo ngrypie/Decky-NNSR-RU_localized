@@ -1,0 +1,57 @@
+{
+  "run_name": "unet_quality_m4",
+  "model": "unet_quality_repdbb",
+  "scale": "720p",
+  "base_mode": "catmull_rom_5tap",
+  "residual_limit": 0.25,
+  "loss_mode": "full_v3",
+  "w_fft": 0.06,
+  "w_ring": 0.15,
+  "w_pyr": 0.15,
+  "w_vgg": 0.0,
+  "w_kd_2d": 0.0,
+  "w_reg_w": 0.008,
+  "w_reg_act": 0.004,
+  "reg_w_limit": 0.92,
+  "reg_act_limit": 1.85,
+  "teacher_ckpt": "checkpoints\\naf_teacher_s2\\best.pt",
+  "teacher_model": "naf_teacher",
+  "steps": 10000,
+  "batch_size": 16,
+  "grad_accum": 2,
+  "ema_decay": 0.999,
+  "val_manifest": "datasets\\manifests_v3\\val_diverse_v3.json",
+  "val_3d_weight": 0.85,
+  "lr": 0.0004,
+  "amp": "fp32",
+  "grad_clip": 1.0,
+  "complexity": {
+    "input_shape": [
+      1,
+      3,
+      720,
+      1280
+    ],
+    "output_shape": [
+      1,
+      3,
+      1080,
+      1920
+    ],
+    "params": 1443227,
+    "params_k": 1443.23,
+    "gmacs": 16.596,
+    "gops": 33.192,
+    "peak_act_mb_int8": 7.031,
+    "peak_act_mb_fp16": 14.062,
+    "untiled_dram_rw_mb_int8": 78.44,
+    "tile_8x8_pingpong_kb_int8": 257.2,
+    "fits_single_512kb_memtile": true,
+    "theo_50tops_floor_ms": 0.664,
+    "op_counts": {
+      "Conv2d": 16,
+      "ReLU": 15
+    },
+    "num_conv_layers": 16
+  }
+}

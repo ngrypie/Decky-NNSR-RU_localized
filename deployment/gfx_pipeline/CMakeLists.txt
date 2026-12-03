@@ -1,0 +1,38 @@
+cmake_minimum_required(VERSION 3.16)
+project(linux_autosr_gfx_pipeline LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+find_package(Vulkan REQUIRED)
+
+add_executable(autosr_e2e_vulkan_host autosr_e2e_vulkan_host.cpp)
+target_include_directories(autosr_e2e_vulkan_host PRIVATE ${Vulkan_INCLUDE_DIRS} ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(autosr_e2e_vulkan_host PRIVATE Vulkan::Vulkan pthread)
+target_compile_options(autosr_e2e_vulkan_host PRIVATE -O3 -Wall)
+
+set(RYZENAI_ORT_INC "/opt/amd/ryzenai/1.9.0/onnxruntime/include/onnxruntime")
+set(RYZENAI_ORT_LIB "/opt/amd/ryzenai/1.9.0/deployment/lib")
+set(AUTOSR_NATIVE_RPATH "\$ORIGIN/../native_sdk/ryzenai/deployment/lib:\$ORIGIN/../native_sdk/ryzenai/voe-4.0-linux_x86_64:\$ORIGIN/../native_sdk/xrt/lib:\$ORIGIN/../native_sdk/deps_lib:${RYZENAI_ORT_LIB}:/opt/xilinx/xrt/lib")
+
+if(EXISTS "${RYZENAI_ORT_INC}/onnxruntime_cxx_api.h")
+    add_executable(npu_ort_engine npu_ort_engine.cpp)
+    target_include_directories(npu_ort_engine PRIVATE ${RYZENAI_ORT_INC} ${CMAKE_CURRENT_SOURCE_DIR})
+    target_link_directories(npu_ort_engine PRIVATE ${RYZENAI_ORT_LIB})
+    target_link_libraries(npu_ort_engine PRIVATE onnxruntime pthread)
+    target_compile_options(npu_ort_engine PRIVATE -O3 -Wall)
+    set_target_properties(npu_ort_engine PROPERTIES BUILD_RPATH "${AUTOSR_NATIVE_RPATH}")
+
+    add_executable(autosr_unified_live autosr_unified_live.cpp)
+    target_include_directories(autosr_unified_live PRIVATE ${Vulkan_INCLUDE_DIRS} ${RYZENAI_ORT_INC} ${CMAKE_CURRENT_SOURCE_DIR})
+    target_link_directories(autosr_unified_live PRIVATE ${RYZENAI_ORT_LIB})
+    target_link_libraries(autosr_unified_live PRIVATE Vulkan::Vulkan onnxruntime pthread)
+    target_compile_options(autosr_unified_live PRIVATE -O3 -Wall)
+    set_target_properties(autosr_unified_live PROPERTIES BUILD_RPATH "${AUTOSR_NATIVE_RPATH}")
+
+    add_executable(autosr_dmabuf_daemon autosr_dmabuf_daemon.cpp)
+    target_include_directories(autosr_dmabuf_daemon PRIVATE ${RYZENAI_ORT_INC} ${CMAKE_CURRENT_SOURCE_DIR})
+    target_link_directories(autosr_dmabuf_daemon PRIVATE ${RYZENAI_ORT_LIB})
+    target_link_libraries(autosr_dmabuf_daemon PRIVATE onnxruntime pthread ${CMAKE_DL_LIBS})
+    target_compile_options(autosr_dmabuf_daemon PRIVATE -O3 -Wall)
+    set_target_properties(autosr_dmabuf_daemon PROPERTIES BUILD_RPATH "${AUTOSR_NATIVE_RPATH}")
+endif()

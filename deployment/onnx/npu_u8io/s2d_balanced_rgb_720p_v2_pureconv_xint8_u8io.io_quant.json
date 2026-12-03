@@ -1,0 +1,17 @@
+{
+  "source_onnx": "/mnt/d/Bazzite-NPU/deployment/onnx/npu_u8io/s2d_balanced_rgb_720p_v2_pureconv_xint8.onnx",
+  "stripped_onnx": "/mnt/d/Bazzite-NPU/deployment/onnx/npu_u8io/s2d_balanced_rgb_720p_v2_pureconv_xint8_u8io.onnx",
+  "input_quant": {
+    "scale": 0.0078125,
+    "inv_scale": 128.0,
+    "zero_point": 128,
+    "dtype": "uint8"
+  },
+  "output_quant": {
+    "scale": 0.00390625,
+    "zero_point": 128,
+    "dtype": "uint8",
+    "vaip_neg_clip_stripped": true
+  },
+  "layout": "NHWC"
+}

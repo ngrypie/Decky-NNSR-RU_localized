@@ -1,0 +1,1306 @@
+{
+  "manifest": "datasets\\manifests_v3\\benchmark_720p_v3_diverse.json",
+  "total_unseen_frames": 480,
+  "total_temporal_pairs": 120,
+  "elapsed_sec": 248.5,
+  "results": {
+    "Bicubic": {
+      "unseen_srgd_ue5": {
+        "n_frames": 100,
+        "psnr_rgb": 34.7089,
+        "psnr_y": 34.6532,
+        "ssim": 0.94995,
+        "lpips": 0.08379,
+        "edge_psnr": 34.1163,
+        "edge_f1": 0.8601,
+        "flat_dc_mae_255": 0.0538,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_no_aa": {
+        "n_frames": 100,
+        "psnr_rgb": 32.7053,
+        "psnr_y": 32.7507,
+        "ssim": 0.93138,
+        "lpips": 0.10985,
+        "edge_psnr": 31.8298,
+        "edge_f1": 0.8439,
+        "flat_dc_mae_255": 0.0721,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_taa": {
+        "n_frames": 80,
+        "psnr_rgb": 30.323,
+        "psnr_y": 30.3898,
+        "ssim": 0.89904,
+        "lpips": 0.19144,
+        "edge_psnr": 28.4217,
+        "edge_f1": 0.7804,
+        "flat_dc_mae_255": 0.0974,
+        "hud_psnr": null
+      },
+      "unseen_3d_hud_text": {
+        "n_frames": 80,
+        "psnr_rgb": 26.8351,
+        "psnr_y": 26.8084,
+        "ssim": 0.91977,
+        "lpips": 0.10701,
+        "edge_psnr": 15.1951,
+        "edge_f1": 0.7924,
+        "flat_dc_mae_255": 0.138,
+        "hud_psnr": 15.4795
+      },
+      "unseen_2d_rpg": {
+        "n_frames": 120,
+        "psnr_rgb": 21.6153,
+        "psnr_y": 21.547,
+        "ssim": 0.87651,
+        "lpips": 0.24424,
+        "edge_psnr": 19.7935,
+        "edge_f1": 0.8021,
+        "flat_dc_mae_255": 1.6633,
+        "hud_psnr": null
+      },
+      "temporal_120_flicker_255": 4.3791,
+      "mean_3d_psnr": 31.1431
+    },
+    "AMD_FSR1_EASU_RCAS": {
+      "unseen_srgd_ue5": {
+        "n_frames": 100,
+        "psnr_rgb": 34.3809,
+        "psnr_y": 34.3472,
+        "ssim": 0.95079,
+        "lpips": 0.03399,
+        "edge_psnr": 35.4867,
+        "edge_f1": 0.888,
+        "flat_dc_mae_255": 0.0591,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_no_aa": {
+        "n_frames": 100,
+        "psnr_rgb": 32.6239,
+        "psnr_y": 32.6945,
+        "ssim": 0.93463,
+        "lpips": 0.04974,
+        "edge_psnr": 33.1115,
+        "edge_f1": 0.8763,
+        "flat_dc_mae_255": 0.0789,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_taa": {
+        "n_frames": 80,
+        "psnr_rgb": 30.7862,
+        "psnr_y": 30.8748,
+        "ssim": 0.91365,
+        "lpips": 0.10467,
+        "edge_psnr": 30.1226,
+        "edge_f1": 0.836,
+        "flat_dc_mae_255": 0.087,
+        "hud_psnr": null
+      },
+      "unseen_3d_hud_text": {
+        "n_frames": 80,
+        "psnr_rgb": 26.6999,
+        "psnr_y": 26.6818,
+        "ssim": 0.9226,
+        "lpips": 0.05291,
+        "edge_psnr": 14.9072,
+        "edge_f1": 0.7751,
+        "flat_dc_mae_255": 0.1344,
+        "hud_psnr": 15.2938
+      },
+      "unseen_2d_rpg": {
+        "n_frames": 120,
+        "psnr_rgb": 21.7484,
+        "psnr_y": 21.6519,
+        "ssim": 0.88254,
+        "lpips": 0.18713,
+        "edge_psnr": 20.1814,
+        "edge_f1": 0.841,
+        "flat_dc_mae_255": 1.5435,
+        "hud_psnr": null
+      },
+      "temporal_120_flicker_255": 4.5232,
+      "mean_3d_psnr": 31.1227
+    },
+    "rfdn_pro_v2_teacher_fp32": {
+      "unseen_srgd_ue5": {
+        "n_frames": 100,
+        "psnr_rgb": 36.0218,
+        "psnr_y": 36.0501,
+        "ssim": 0.9612,
+        "lpips": 0.03382,
+        "edge_psnr": 37.6379,
+        "edge_f1": 0.9111,
+        "flat_dc_mae_255": 0.054,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_no_aa": {
+        "n_frames": 100,
+        "psnr_rgb": 34.2423,
+        "psnr_y": 34.3802,
+        "ssim": 0.94759,
+        "lpips": 0.04298,
+        "edge_psnr": 35.2391,
+        "edge_f1": 0.9018,
+        "flat_dc_mae_255": 0.0707,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_taa": {
+        "n_frames": 80,
+        "psnr_rgb": 32.2681,
+        "psnr_y": 32.4801,
+        "ssim": 0.92866,
+        "lpips": 0.10539,
+        "edge_psnr": 32.034,
+        "edge_f1": 0.863,
+        "flat_dc_mae_255": 0.0823,
+        "hud_psnr": null
+      },
+      "unseen_3d_hud_text": {
+        "n_frames": 80,
+        "psnr_rgb": 27.5857,
+        "psnr_y": 27.5968,
+        "ssim": 0.93518,
+        "lpips": 0.0505,
+        "edge_psnr": 14.9837,
+        "edge_f1": 0.7787,
+        "flat_dc_mae_255": 0.1181,
+        "hud_psnr": 15.9492
+      },
+      "unseen_2d_rpg": {
+        "n_frames": 120,
+        "psnr_rgb": 28.9649,
+        "psnr_y": 29.032,
+        "ssim": 0.97674,
+        "lpips": 0.02435,
+        "edge_psnr": 27.5739,
+        "edge_f1": 0.9702,
+        "flat_dc_mae_255": 0.3281,
+        "hud_psnr": null
+      },
+      "temporal_120_flicker_255": 3.6845,
+      "mean_3d_psnr": 32.5295
+    },
+    "naf_teacher_fp32": {
+      "unseen_srgd_ue5": {
+        "n_frames": 100,
+        "psnr_rgb": 36.8007,
+        "psnr_y": 36.8473,
+        "ssim": 0.96451,
+        "lpips": 0.0251,
+        "edge_psnr": 38.5377,
+        "edge_f1": 0.9176,
+        "flat_dc_mae_255": 0.052,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_no_aa": {
+        "n_frames": 100,
+        "psnr_rgb": 35.4245,
+        "psnr_y": 35.5742,
+        "ssim": 0.95465,
+        "lpips": 0.03074,
+        "edge_psnr": 36.724,
+        "edge_f1": 0.9151,
+        "flat_dc_mae_255": 0.0616,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_taa": {
+        "n_frames": 80,
+        "psnr_rgb": 34.2845,
+        "psnr_y": 34.5226,
+        "ssim": 0.94906,
+        "lpips": 0.03586,
+        "edge_psnr": 35.7902,
+        "edge_f1": 0.9124,
+        "flat_dc_mae_255": 0.0732,
+        "hud_psnr": null
+      },
+      "unseen_3d_hud_text": {
+        "n_frames": 80,
+        "psnr_rgb": 28.3915,
+        "psnr_y": 28.4133,
+        "ssim": 0.94375,
+        "lpips": 0.03917,
+        "edge_psnr": 15.3509,
+        "edge_f1": 0.7925,
+        "flat_dc_mae_255": 0.1165,
+        "hud_psnr": 16.5939
+      },
+      "unseen_2d_rpg": {
+        "n_frames": 120,
+        "psnr_rgb": 25.0108,
+        "psnr_y": 24.9743,
+        "ssim": 0.92777,
+        "lpips": 0.11202,
+        "edge_psnr": 22.8235,
+        "edge_f1": 0.8928,
+        "flat_dc_mae_255": 1.1607,
+        "hud_psnr": null
+      },
+      "temporal_120_flicker_255": 3.2604,
+      "mean_3d_psnr": 33.7253
+    },
+    "s2d_c64b2_r025_m2_fp32": {
+      "unseen_srgd_ue5": {
+        "n_frames": 100,
+        "psnr_rgb": 36.225,
+        "psnr_y": 36.2677,
+        "ssim": 0.96207,
+        "lpips": 0.03158,
+        "edge_psnr": 37.8303,
+        "edge_f1": 0.9126,
+        "flat_dc_mae_255": 0.0513,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_no_aa": {
+        "n_frames": 100,
+        "psnr_rgb": 34.5331,
+        "psnr_y": 34.6869,
+        "ssim": 0.94943,
+        "lpips": 0.04019,
+        "edge_psnr": 35.5064,
+        "edge_f1": 0.9045,
+        "flat_dc_mae_255": 0.0654,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_taa": {
+        "n_frames": 80,
+        "psnr_rgb": 32.4978,
+        "psnr_y": 32.7167,
+        "ssim": 0.93092,
+        "lpips": 0.09693,
+        "edge_psnr": 32.3163,
+        "edge_f1": 0.8678,
+        "flat_dc_mae_255": 0.0792,
+        "hud_psnr": null
+      },
+      "unseen_3d_hud_text": {
+        "n_frames": 80,
+        "psnr_rgb": 27.7503,
+        "psnr_y": 27.7691,
+        "ssim": 0.93762,
+        "lpips": 0.04625,
+        "edge_psnr": 15.2663,
+        "edge_f1": 0.7914,
+        "flat_dc_mae_255": 0.1137,
+        "hud_psnr": 16.0599
+      },
+      "unseen_2d_rpg": {
+        "n_frames": 120,
+        "psnr_rgb": 24.4223,
+        "psnr_y": 24.3699,
+        "ssim": 0.92798,
+        "lpips": 0.09471,
+        "edge_psnr": 22.2852,
+        "edge_f1": 0.8856,
+        "flat_dc_mae_255": 1.1372,
+        "hud_psnr": null
+      },
+      "temporal_120_flicker_255": 3.5824,
+      "mean_3d_psnr": 32.7516
+    },
+    "s2d_c64b2_r025_m2_xint8": {
+      "unseen_srgd_ue5": {
+        "n_frames": 100,
+        "psnr_rgb": 36.1831,
+        "psnr_y": 36.2362,
+        "ssim": 0.96124,
+        "lpips": 0.03479,
+        "edge_psnr": 37.7676,
+        "edge_f1": 0.9116,
+        "flat_dc_mae_255": 0.0519,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_no_aa": {
+        "n_frames": 100,
+        "psnr_rgb": 34.4736,
+        "psnr_y": 34.6382,
+        "ssim": 0.9483,
+        "lpips": 0.04363,
+        "edge_psnr": 35.4131,
+        "edge_f1": 0.903,
+        "flat_dc_mae_255": 0.0669,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_taa": {
+        "n_frames": 80,
+        "psnr_rgb": 32.4111,
+        "psnr_y": 32.6446,
+        "ssim": 0.92841,
+        "lpips": 0.10191,
+        "edge_psnr": 32.1798,
+        "edge_f1": 0.8641,
+        "flat_dc_mae_255": 0.0832,
+        "hud_psnr": null
+      },
+      "unseen_3d_hud_text": {
+        "n_frames": 80,
+        "psnr_rgb": 27.7425,
+        "psnr_y": 27.7655,
+        "ssim": 0.93655,
+        "lpips": 0.04906,
+        "edge_psnr": 15.275,
+        "edge_f1": 0.7901,
+        "flat_dc_mae_255": 0.1154,
+        "hud_psnr": 16.0617
+      },
+      "unseen_2d_rpg": {
+        "n_frames": 120,
+        "psnr_rgb": 24.4483,
+        "psnr_y": 24.3971,
+        "ssim": 0.92839,
+        "lpips": 0.09333,
+        "edge_psnr": 22.307,
+        "edge_f1": 0.8864,
+        "flat_dc_mae_255": 1.1389,
+        "hud_psnr": null
+      },
+      "temporal_120_flicker_255": 3.6172,
+      "mean_3d_psnr": 32.7026
+    },
+    "s2d_c64b1_m4_fp32": {
+      "unseen_srgd_ue5": {
+        "n_frames": 100,
+        "psnr_rgb": 36.2272,
+        "psnr_y": 36.287,
+        "ssim": 0.96167,
+        "lpips": 0.03198,
+        "edge_psnr": 37.8555,
+        "edge_f1": 0.9125,
+        "flat_dc_mae_255": 0.0517,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_no_aa": {
+        "n_frames": 100,
+        "psnr_rgb": 34.4142,
+        "psnr_y": 34.5794,
+        "ssim": 0.94884,
+        "lpips": 0.0414,
+        "edge_psnr": 35.1635,
+        "edge_f1": 0.9046,
+        "flat_dc_mae_255": 0.0689,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_taa": {
+        "n_frames": 80,
+        "psnr_rgb": 32.4348,
+        "psnr_y": 32.6869,
+        "ssim": 0.92882,
+        "lpips": 0.09935,
+        "edge_psnr": 32.2377,
+        "edge_f1": 0.862,
+        "flat_dc_mae_255": 0.0824,
+        "hud_psnr": null
+      },
+      "unseen_3d_hud_text": {
+        "n_frames": 80,
+        "psnr_rgb": 28.1355,
+        "psnr_y": 28.1734,
+        "ssim": 0.93771,
+        "lpips": 0.04938,
+        "edge_psnr": 15.1924,
+        "edge_f1": 0.7894,
+        "flat_dc_mae_255": 0.125,
+        "hud_psnr": 16.6157
+      },
+      "unseen_2d_rpg": {
+        "n_frames": 120,
+        "psnr_rgb": 22.7145,
+        "psnr_y": 22.6405,
+        "ssim": 0.89338,
+        "lpips": 0.16317,
+        "edge_psnr": 20.1813,
+        "edge_f1": 0.8513,
+        "flat_dc_mae_255": 1.5659,
+        "hud_psnr": null
+      },
+      "temporal_120_flicker_255": 3.6329,
+      "mean_3d_psnr": 32.8029
+    },
+    "s2d_c64b1_m4_xint8": {
+      "unseen_srgd_ue5": {
+        "n_frames": 100,
+        "psnr_rgb": 36.1418,
+        "psnr_y": 36.206,
+        "ssim": 0.96062,
+        "lpips": 0.03266,
+        "edge_psnr": 37.6571,
+        "edge_f1": 0.9102,
+        "flat_dc_mae_255": 0.0551,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_no_aa": {
+        "n_frames": 100,
+        "psnr_rgb": 34.3458,
+        "psnr_y": 34.5162,
+        "ssim": 0.94744,
+        "lpips": 0.04157,
+        "edge_psnr": 35.021,
+        "edge_f1": 0.9017,
+        "flat_dc_mae_255": 0.0735,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_taa": {
+        "n_frames": 80,
+        "psnr_rgb": 32.5208,
+        "psnr_y": 32.7867,
+        "ssim": 0.92822,
+        "lpips": 0.09651,
+        "edge_psnr": 32.4778,
+        "edge_f1": 0.8663,
+        "flat_dc_mae_255": 0.0892,
+        "hud_psnr": null
+      },
+      "unseen_3d_hud_text": {
+        "n_frames": 80,
+        "psnr_rgb": 28.1088,
+        "psnr_y": 28.151,
+        "ssim": 0.93642,
+        "lpips": 0.04899,
+        "edge_psnr": 15.1426,
+        "edge_f1": 0.7882,
+        "flat_dc_mae_255": 0.1278,
+        "hud_psnr": 16.5473
+      },
+      "unseen_2d_rpg": {
+        "n_frames": 120,
+        "psnr_rgb": 22.7521,
+        "psnr_y": 22.6793,
+        "ssim": 0.89387,
+        "lpips": 0.15827,
+        "edge_psnr": 20.2516,
+        "edge_f1": 0.8522,
+        "flat_dc_mae_255": 1.5976,
+        "hud_psnr": null
+      },
+      "temporal_120_flicker_255": 3.6873,
+      "mean_3d_psnr": 32.7793
+    },
+    "s2d_c64b2_k5_m4_fp32": {
+      "unseen_srgd_ue5": {
+        "n_frames": 100,
+        "psnr_rgb": 36.1264,
+        "psnr_y": 36.184,
+        "ssim": 0.96061,
+        "lpips": 0.03642,
+        "edge_psnr": 37.6453,
+        "edge_f1": 0.9094,
+        "flat_dc_mae_255": 0.0544,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_no_aa": {
+        "n_frames": 100,
+        "psnr_rgb": 34.3206,
+        "psnr_y": 34.5047,
+        "ssim": 0.94723,
+        "lpips": 0.04677,
+        "edge_psnr": 35.1159,
+        "edge_f1": 0.9012,
+        "flat_dc_mae_255": 0.0719,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_taa": {
+        "n_frames": 80,
+        "psnr_rgb": 32.4115,
+        "psnr_y": 32.6962,
+        "ssim": 0.92808,
+        "lpips": 0.10057,
+        "edge_psnr": 32.3038,
+        "edge_f1": 0.8655,
+        "flat_dc_mae_255": 0.0878,
+        "hud_psnr": null
+      },
+      "unseen_3d_hud_text": {
+        "n_frames": 80,
+        "psnr_rgb": 28.2501,
+        "psnr_y": 28.2982,
+        "ssim": 0.93673,
+        "lpips": 0.05343,
+        "edge_psnr": 15.3107,
+        "edge_f1": 0.7932,
+        "flat_dc_mae_255": 0.1225,
+        "hud_psnr": 16.7778
+      },
+      "unseen_2d_rpg": {
+        "n_frames": 120,
+        "psnr_rgb": 23.2894,
+        "psnr_y": 23.2209,
+        "ssim": 0.90058,
+        "lpips": 0.16174,
+        "edge_psnr": 21.0509,
+        "edge_f1": 0.8574,
+        "flat_dc_mae_255": 1.5182,
+        "hud_psnr": null
+      },
+      "temporal_120_flicker_255": 3.6704,
+      "mean_3d_psnr": 32.7771
+    },
+    "s2d_c64b2_k5_m4_xint8": {
+      "unseen_srgd_ue5": {
+        "n_frames": 100,
+        "psnr_rgb": 36.0629,
+        "psnr_y": 36.1206,
+        "ssim": 0.96003,
+        "lpips": 0.03188,
+        "edge_psnr": 37.5797,
+        "edge_f1": 0.9087,
+        "flat_dc_mae_255": 0.055,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_no_aa": {
+        "n_frames": 100,
+        "psnr_rgb": 34.271,
+        "psnr_y": 34.4525,
+        "ssim": 0.94665,
+        "lpips": 0.04202,
+        "edge_psnr": 35.0289,
+        "edge_f1": 0.9005,
+        "flat_dc_mae_255": 0.0737,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_taa": {
+        "n_frames": 80,
+        "psnr_rgb": 32.5214,
+        "psnr_y": 32.8363,
+        "ssim": 0.929,
+        "lpips": 0.08964,
+        "edge_psnr": 32.6554,
+        "edge_f1": 0.8721,
+        "flat_dc_mae_255": 0.0902,
+        "hud_psnr": null
+      },
+      "unseen_3d_hud_text": {
+        "n_frames": 80,
+        "psnr_rgb": 28.2607,
+        "psnr_y": 28.3107,
+        "ssim": 0.93616,
+        "lpips": 0.04944,
+        "edge_psnr": 15.2625,
+        "edge_f1": 0.7924,
+        "flat_dc_mae_255": 0.1236,
+        "hud_psnr": 16.7927
+      },
+      "unseen_2d_rpg": {
+        "n_frames": 120,
+        "psnr_rgb": 23.1682,
+        "psnr_y": 23.0962,
+        "ssim": 0.89881,
+        "lpips": 0.15643,
+        "edge_psnr": 20.8771,
+        "edge_f1": 0.8548,
+        "flat_dc_mae_255": 1.5318,
+        "hud_psnr": null
+      },
+      "temporal_120_flicker_255": 3.7108,
+      "mean_3d_psnr": 32.779
+    },
+    "s2d_c64b2_m4_fp32": {
+      "unseen_srgd_ue5": {
+        "n_frames": 100,
+        "psnr_rgb": 36.3465,
+        "psnr_y": 36.4033,
+        "ssim": 0.96228,
+        "lpips": 0.0286,
+        "edge_psnr": 37.9114,
+        "edge_f1": 0.9124,
+        "flat_dc_mae_255": 0.0514,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_no_aa": {
+        "n_frames": 100,
+        "psnr_rgb": 34.6299,
+        "psnr_y": 34.8022,
+        "ssim": 0.94986,
+        "lpips": 0.03735,
+        "edge_psnr": 35.4382,
+        "edge_f1": 0.9047,
+        "flat_dc_mae_255": 0.0671,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_taa": {
+        "n_frames": 80,
+        "psnr_rgb": 32.8935,
+        "psnr_y": 33.1718,
+        "ssim": 0.93448,
+        "lpips": 0.07797,
+        "edge_psnr": 33.1856,
+        "edge_f1": 0.8806,
+        "flat_dc_mae_255": 0.0825,
+        "hud_psnr": null
+      },
+      "unseen_3d_hud_text": {
+        "n_frames": 80,
+        "psnr_rgb": 28.3597,
+        "psnr_y": 28.4069,
+        "ssim": 0.93918,
+        "lpips": 0.04579,
+        "edge_psnr": 15.2567,
+        "edge_f1": 0.7935,
+        "flat_dc_mae_255": 0.1189,
+        "hud_psnr": 16.8089
+      },
+      "unseen_2d_rpg": {
+        "n_frames": 120,
+        "psnr_rgb": 23.371,
+        "psnr_y": 23.295,
+        "ssim": 0.90559,
+        "lpips": 0.13102,
+        "edge_psnr": 21.0247,
+        "edge_f1": 0.8607,
+        "flat_dc_mae_255": 1.448,
+        "hud_psnr": null
+      },
+      "temporal_120_flicker_255": 3.5653,
+      "mean_3d_psnr": 33.0574
+    },
+    "s2d_c64b2_m4_xint8": {
+      "unseen_srgd_ue5": {
+        "n_frames": 100,
+        "psnr_rgb": 36.2712,
+        "psnr_y": 36.3328,
+        "ssim": 0.96118,
+        "lpips": 0.03309,
+        "edge_psnr": 37.7653,
+        "edge_f1": 0.9106,
+        "flat_dc_mae_255": 0.0534,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_no_aa": {
+        "n_frames": 100,
+        "psnr_rgb": 34.5685,
+        "psnr_y": 34.7499,
+        "ssim": 0.94848,
+        "lpips": 0.04167,
+        "edge_psnr": 35.3469,
+        "edge_f1": 0.9027,
+        "flat_dc_mae_255": 0.0692,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_taa": {
+        "n_frames": 80,
+        "psnr_rgb": 32.7755,
+        "psnr_y": 33.0612,
+        "ssim": 0.93135,
+        "lpips": 0.08635,
+        "edge_psnr": 32.9622,
+        "edge_f1": 0.8752,
+        "flat_dc_mae_255": 0.0873,
+        "hud_psnr": null
+      },
+      "unseen_3d_hud_text": {
+        "n_frames": 80,
+        "psnr_rgb": 28.3214,
+        "psnr_y": 28.3723,
+        "ssim": 0.93787,
+        "lpips": 0.04934,
+        "edge_psnr": 15.2684,
+        "edge_f1": 0.7934,
+        "flat_dc_mae_255": 0.1207,
+        "hud_psnr": 16.7694
+      },
+      "unseen_2d_rpg": {
+        "n_frames": 120,
+        "psnr_rgb": 23.463,
+        "psnr_y": 23.3893,
+        "ssim": 0.9074,
+        "lpips": 0.13078,
+        "edge_psnr": 21.1721,
+        "edge_f1": 0.8632,
+        "flat_dc_mae_255": 1.4306,
+        "hud_psnr": null
+      },
+      "temporal_120_flicker_255": 3.6055,
+      "mean_3d_psnr": 32.9841
+    },
+    "s2d_c64b3_m4_fp32": {
+      "unseen_srgd_ue5": {
+        "n_frames": 100,
+        "psnr_rgb": 36.2923,
+        "psnr_y": 36.3597,
+        "ssim": 0.96145,
+        "lpips": 0.03592,
+        "edge_psnr": 37.7832,
+        "edge_f1": 0.9108,
+        "flat_dc_mae_255": 0.0516,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_no_aa": {
+        "n_frames": 100,
+        "psnr_rgb": 34.5917,
+        "psnr_y": 34.7997,
+        "ssim": 0.9488,
+        "lpips": 0.04557,
+        "edge_psnr": 35.4635,
+        "edge_f1": 0.9037,
+        "flat_dc_mae_255": 0.0698,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_taa": {
+        "n_frames": 80,
+        "psnr_rgb": 32.6549,
+        "psnr_y": 32.9679,
+        "ssim": 0.93125,
+        "lpips": 0.09326,
+        "edge_psnr": 32.7302,
+        "edge_f1": 0.8748,
+        "flat_dc_mae_255": 0.0864,
+        "hud_psnr": null
+      },
+      "unseen_3d_hud_text": {
+        "n_frames": 80,
+        "psnr_rgb": 28.2734,
+        "psnr_y": 28.3234,
+        "ssim": 0.93804,
+        "lpips": 0.05258,
+        "edge_psnr": 15.2873,
+        "edge_f1": 0.7932,
+        "flat_dc_mae_255": 0.1223,
+        "hud_psnr": 16.7474
+      },
+      "unseen_2d_rpg": {
+        "n_frames": 120,
+        "psnr_rgb": 23.5585,
+        "psnr_y": 23.4987,
+        "ssim": 0.90837,
+        "lpips": 0.15115,
+        "edge_psnr": 21.3459,
+        "edge_f1": 0.8643,
+        "flat_dc_mae_255": 1.4189,
+        "hud_psnr": null
+      },
+      "temporal_120_flicker_255": 3.5865,
+      "mean_3d_psnr": 32.9531
+    },
+    "s2d_c64b3_m4_xint8": {
+      "unseen_srgd_ue5": {
+        "n_frames": 100,
+        "psnr_rgb": 36.2497,
+        "psnr_y": 36.3213,
+        "ssim": 0.96118,
+        "lpips": 0.03188,
+        "edge_psnr": 37.7442,
+        "edge_f1": 0.9103,
+        "flat_dc_mae_255": 0.0529,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_no_aa": {
+        "n_frames": 100,
+        "psnr_rgb": 34.567,
+        "psnr_y": 34.7752,
+        "ssim": 0.94857,
+        "lpips": 0.04103,
+        "edge_psnr": 35.3913,
+        "edge_f1": 0.9036,
+        "flat_dc_mae_255": 0.0696,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_taa": {
+        "n_frames": 80,
+        "psnr_rgb": 32.7946,
+        "psnr_y": 33.1293,
+        "ssim": 0.9321,
+        "lpips": 0.08329,
+        "edge_psnr": 33.1236,
+        "edge_f1": 0.8792,
+        "flat_dc_mae_255": 0.0889,
+        "hud_psnr": null
+      },
+      "unseen_3d_hud_text": {
+        "n_frames": 80,
+        "psnr_rgb": 28.3342,
+        "psnr_y": 28.3885,
+        "ssim": 0.93795,
+        "lpips": 0.04893,
+        "edge_psnr": 15.2511,
+        "edge_f1": 0.7932,
+        "flat_dc_mae_255": 0.1212,
+        "hud_psnr": 16.8065
+      },
+      "unseen_2d_rpg": {
+        "n_frames": 120,
+        "psnr_rgb": 23.6004,
+        "psnr_y": 23.5481,
+        "ssim": 0.90932,
+        "lpips": 0.14203,
+        "edge_psnr": 21.4039,
+        "edge_f1": 0.8679,
+        "flat_dc_mae_255": 1.3999,
+        "hud_psnr": null
+      },
+      "temporal_120_flicker_255": 3.613,
+      "mean_3d_psnr": 32.9864
+    },
+    "s2d_c64b3_k5_m4_fp32": {
+      "unseen_srgd_ue5": {
+        "n_frames": 100,
+        "psnr_rgb": 36.2478,
+        "psnr_y": 36.3123,
+        "ssim": 0.96116,
+        "lpips": 0.03647,
+        "edge_psnr": 37.7534,
+        "edge_f1": 0.9106,
+        "flat_dc_mae_255": 0.0519,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_no_aa": {
+        "n_frames": 100,
+        "psnr_rgb": 34.5054,
+        "psnr_y": 34.7078,
+        "ssim": 0.94834,
+        "lpips": 0.04597,
+        "edge_psnr": 35.3534,
+        "edge_f1": 0.9031,
+        "flat_dc_mae_255": 0.0688,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_taa": {
+        "n_frames": 80,
+        "psnr_rgb": 32.636,
+        "psnr_y": 32.9477,
+        "ssim": 0.93021,
+        "lpips": 0.09401,
+        "edge_psnr": 32.7828,
+        "edge_f1": 0.874,
+        "flat_dc_mae_255": 0.0888,
+        "hud_psnr": null
+      },
+      "unseen_3d_hud_text": {
+        "n_frames": 80,
+        "psnr_rgb": 28.3533,
+        "psnr_y": 28.4061,
+        "ssim": 0.93786,
+        "lpips": 0.05289,
+        "edge_psnr": 15.3447,
+        "edge_f1": 0.7937,
+        "flat_dc_mae_255": 0.1204,
+        "hud_psnr": 16.8576
+      },
+      "unseen_2d_rpg": {
+        "n_frames": 120,
+        "psnr_rgb": 23.3994,
+        "psnr_y": 23.3311,
+        "ssim": 0.90548,
+        "lpips": 0.15481,
+        "edge_psnr": 21.164,
+        "edge_f1": 0.8619,
+        "flat_dc_mae_255": 1.4249,
+        "hud_psnr": null
+      },
+      "temporal_120_flicker_255": 3.6021,
+      "mean_3d_psnr": 32.9356
+    },
+    "s2d_c64b3_k5_m4_xint8": {
+      "unseen_srgd_ue5": {
+        "n_frames": 100,
+        "psnr_rgb": 36.1799,
+        "psnr_y": 36.2551,
+        "ssim": 0.96041,
+        "lpips": 0.03315,
+        "edge_psnr": 37.6889,
+        "edge_f1": 0.9098,
+        "flat_dc_mae_255": 0.0569,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_no_aa": {
+        "n_frames": 100,
+        "psnr_rgb": 34.4688,
+        "psnr_y": 34.6779,
+        "ssim": 0.94761,
+        "lpips": 0.04153,
+        "edge_psnr": 35.3184,
+        "edge_f1": 0.9025,
+        "flat_dc_mae_255": 0.0758,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_taa": {
+        "n_frames": 80,
+        "psnr_rgb": 32.6971,
+        "psnr_y": 33.031,
+        "ssim": 0.93029,
+        "lpips": 0.08583,
+        "edge_psnr": 32.9792,
+        "edge_f1": 0.876,
+        "flat_dc_mae_255": 0.0938,
+        "hud_psnr": null
+      },
+      "unseen_3d_hud_text": {
+        "n_frames": 80,
+        "psnr_rgb": 28.3467,
+        "psnr_y": 28.4028,
+        "ssim": 0.93715,
+        "lpips": 0.04924,
+        "edge_psnr": 15.3256,
+        "edge_f1": 0.7939,
+        "flat_dc_mae_255": 0.1259,
+        "hud_psnr": 16.8503
+      },
+      "unseen_2d_rpg": {
+        "n_frames": 120,
+        "psnr_rgb": 23.5132,
+        "psnr_y": 23.4497,
+        "ssim": 0.90654,
+        "lpips": 0.14827,
+        "edge_psnr": 21.3442,
+        "edge_f1": 0.8644,
+        "flat_dc_mae_255": 1.4444,
+        "hud_psnr": null
+      },
+      "temporal_120_flicker_255": 3.6462,
+      "mean_3d_psnr": 32.9231
+    },
+    "s2d_c32b4_m4_fp32": {
+      "unseen_srgd_ue5": {
+        "n_frames": 100,
+        "psnr_rgb": 36.1364,
+        "psnr_y": 36.1967,
+        "ssim": 0.96068,
+        "lpips": 0.03597,
+        "edge_psnr": 37.6799,
+        "edge_f1": 0.9093,
+        "flat_dc_mae_255": 0.0537,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_no_aa": {
+        "n_frames": 100,
+        "psnr_rgb": 34.3084,
+        "psnr_y": 34.4931,
+        "ssim": 0.94716,
+        "lpips": 0.04671,
+        "edge_psnr": 35.0921,
+        "edge_f1": 0.9008,
+        "flat_dc_mae_255": 0.0714,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_taa": {
+        "n_frames": 80,
+        "psnr_rgb": 32.4909,
+        "psnr_y": 32.7872,
+        "ssim": 0.92924,
+        "lpips": 0.09662,
+        "edge_psnr": 32.5067,
+        "edge_f1": 0.8706,
+        "flat_dc_mae_255": 0.0873,
+        "hud_psnr": null
+      },
+      "unseen_3d_hud_text": {
+        "n_frames": 80,
+        "psnr_rgb": 28.1527,
+        "psnr_y": 28.198,
+        "ssim": 0.9363,
+        "lpips": 0.05369,
+        "edge_psnr": 15.2227,
+        "edge_f1": 0.7905,
+        "flat_dc_mae_255": 0.1247,
+        "hud_psnr": 16.6647
+      },
+      "unseen_2d_rpg": {
+        "n_frames": 120,
+        "psnr_rgb": 22.8746,
+        "psnr_y": 22.7869,
+        "ssim": 0.89584,
+        "lpips": 0.1605,
+        "edge_psnr": 20.4868,
+        "edge_f1": 0.8508,
+        "flat_dc_mae_255": 1.5186,
+        "hud_psnr": null
+      },
+      "temporal_120_flicker_255": 3.6743,
+      "mean_3d_psnr": 32.7721
+    },
+    "s2d_c32b4_m4_xint8": {
+      "unseen_srgd_ue5": {
+        "n_frames": 100,
+        "psnr_rgb": 36.0762,
+        "psnr_y": 36.1367,
+        "ssim": 0.96011,
+        "lpips": 0.03319,
+        "edge_psnr": 37.5617,
+        "edge_f1": 0.9078,
+        "flat_dc_mae_255": 0.0534,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_no_aa": {
+        "n_frames": 100,
+        "psnr_rgb": 34.2687,
+        "psnr_y": 34.452,
+        "ssim": 0.94656,
+        "lpips": 0.04309,
+        "edge_psnr": 34.9907,
+        "edge_f1": 0.8996,
+        "flat_dc_mae_255": 0.0719,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_taa": {
+        "n_frames": 80,
+        "psnr_rgb": 32.6179,
+        "psnr_y": 32.9315,
+        "ssim": 0.93006,
+        "lpips": 0.08573,
+        "edge_psnr": 32.8938,
+        "edge_f1": 0.8764,
+        "flat_dc_mae_255": 0.0901,
+        "hud_psnr": null
+      },
+      "unseen_3d_hud_text": {
+        "n_frames": 80,
+        "psnr_rgb": 28.178,
+        "psnr_y": 28.2253,
+        "ssim": 0.93578,
+        "lpips": 0.05079,
+        "edge_psnr": 15.1784,
+        "edge_f1": 0.788,
+        "flat_dc_mae_255": 0.1249,
+        "hud_psnr": 16.6915
+      },
+      "unseen_2d_rpg": {
+        "n_frames": 120,
+        "psnr_rgb": 22.8038,
+        "psnr_y": 22.7135,
+        "ssim": 0.89465,
+        "lpips": 0.15448,
+        "edge_psnr": 20.3875,
+        "edge_f1": 0.849,
+        "flat_dc_mae_255": 1.5491,
+        "hud_psnr": null
+      },
+      "temporal_120_flicker_255": 3.7148,
+      "mean_3d_psnr": 32.7852
+    },
+    "unet_perf_m4_fp32": {
+      "unseen_srgd_ue5": {
+        "n_frames": 100,
+        "psnr_rgb": 36.0441,
+        "psnr_y": 36.0884,
+        "ssim": 0.9603,
+        "lpips": 0.03863,
+        "edge_psnr": 37.5838,
+        "edge_f1": 0.9092,
+        "flat_dc_mae_255": 0.0529,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_no_aa": {
+        "n_frames": 100,
+        "psnr_rgb": 34.2578,
+        "psnr_y": 34.4255,
+        "ssim": 0.94657,
+        "lpips": 0.04797,
+        "edge_psnr": 35.1898,
+        "edge_f1": 0.8997,
+        "flat_dc_mae_255": 0.0709,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_taa": {
+        "n_frames": 80,
+        "psnr_rgb": 32.2739,
+        "psnr_y": 32.5192,
+        "ssim": 0.92748,
+        "lpips": 0.10475,
+        "edge_psnr": 32.0502,
+        "edge_f1": 0.8604,
+        "flat_dc_mae_255": 0.0854,
+        "hud_psnr": null
+      },
+      "unseen_3d_hud_text": {
+        "n_frames": 80,
+        "psnr_rgb": 28.1477,
+        "psnr_y": 28.1899,
+        "ssim": 0.93567,
+        "lpips": 0.05527,
+        "edge_psnr": 15.2687,
+        "edge_f1": 0.7888,
+        "flat_dc_mae_255": 0.1257,
+        "hud_psnr": 16.6611
+      },
+      "unseen_2d_rpg": {
+        "n_frames": 120,
+        "psnr_rgb": 23.4237,
+        "psnr_y": 23.3635,
+        "ssim": 0.89693,
+        "lpips": 0.15722,
+        "edge_psnr": 21.1338,
+        "edge_f1": 0.8596,
+        "flat_dc_mae_255": 1.595,
+        "hud_psnr": null
+      },
+      "temporal_120_flicker_255": 3.6972,
+      "mean_3d_psnr": 32.6809
+    },
+    "unet_perf_m4_xint8": {
+      "unseen_srgd_ue5": {
+        "n_frames": 100,
+        "psnr_rgb": 35.9817,
+        "psnr_y": 36.0292,
+        "ssim": 0.95933,
+        "lpips": 0.03354,
+        "edge_psnr": 37.4578,
+        "edge_f1": 0.907,
+        "flat_dc_mae_255": 0.06,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_no_aa": {
+        "n_frames": 100,
+        "psnr_rgb": 34.2098,
+        "psnr_y": 34.3819,
+        "ssim": 0.94512,
+        "lpips": 0.04455,
+        "edge_psnr": 35.0765,
+        "edge_f1": 0.8962,
+        "flat_dc_mae_255": 0.077,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_taa": {
+        "n_frames": 80,
+        "psnr_rgb": 32.5247,
+        "psnr_y": 32.8095,
+        "ssim": 0.92977,
+        "lpips": 0.08449,
+        "edge_psnr": 32.9272,
+        "edge_f1": 0.8762,
+        "flat_dc_mae_255": 0.0956,
+        "hud_psnr": null
+      },
+      "unseen_3d_hud_text": {
+        "n_frames": 80,
+        "psnr_rgb": 28.1662,
+        "psnr_y": 28.2126,
+        "ssim": 0.93449,
+        "lpips": 0.05203,
+        "edge_psnr": 15.2573,
+        "edge_f1": 0.7881,
+        "flat_dc_mae_255": 0.1305,
+        "hud_psnr": 16.6844
+      },
+      "unseen_2d_rpg": {
+        "n_frames": 120,
+        "psnr_rgb": 23.4328,
+        "psnr_y": 23.3697,
+        "ssim": 0.89619,
+        "lpips": 0.14837,
+        "edge_psnr": 21.143,
+        "edge_f1": 0.858,
+        "flat_dc_mae_255": 1.603,
+        "hud_psnr": null
+      },
+      "temporal_120_flicker_255": 3.7495,
+      "mean_3d_psnr": 32.7206
+    },
+    "unet_quality_m4_fp32": {
+      "unseen_srgd_ue5": {
+        "n_frames": 100,
+        "psnr_rgb": 36.09,
+        "psnr_y": 36.1307,
+        "ssim": 0.96088,
+        "lpips": 0.03248,
+        "edge_psnr": 37.672,
+        "edge_f1": 0.9102,
+        "flat_dc_mae_255": 0.0514,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_no_aa": {
+        "n_frames": 100,
+        "psnr_rgb": 34.3522,
+        "psnr_y": 34.5158,
+        "ssim": 0.94726,
+        "lpips": 0.04212,
+        "edge_psnr": 35.3643,
+        "edge_f1": 0.9007,
+        "flat_dc_mae_255": 0.0682,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_taa": {
+        "n_frames": 80,
+        "psnr_rgb": 32.8551,
+        "psnr_y": 33.1437,
+        "ssim": 0.93569,
+        "lpips": 0.07165,
+        "edge_psnr": 33.6798,
+        "edge_f1": 0.8888,
+        "flat_dc_mae_255": 0.0901,
+        "hud_psnr": null
+      },
+      "unseen_3d_hud_text": {
+        "n_frames": 80,
+        "psnr_rgb": 28.3463,
+        "psnr_y": 28.3921,
+        "ssim": 0.9369,
+        "lpips": 0.05098,
+        "edge_psnr": 15.4026,
+        "edge_f1": 0.7924,
+        "flat_dc_mae_255": 0.1217,
+        "hud_psnr": 16.8627
+      },
+      "unseen_2d_rpg": {
+        "n_frames": 120,
+        "psnr_rgb": 23.6909,
+        "psnr_y": 23.6353,
+        "ssim": 0.89863,
+        "lpips": 0.14415,
+        "edge_psnr": 21.3991,
+        "edge_f1": 0.856,
+        "flat_dc_mae_255": 1.5607,
+        "hud_psnr": null
+      },
+      "temporal_120_flicker_255": 3.6592,
+      "mean_3d_psnr": 32.9109
+    },
+    "unet_quality_m4_xint8": {
+      "unseen_srgd_ue5": {
+        "n_frames": 100,
+        "psnr_rgb": 36.0485,
+        "psnr_y": 36.0939,
+        "ssim": 0.96002,
+        "lpips": 0.0347,
+        "edge_psnr": 37.5698,
+        "edge_f1": 0.9083,
+        "flat_dc_mae_255": 0.0527,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_no_aa": {
+        "n_frames": 100,
+        "psnr_rgb": 34.309,
+        "psnr_y": 34.4768,
+        "ssim": 0.94623,
+        "lpips": 0.04463,
+        "edge_psnr": 35.2713,
+        "edge_f1": 0.8988,
+        "flat_dc_mae_255": 0.07,
+        "hud_psnr": null
+      },
+      "unseen_aaa_multi_taa": {
+        "n_frames": 80,
+        "psnr_rgb": 32.7512,
+        "psnr_y": 33.0362,
+        "ssim": 0.933,
+        "lpips": 0.07724,
+        "edge_psnr": 33.4141,
+        "edge_f1": 0.8839,
+        "flat_dc_mae_255": 0.0924,
+        "hud_psnr": null
+      },
+      "unseen_3d_hud_text": {
+        "n_frames": 80,
+        "psnr_rgb": 28.3174,
+        "psnr_y": 28.3628,
+        "ssim": 0.93599,
+        "lpips": 0.05274,
+        "edge_psnr": 15.4388,
+        "edge_f1": 0.7944,
+        "flat_dc_mae_255": 0.1228,
+        "hud_psnr": 16.839
+      },
+      "unseen_2d_rpg": {
+        "n_frames": 120,
+        "psnr_rgb": 23.7119,
+        "psnr_y": 23.6562,
+        "ssim": 0.89914,
+        "lpips": 0.14593,
+        "edge_psnr": 21.4415,
+        "edge_f1": 0.858,
+        "flat_dc_mae_255": 1.569,
+        "hud_psnr": null
+      },
+      "temporal_120_flicker_255": 3.6901,
+      "mean_3d_psnr": 32.8565
+    }
+  }
+}

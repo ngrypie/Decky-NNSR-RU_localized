@@ -1,0 +1,74 @@
+# Python & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+.mypy_cache/
+.tmp/
+
+# Raw large downloaded archives & extracted full datasets (keep manifests/metadata)
+datasets/raw/
+datasets/raw_v2/
+datasets/srgd_extracted/
+datasets/kenney_raw/
+datasets/rpg2d_rendered/
+datasets/cache/
+datasets/calib_720p_v2/
+datasets/unseen_bench_720p_v2/
+datasets/unseen_bench_720p_v3/
+datasets/val_720p_v3/
+results/ally_x_hardware/b2/
+results/ally_x_hardware/b3/
+**/ort_profile*.json
+ort_profile*.json
+*.tar.gz
+*.tar
+*.zip
+!releases/*.zip
+*.7z
+*.parquet
+
+# Large intermediate checkpoints (keep key final teacher & M4 student best.pt weights tracked)
+checkpoints/*/last.pt
+checkpoints/*/step_*.pt
+checkpoints/*/*.pt
+!checkpoints/naf_teacher_s2/best.pt
+!checkpoints/s2d_c64b1_m4/best.pt
+!checkpoints/s2d_c64b1_m4_qat/best.pt
+!checkpoints/s2d_c64b2_m4/best.pt
+!checkpoints/s2d_c64b2_m4_qat/best.pt
+!checkpoints/unet_perf_m4_qat/best.pt
+!checkpoints/unet_quality_m4_qat/best.pt
+
+# Build outputs
+**/build/
+deployment/native_bench/build/
+deployment/decky_plugin/node_modules/
+*.o
+*.so
+!prebuilt/linux-x86_64/*.so
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Large uncompressed raw frames & golden test vector arrays (regenerable; keep on disk, skip in git)
+*.ppm
+deployment/test_vectors/*.npz
+deployment/onnx/early_bringup/
+quantized_info.csv
+
+# Regenerable HIL NAS random-weight candidate ONNX binaries (keep manifests & sweep JSON)
+results/hil_candidates/fp32/
+results/hil_candidates/xint8/
+results/hil_candidates/u8io/
+
+# Intermediate FP32 ONNX dumps & HIL probe ONNX binaries (keep deployable u8io & export_manifest)
+deployment/onnx/*_npucore_fp32.onnx
+deployment/onnx/pureconv/
+deployment/onnx/hil_*/
+
+

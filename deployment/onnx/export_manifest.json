@@ -1,0 +1,1450 @@
+[
+  {
+    "run_name": "s2d_nano_rgb_540p",
+    "scale": "540p",
+    "model": "s2d_autosr_nano_rgb",
+    "exports": [
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/s2d_nano_rgb_540p_npucore_fp32.onnx",
+        "size_kb": 288.15,
+        "sha256": "a5bae2f9a4b37e3010b2cd0557be1481578ac9c30500137514fd0e14eaef86ec",
+        "input_shape": [
+          1,
+          12,
+          270,
+          480
+        ],
+        "output_shape": [
+          1,
+          3,
+          1080,
+          1920
+        ],
+        "pt_vs_ort_max_abs_diff": 7.189810276031494e-07,
+        "pt_vs_ort_mean_abs_diff": 2.8643256655414007e-09,
+        "kind": "npu_core",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_nano_rgb_540p_golden.npz"
+      },
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/pureconv/s2d_nano_rgb_540p_pureconv_fp32.onnx",
+        "size_kb": 288.05,
+        "sha256": "3988176b6d9ba8c7bdd8ff6ef17a4f3f0ff17d93023be3c0b872af1a37c8bc3d",
+        "input_shape": [
+          1,
+          12,
+          270,
+          480
+        ],
+        "output_shape": [
+          1,
+          48,
+          270,
+          480
+        ],
+        "pt_vs_ort_max_abs_diff": 7.189810276031494e-07,
+        "pt_vs_ort_mean_abs_diff": 2.8643265537198204e-09,
+        "kind": "npu_pureconv",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_nano_rgb_540p_golden.npz"
+      }
+    ]
+  },
+  {
+    "run_name": "s2d_balanced_rgb_540p",
+    "scale": "540p",
+    "model": "s2d_autosr_balanced_rgb",
+    "exports": [
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/s2d_balanced_rgb_540p_npucore_fp32.onnx",
+        "size_kb": 755.55,
+        "sha256": "72b01a66a613c589c6a058afc139daa5cd5f790147afe4c5cea51541304e2af4",
+        "input_shape": [
+          1,
+          12,
+          270,
+          480
+        ],
+        "output_shape": [
+          1,
+          3,
+          1080,
+          1920
+        ],
+        "pt_vs_ort_max_abs_diff": 1.4975666999816895e-06,
+        "pt_vs_ort_mean_abs_diff": 2.8593887257954975e-09,
+        "kind": "npu_core",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_balanced_rgb_540p_golden.npz"
+      },
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/pureconv/s2d_balanced_rgb_540p_pureconv_fp32.onnx",
+        "size_kb": 755.45,
+        "sha256": "b400420ff4296019930621e2d01895a1b56b1ad441c8a71e535354256a18c9ea",
+        "input_shape": [
+          1,
+          12,
+          270,
+          480
+        ],
+        "output_shape": [
+          1,
+          48,
+          270,
+          480
+        ],
+        "pt_vs_ort_max_abs_diff": 1.4975666999816895e-06,
+        "pt_vs_ort_mean_abs_diff": 2.859387171483263e-09,
+        "kind": "npu_pureconv",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_balanced_rgb_540p_golden.npz"
+      }
+    ]
+  },
+  {
+    "run_name": "s2d_nano_y_720p",
+    "scale": "720p",
+    "model": "s2d_autosr_nano_y",
+    "exports": [
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/s2d_nano_y_720p_npucore_fp32.onnx",
+        "size_kb": 235.12,
+        "sha256": "1ed2b0c165047ba2b1498c514fa5e7328871a1bdb896e4d211e35df3f477409d",
+        "input_shape": [
+          1,
+          4,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          1,
+          1080,
+          1920
+        ],
+        "pt_vs_ort_max_abs_diff": 5.718320608139038e-07,
+        "pt_vs_ort_mean_abs_diff": 1.754292489053455e-09,
+        "kind": "npu_core",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_nano_y_720p_golden.npz"
+      },
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/pureconv/s2d_nano_y_720p_pureconv_fp32.onnx",
+        "size_kb": 235.02,
+        "sha256": "761d86581cc9653525df13010ca9b0ad889081cc8938af5c85785e476329508e",
+        "input_shape": [
+          1,
+          4,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          9,
+          360,
+          640
+        ],
+        "pt_vs_ort_max_abs_diff": 5.718320608139038e-07,
+        "pt_vs_ort_mean_abs_diff": 1.7542920449642452e-09,
+        "kind": "npu_pureconv",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_nano_y_720p_golden.npz"
+      }
+    ]
+  },
+  {
+    "run_name": "s2d_nano_rgb_720p",
+    "scale": "720p",
+    "model": "s2d_autosr_nano_rgb",
+    "exports": [
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/s2d_nano_rgb_720p_npucore_fp32.onnx",
+        "size_kb": 264.45,
+        "sha256": "f81c778a7f3a2fec6e1080e071ff0df60765aecd45faa8106e5b9c3da130c64d",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          3,
+          1080,
+          1920
+        ],
+        "pt_vs_ort_max_abs_diff": 9.201467037200928e-07,
+        "pt_vs_ort_mean_abs_diff": 2.5708293271975435e-09,
+        "kind": "npu_core",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_nano_rgb_720p_golden.npz"
+      },
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/pureconv/s2d_nano_rgb_720p_pureconv_fp32.onnx",
+        "size_kb": 264.34,
+        "sha256": "4e23f07f16d3f0a64b0cd75256186a753d876eee44c7f7df2b5ae6c6a89b7ca2",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          27,
+          360,
+          640
+        ],
+        "pt_vs_ort_max_abs_diff": 9.201467037200928e-07,
+        "pt_vs_ort_mean_abs_diff": 2.5708291051529386e-09,
+        "kind": "npu_pureconv",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_nano_rgb_720p_golden.npz"
+      }
+    ]
+  },
+  {
+    "run_name": "s2d_balanced_rgb_720p",
+    "scale": "720p",
+    "model": "s2d_autosr_balanced_rgb",
+    "exports": [
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/s2d_balanced_rgb_720p_npucore_fp32.onnx",
+        "size_kb": 720.03,
+        "sha256": "912f3f1d0e6a0c6c6cd0d35e0aea18daac4fa2a63d6d41b89ac4423191f84158",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          3,
+          1080,
+          1920
+        ],
+        "pt_vs_ort_max_abs_diff": 7.841736078262329e-07,
+        "pt_vs_ort_mean_abs_diff": 2.773964613567159e-09,
+        "kind": "npu_core",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_balanced_rgb_720p_golden.npz"
+      },
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/pureconv/s2d_balanced_rgb_720p_pureconv_fp32.onnx",
+        "size_kb": 719.93,
+        "sha256": "2f3271f8cdb1ebad014538298721523ccc343d769f2e27f54e2f7b4702546b51",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          27,
+          360,
+          640
+        ],
+        "pt_vs_ort_max_abs_diff": 7.841736078262329e-07,
+        "pt_vs_ort_mean_abs_diff": 2.7739630592549247e-09,
+        "kind": "npu_pureconv",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_balanced_rgb_720p_golden.npz"
+      }
+    ]
+  },
+  {
+    "run_name": "s2d_pro_rgb_720p",
+    "scale": "720p",
+    "model": "s2d_autosr_pro_rgb",
+    "exports": [
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/s2d_pro_rgb_720p_npucore_fp32.onnx",
+        "size_kb": 1535.87,
+        "sha256": "9eb53cdce2283a3ece70adfd157df19ba9a6f135a490461501c6c0ca781fc82f",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          3,
+          1080,
+          1920
+        ],
+        "pt_vs_ort_max_abs_diff": 8.50181095302105e-07,
+        "pt_vs_ort_mean_abs_diff": 2.8439697263848984e-09,
+        "kind": "npu_core",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_pro_rgb_720p_golden.npz"
+      },
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/pureconv/s2d_pro_rgb_720p_pureconv_fp32.onnx",
+        "size_kb": 1535.77,
+        "sha256": "099d4454cca43f7159d6b89a11226ac1e40cb18500a5656225e6251b0508f5ee",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          27,
+          360,
+          640
+        ],
+        "pt_vs_ort_max_abs_diff": 8.50181095302105e-07,
+        "pt_vs_ort_mean_abs_diff": 2.843968172072664e-09,
+        "kind": "npu_pureconv",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_pro_rgb_720p_golden.npz"
+      }
+    ]
+  },
+  {
+    "run_name": "repgamesr_flat_y_720p",
+    "scale": "720p",
+    "model": "repgamesr_small_y",
+    "exports": [
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/pureconv/repgamesr_flat_y_720p_pureconv_fp32.onnx",
+        "size_kb": 268.19,
+        "sha256": "b2f76c620d61f7ecd52d37b82d8f4e757e39fe31faae87e231866d9ec84ab8f5",
+        "input_shape": [
+          1,
+          1,
+          720,
+          1280
+        ],
+        "output_shape": [
+          1,
+          9,
+          360,
+          640
+        ],
+        "pt_vs_ort_max_abs_diff": 1.2665987014770508e-07,
+        "pt_vs_ort_mean_abs_diff": 7.575915450530601e-10,
+        "kind": "repgamesr_flat_pureconv"
+      }
+    ]
+  },
+  {
+    "run_name": "s2d_balanced_direct_900p",
+    "scale": "900p",
+    "model": "s2d_autosr_balanced_rgb",
+    "exports": [
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/s2d_balanced_direct_900p_npucore_fp32.onnx",
+        "size_kb": 850.81,
+        "sha256": "4cbfcc44e8deac7270b1ba9959c00bead3f7244e12288385579167bf1efabbbc",
+        "input_shape": [
+          1,
+          75,
+          180,
+          320
+        ],
+        "output_shape": [
+          1,
+          3,
+          1080,
+          1920
+        ],
+        "pt_vs_ort_max_abs_diff": 8.046627044677734e-07,
+        "pt_vs_ort_mean_abs_diff": 7.289829850876117e-10,
+        "kind": "npu_core",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_balanced_direct_900p_golden.npz"
+      },
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/pureconv/s2d_balanced_direct_900p_pureconv_fp32.onnx",
+        "size_kb": 850.71,
+        "sha256": "f5699119f8137a482c0e61ed6af43de886e6ffb6cb77a425f7c366fc392a3690",
+        "input_shape": [
+          1,
+          75,
+          180,
+          320
+        ],
+        "output_shape": [
+          1,
+          108,
+          180,
+          320
+        ],
+        "pt_vs_ort_max_abs_diff": 8.046627044677734e-07,
+        "pt_vs_ort_mean_abs_diff": 7.289831516210654e-10,
+        "kind": "npu_pureconv",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_balanced_direct_900p_golden.npz"
+      }
+    ]
+  },
+  {
+    "run_name": "s2d_balanced_hybrid_900p",
+    "scale": "900p",
+    "model": "s2d_autosr_balanced_hybrid",
+    "exports": [
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/s2d_balanced_hybrid_900p_npucore_fp32.onnx",
+        "size_kb": 694.66,
+        "sha256": "0e0f0dc6b68de5134525bcc48333ea03e4268debad18db7087fa61cd2cd8f29f",
+        "input_shape": [
+          1,
+          12,
+          450,
+          800
+        ],
+        "output_shape": [
+          1,
+          3,
+          900,
+          1600
+        ],
+        "pt_vs_ort_max_abs_diff": 7.711350917816162e-07,
+        "pt_vs_ort_mean_abs_diff": 1.8409406221664426e-09,
+        "kind": "npu_core",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_balanced_hybrid_900p_golden.npz"
+      },
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/pureconv/s2d_balanced_hybrid_900p_pureconv_fp32.onnx",
+        "size_kb": 694.56,
+        "sha256": "cb5e92d44c10ee9f78926c06a1f7cf2a0aafadecc810a5f9b30cfc143fdb01e7",
+        "input_shape": [
+          1,
+          12,
+          450,
+          800
+        ],
+        "output_shape": [
+          1,
+          12,
+          450,
+          800
+        ],
+        "pt_vs_ort_max_abs_diff": 7.711350917816162e-07,
+        "pt_vs_ort_mean_abs_diff": 1.8409433977240042e-09,
+        "kind": "npu_pureconv",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_balanced_hybrid_900p_golden.npz"
+      }
+    ]
+  },
+  {
+    "run_name": "s2d_balanced_rgb_720p_kd",
+    "scale": "720p",
+    "model": "s2d_autosr_balanced_rgb_v2",
+    "exports": [
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/s2d_balanced_rgb_720p_kd_npucore_fp32.onnx",
+        "size_kb": 720.03,
+        "sha256": "8322f2f724447ecef7c393063da9693a3ffcd7dc3fc636ae6ad00b976af8fb79",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          3,
+          1080,
+          1920
+        ],
+        "pt_vs_ort_max_abs_diff": 3.127381205558777e-06,
+        "pt_vs_ort_mean_abs_diff": 6.45083764183596e-09,
+        "kind": "npu_core",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_balanced_rgb_720p_kd_golden.npz"
+      },
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/pureconv/s2d_balanced_rgb_720p_kd_pureconv_fp32.onnx",
+        "size_kb": 719.93,
+        "sha256": "dded73d53b7599c3ffce252c8825a4025c6c4173ca61e91cb189a0cb7e81b0be",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          27,
+          360,
+          640
+        ],
+        "pt_vs_ort_max_abs_diff": 3.127381205558777e-06,
+        "pt_vs_ort_mean_abs_diff": 6.450832312765442e-09,
+        "kind": "npu_pureconv",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_balanced_rgb_720p_kd_golden.npz"
+      }
+    ]
+  },
+  {
+    "run_name": "s2d_nano_rgb_720p_kd",
+    "scale": "720p",
+    "model": "s2d_autosr_nano_rgb_v2",
+    "exports": [
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/s2d_nano_rgb_720p_kd_npucore_fp32.onnx",
+        "size_kb": 264.45,
+        "sha256": "6c045e30fcda635e0ffb6e944593806c5329bf28aafd04e203d967bb71bf63fd",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          3,
+          1080,
+          1920
+        ],
+        "pt_vs_ort_max_abs_diff": 1.0700896382331848e-06,
+        "pt_vs_ort_mean_abs_diff": 3.923727565080526e-09,
+        "kind": "npu_core",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_nano_rgb_720p_kd_golden.npz"
+      },
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/pureconv/s2d_nano_rgb_720p_kd_pureconv_fp32.onnx",
+        "size_kb": 264.34,
+        "sha256": "b37dd4ec9cb8556ba9641c700df483bd11ed898a99541405260835695c112372",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          27,
+          360,
+          640
+        ],
+        "pt_vs_ort_max_abs_diff": 1.0700896382331848e-06,
+        "pt_vs_ort_mean_abs_diff": 3.923729785526575e-09,
+        "kind": "npu_pureconv",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_nano_rgb_720p_kd_golden.npz"
+      }
+    ]
+  },
+  {
+    "run_name": "s2d_balanced_rgb_720p_3d",
+    "scale": "720p",
+    "model": "s2d_autosr_balanced_rgb_v2",
+    "exports": [
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/s2d_balanced_rgb_720p_3d_npucore_fp32.onnx",
+        "size_kb": 720.03,
+        "sha256": "f6ae0c8f447d25a5368da8cad4b0a7679c79535dc1623b175c61b5fc2fcae533",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          3,
+          1080,
+          1920
+        ],
+        "pt_vs_ort_max_abs_diff": 2.3711472749710083e-06,
+        "pt_vs_ort_mean_abs_diff": 6.643899652658547e-09,
+        "kind": "npu_core",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_balanced_rgb_720p_3d_golden.npz"
+      },
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/pureconv/s2d_balanced_rgb_720p_3d_pureconv_fp32.onnx",
+        "size_kb": 719.93,
+        "sha256": "e881a6bc7b9f9616e0c27b244adfbc88fd4569dc33b3f47a637d6bf028b2c096",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          27,
+          360,
+          640
+        ],
+        "pt_vs_ort_max_abs_diff": 2.3711472749710083e-06,
+        "pt_vs_ort_mean_abs_diff": 6.643908090353534e-09,
+        "kind": "npu_pureconv",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_balanced_rgb_720p_3d_golden.npz"
+      }
+    ]
+  },
+  {
+    "run_name": "s2d_nano_rgb_720p_3d",
+    "scale": "720p",
+    "model": "s2d_autosr_nano_rgb_v2",
+    "exports": [
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/s2d_nano_rgb_720p_3d_npucore_fp32.onnx",
+        "size_kb": 264.45,
+        "sha256": "c786250da27c0abb40106d449f920c79b9ad39468fb43a04e99725c9c7645868",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          3,
+          1080,
+          1920
+        ],
+        "pt_vs_ort_max_abs_diff": 1.1026859283447266e-06,
+        "pt_vs_ort_mean_abs_diff": 3.9859777700712584e-09,
+        "kind": "npu_core",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_nano_rgb_720p_3d_golden.npz"
+      },
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/pureconv/s2d_nano_rgb_720p_3d_pureconv_fp32.onnx",
+        "size_kb": 264.34,
+        "sha256": "b84e579217db363537cf5978aa85227061b239a2f7ccc1efda7930665265347c",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          27,
+          360,
+          640
+        ],
+        "pt_vs_ort_max_abs_diff": 1.1026859283447266e-06,
+        "pt_vs_ort_mean_abs_diff": 3.985975549625209e-09,
+        "kind": "npu_pureconv",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_nano_rgb_720p_3d_golden.npz"
+      }
+    ]
+  },
+  {
+    "run_name": "s2d_balanced_rgb_720p_v2",
+    "scale": "720p",
+    "model": "s2d_autosr_balanced_rgb_v2",
+    "exports": [
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/s2d_balanced_rgb_720p_v2_npucore_fp32.onnx",
+        "size_kb": 720.03,
+        "sha256": "dd0cd251f2941bd444166d6761b26ba1c8823ae5f73e8f167280c82a100ddce2",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          3,
+          1080,
+          1920
+        ],
+        "pt_vs_ort_max_abs_diff": 2.1066516637802124e-06,
+        "pt_vs_ort_mean_abs_diff": 1.0329408439702092e-08,
+        "kind": "npu_core",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_balanced_rgb_720p_v2_golden.npz"
+      },
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/pureconv/s2d_balanced_rgb_720p_v2_pureconv_fp32.onnx",
+        "size_kb": 719.93,
+        "sha256": "5865c2d9e86a8fd3cc031a32764a86d89b586e2a6d5948290a8a3d7fd1f2237e",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          27,
+          360,
+          640
+        ],
+        "pt_vs_ort_max_abs_diff": 2.1066516637802124e-06,
+        "pt_vs_ort_mean_abs_diff": 1.0329399557917895e-08,
+        "kind": "npu_pureconv",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_balanced_rgb_720p_v2_golden.npz"
+      }
+    ]
+  },
+  {
+    "run_name": "s2d_nano_rgb_720p_v2",
+    "scale": "720p",
+    "model": "s2d_autosr_nano_rgb_v2",
+    "exports": [
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/s2d_nano_rgb_720p_v2_npucore_fp32.onnx",
+        "size_kb": 264.45,
+        "sha256": "7821154546cc172326cb1703ef59218a4db9468497a52099608a9dff4b41b482",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          3,
+          1080,
+          1920
+        ],
+        "pt_vs_ort_max_abs_diff": 1.573469489812851e-06,
+        "pt_vs_ort_mean_abs_diff": 6.4462493121197895e-09,
+        "kind": "npu_core",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_nano_rgb_720p_v2_golden.npz"
+      },
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/pureconv/s2d_nano_rgb_720p_v2_pureconv_fp32.onnx",
+        "size_kb": 264.34,
+        "sha256": "67f40ffd6e426dcc8c3027b4e60643397227f33a98f20b2745268fe388a9253d",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          27,
+          360,
+          640
+        ],
+        "pt_vs_ort_max_abs_diff": 1.573469489812851e-06,
+        "pt_vs_ort_mean_abs_diff": 6.446254641190308e-09,
+        "kind": "npu_pureconv",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_nano_rgb_720p_v2_golden.npz"
+      }
+    ]
+  },
+  {
+    "run_name": "s2d_xax60_rgb_720p",
+    "scale": "720p",
+    "model": "s2d_autosr_xax60_rgb",
+    "exports": [
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/s2d_xax60_rgb_720p_npucore_fp32.onnx",
+        "size_kb": 667.86,
+        "sha256": "14b9bbcfd42cec2dbec96f06f709be9195550900c6e98c9e82a29ff75de0a24d",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          3,
+          1080,
+          1920
+        ],
+        "pt_vs_ort_max_abs_diff": 4.0978193283081055e-07,
+        "pt_vs_ort_mean_abs_diff": 4.196407665801871e-09,
+        "kind": "npu_core",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_xax60_rgb_720p_golden.npz"
+      },
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/pureconv/s2d_xax60_rgb_720p_pureconv_fp32.onnx",
+        "size_kb": 667.76,
+        "sha256": "131ce8c1cb6cb4bde2e16a6c91d048183ecd0bd5fe00687bc8c7871e97ab2ddd",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          27,
+          360,
+          640
+        ],
+        "pt_vs_ort_max_abs_diff": 4.0978193283081055e-07,
+        "pt_vs_ort_mean_abs_diff": 4.196407665801871e-09,
+        "kind": "npu_pureconv",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_xax60_rgb_720p_golden.npz"
+      }
+    ]
+  },
+  {
+    "run_name": "s2d_nano_c64b2_rgb_720p",
+    "scale": "720p",
+    "model": "s2d_autosr_nano_c64b2_rgb",
+    "exports": [
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/s2d_nano_c64b2_rgb_720p_npucore_fp32.onnx",
+        "size_kb": 378.53,
+        "sha256": "4855ddb621798301369c7b4047b11fd6d5d26f12e839af373f58aaccde10ca26",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          3,
+          1080,
+          1920
+        ],
+        "pt_vs_ort_max_abs_diff": 2.896413207054138e-07,
+        "pt_vs_ort_mean_abs_diff": 4.1034229347758355e-09,
+        "kind": "npu_core",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_nano_c64b2_rgb_720p_golden.npz"
+      },
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/pureconv/s2d_nano_c64b2_rgb_720p_pureconv_fp32.onnx",
+        "size_kb": 378.42,
+        "sha256": "3f5b23bc29599e56db7b88e74ccdf0d892bb509835c39b77f8dc73210137dd5c",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          27,
+          360,
+          640
+        ],
+        "pt_vs_ort_max_abs_diff": 2.896413207054138e-07,
+        "pt_vs_ort_mean_abs_diff": 4.1034229347758355e-09,
+        "kind": "npu_pureconv",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_nano_c64b2_rgb_720p_golden.npz"
+      }
+    ]
+  },
+  {
+    "run_name": "s2d_nano_c32b4_rgb_720p",
+    "scale": "720p",
+    "model": "s2d_autosr_nano_c32b4_rgb",
+    "exports": [
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/s2d_nano_c32b4_rgb_720p_npucore_fp32.onnx",
+        "size_kb": 191.36,
+        "sha256": "0d188fa736898273551de59248ba910eebfa533eb42a8cbae77c25fc3b4efa80",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          3,
+          1080,
+          1920
+        ],
+        "pt_vs_ort_max_abs_diff": 2.859160304069519e-07,
+        "pt_vs_ort_mean_abs_diff": 5.3609423567024805e-09,
+        "kind": "npu_core",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_nano_c32b4_rgb_720p_golden.npz"
+      },
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/pureconv/s2d_nano_c32b4_rgb_720p_pureconv_fp32.onnx",
+        "size_kb": 191.26,
+        "sha256": "adc9bdb1e260ac2a5818d873e23f0c181e25b20206a32c491c50e10908bfd8ac",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          27,
+          360,
+          640
+        ],
+        "pt_vs_ort_max_abs_diff": 2.859160304069519e-07,
+        "pt_vs_ort_mean_abs_diff": 5.3609423567024805e-09,
+        "kind": "npu_pureconv",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_nano_c32b4_rgb_720p_golden.npz"
+      }
+    ]
+  },
+  {
+    "run_name": "s2d_c32b4_r025_m2",
+    "scale": "720p",
+    "model": "s2d_autosr_nano_c32b4_rgb",
+    "exports": [
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/s2d_c32b4_r025_m2_npucore_fp32.onnx",
+        "size_kb": 191.36,
+        "sha256": "0349cb8b10f55b508b208f2788eab859c1409b08ec8e9d6748aa40e6172aa32e",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          3,
+          1080,
+          1920
+        ],
+        "pt_vs_ort_max_abs_diff": 5.350448191165924e-07,
+        "pt_vs_ort_mean_abs_diff": 4.1057774957664606e-09,
+        "kind": "npu_core",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_c32b4_r025_m2_golden.npz"
+      },
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/pureconv/s2d_c32b4_r025_m2_pureconv_fp32.onnx",
+        "size_kb": 191.26,
+        "sha256": "bac689aaaa3e843b65492e505a821de75b0a4b6e0b059ec0764462e6af1431a8",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          27,
+          360,
+          640
+        ],
+        "pt_vs_ort_max_abs_diff": 5.350448191165924e-07,
+        "pt_vs_ort_mean_abs_diff": 4.1057774957664606e-09,
+        "kind": "npu_pureconv",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_c32b4_r025_m2_golden.npz"
+      }
+    ]
+  },
+  {
+    "run_name": "s2d_c64b2_r025_m2",
+    "scale": "720p",
+    "model": "s2d_autosr_nano_c64b2_rgb",
+    "exports": [
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/s2d_c64b2_r025_m2_npucore_fp32.onnx",
+        "size_kb": 378.53,
+        "sha256": "fcca7ecaf66ed5ca66ec381be61b2dc4ef3790770ba6ad6796c30c20d1e7e66d",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          3,
+          1080,
+          1920
+        ],
+        "pt_vs_ort_max_abs_diff": 5.606561899185181e-07,
+        "pt_vs_ort_mean_abs_diff": 4.045459078838576e-09,
+        "kind": "npu_core",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_c64b2_r025_m2_golden.npz"
+      },
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/pureconv/s2d_c64b2_r025_m2_pureconv_fp32.onnx",
+        "size_kb": 378.42,
+        "sha256": "fb097ea9be959fe6de57d26fc10780e5251277b3d6dbd3a86e99c06fcd0af78c",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          27,
+          360,
+          640
+        ],
+        "pt_vs_ort_max_abs_diff": 5.606561899185181e-07,
+        "pt_vs_ort_mean_abs_diff": 4.045459078838576e-09,
+        "kind": "npu_pureconv",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_c64b2_r025_m2_golden.npz"
+      }
+    ]
+  },
+  {
+    "run_name": "s2d_c64b5_r025_m2",
+    "scale": "720p",
+    "model": "s2d_autosr_c64b5_rgb",
+    "exports": [
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/s2d_c64b5_r025_m2_npucore_fp32.onnx",
+        "size_kb": 812.53,
+        "sha256": "f1d9dd253a3dc3d9868370443b927e6bd6b50ece74baf54b5c4e4e1be9b09bbf",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          3,
+          1080,
+          1920
+        ],
+        "pt_vs_ort_max_abs_diff": 5.178153514862061e-07,
+        "pt_vs_ort_mean_abs_diff": 3.4954514838148043e-09,
+        "kind": "npu_core",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_c64b5_r025_m2_golden.npz"
+      },
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/pureconv/s2d_c64b5_r025_m2_pureconv_fp32.onnx",
+        "size_kb": 812.43,
+        "sha256": "a2a75c794b0f5c42bddc5b9212675e3a13a7075fea18166192e5afc7347946ac",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          27,
+          360,
+          640
+        ],
+        "pt_vs_ort_max_abs_diff": 5.178153514862061e-07,
+        "pt_vs_ort_mean_abs_diff": 3.4954514838148043e-09,
+        "kind": "npu_pureconv",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_c64b5_r025_m2_golden.npz"
+      }
+    ]
+  },
+  {
+    "run_name": "s2d_xax60_r025_m2",
+    "scale": "720p",
+    "model": "s2d_autosr_xax60_rgb",
+    "exports": [
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/s2d_xax60_r025_m2_npucore_fp32.onnx",
+        "size_kb": 667.86,
+        "sha256": "33477e24759b4a086b37920b9b79c9f19fb7974cd0a8ebc60d1a0e794a64197f",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          3,
+          1080,
+          1920
+        ],
+        "pt_vs_ort_max_abs_diff": 4.76837158203125e-07,
+        "pt_vs_ort_mean_abs_diff": 3.37897532176612e-09,
+        "kind": "npu_core",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_xax60_r025_m2_golden.npz"
+      },
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/pureconv/s2d_xax60_r025_m2_pureconv_fp32.onnx",
+        "size_kb": 667.76,
+        "sha256": "7225bcc7097da53b77b047731cdf8246db2d63906ee03f92b48b54b5b39ed832",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          27,
+          360,
+          640
+        ],
+        "pt_vs_ort_max_abs_diff": 4.76837158203125e-07,
+        "pt_vs_ort_mean_abs_diff": 3.37897532176612e-09,
+        "kind": "npu_pureconv",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/s2d_xax60_r025_m2_golden.npz"
+      }
+    ]
+  },
+  {
+    "run_name": "s2d_c64b1_m4_qat",
+    "scale": "720p",
+    "model": "s2d_c64b1_repdbb_rgb",
+    "exports": [
+      {
+        "onnx_path": "deployment/onnx/s2d_c64b1_m4_qat_npucore_fp32.onnx",
+        "size_kb": 233.86,
+        "sha256": "50e3e56fd17a1a80f3f72c9ec28ef935bda7905cb21c6e234a35ab4c725ab74c",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          3,
+          1080,
+          1920
+        ],
+        "pt_vs_ort_max_abs_diff": 3.203749656677246e-07,
+        "pt_vs_ort_mean_abs_diff": 6.1155400743473365e-09,
+        "kind": "npu_core",
+        "golden_npz": "deployment/test_vectors/s2d_c64b1_m4_qat_golden.npz"
+      },
+      {
+        "onnx_path": "deployment/onnx/pureconv/s2d_c64b1_m4_qat_pureconv_fp32.onnx",
+        "size_kb": 233.76,
+        "sha256": "c54c04bcdc52d7375bcef706df32815b7c8554c7642af4b9782e1570339509f1",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          27,
+          360,
+          640
+        ],
+        "pt_vs_ort_max_abs_diff": 3.203749656677246e-07,
+        "pt_vs_ort_mean_abs_diff": 6.1155400743473365e-09,
+        "kind": "npu_pureconv",
+        "golden_npz": "deployment/test_vectors/s2d_c64b1_m4_qat_golden.npz"
+      }
+    ]
+  },
+  {
+    "run_name": "s2d_c64b2_k5_m4_qat",
+    "scale": "720p",
+    "model": "s2d_c64b2_k5_repdbb_rgb",
+    "exports": [
+      {
+        "onnx_path": "deployment/onnx/s2d_c64b2_k5_m4_qat_npucore_fp32.onnx",
+        "size_kb": 634.53,
+        "sha256": "473cee1f82bb52f918c0fc3562e8f2455ea0afc9588c5ce5fe46b03528cbcb13",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          3,
+          1080,
+          1920
+        ],
+        "pt_vs_ort_max_abs_diff": 2.1792948246002197e-07,
+        "pt_vs_ort_mean_abs_diff": 5.154247695315917e-09,
+        "kind": "npu_core",
+        "golden_npz": "deployment/test_vectors/s2d_c64b2_k5_m4_qat_golden.npz"
+      },
+      {
+        "onnx_path": "deployment/onnx/pureconv/s2d_c64b2_k5_m4_qat_pureconv_fp32.onnx",
+        "size_kb": 634.42,
+        "sha256": "857b17d0b88db4985adec52bf5cf5f0169847b33d6bd098ed79cf0fe9c0139ba",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          27,
+          360,
+          640
+        ],
+        "pt_vs_ort_max_abs_diff": 2.1792948246002197e-07,
+        "pt_vs_ort_mean_abs_diff": 5.154247695315917e-09,
+        "kind": "npu_pureconv",
+        "golden_npz": "deployment/test_vectors/s2d_c64b2_k5_m4_qat_golden.npz"
+      }
+    ]
+  },
+  {
+    "run_name": "s2d_c64b2_m4_qat",
+    "scale": "720p",
+    "model": "s2d_c64b2_repdbb_rgb",
+    "exports": [
+      {
+        "onnx_path": "deployment/onnx/s2d_c64b2_m4_qat_npucore_fp32.onnx",
+        "size_kb": 378.53,
+        "sha256": "21a0dcfacb5c47c7b86dff3cde86196fba22d52c1110cd04350cb51cc37e5d36",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          3,
+          1080,
+          1920
+        ],
+        "pt_vs_ort_max_abs_diff": 4.917383193969727e-07,
+        "pt_vs_ort_mean_abs_diff": 6.1409703988601905e-09,
+        "kind": "npu_core",
+        "golden_npz": "deployment/test_vectors/s2d_c64b2_m4_qat_golden.npz"
+      },
+      {
+        "onnx_path": "deployment/onnx/pureconv/s2d_c64b2_m4_qat_pureconv_fp32.onnx",
+        "size_kb": 378.42,
+        "sha256": "1b59afada24ea9a645de70bbf42f6c8446d94b5f0964cb190d55b8efdcc0ced6",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          27,
+          360,
+          640
+        ],
+        "pt_vs_ort_max_abs_diff": 4.917383193969727e-07,
+        "pt_vs_ort_mean_abs_diff": 6.1409703988601905e-09,
+        "kind": "npu_pureconv",
+        "golden_npz": "deployment/test_vectors/s2d_c64b2_m4_qat_golden.npz"
+      }
+    ]
+  },
+  {
+    "run_name": "s2d_c64b3_m4_qat",
+    "scale": "720p",
+    "model": "s2d_c64b3_repdbb_rgb",
+    "exports": [
+      {
+        "onnx_path": "deployment/onnx/s2d_c64b3_m4_qat_npucore_fp32.onnx",
+        "size_kb": 523.19,
+        "sha256": "20501648e20347160f9a06a0d09b4033d70114657c30aaa896ba74cee0a10b2f",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          3,
+          1080,
+          1920
+        ],
+        "pt_vs_ort_max_abs_diff": 3.08966264128685e-07,
+        "pt_vs_ort_mean_abs_diff": 5.649577694555319e-09,
+        "kind": "npu_core",
+        "golden_npz": "deployment/test_vectors/s2d_c64b3_m4_qat_golden.npz"
+      },
+      {
+        "onnx_path": "deployment/onnx/pureconv/s2d_c64b3_m4_qat_pureconv_fp32.onnx",
+        "size_kb": 523.09,
+        "sha256": "6f906ffebbddb916e90ce764dcad47533966b7be8390ea19217d0f6ef64e224c",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          27,
+          360,
+          640
+        ],
+        "pt_vs_ort_max_abs_diff": 3.08966264128685e-07,
+        "pt_vs_ort_mean_abs_diff": 5.649577694555319e-09,
+        "kind": "npu_pureconv",
+        "golden_npz": "deployment/test_vectors/s2d_c64b3_m4_qat_golden.npz"
+      }
+    ]
+  },
+  {
+    "run_name": "s2d_c64b3_k5_m4_qat",
+    "scale": "720p",
+    "model": "s2d_c64b3_k5_repdbb_rgb",
+    "exports": [
+      {
+        "onnx_path": "deployment/onnx/s2d_c64b3_k5_m4_qat_npucore_fp32.onnx",
+        "size_kb": 779.19,
+        "sha256": "7690c198e413686f3bdbf62d36571462a90ecf09ca66b1d2e3b8454e89b520f1",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          3,
+          1080,
+          1920
+        ],
+        "pt_vs_ort_max_abs_diff": 4.4796615839004517e-07,
+        "pt_vs_ort_mean_abs_diff": 8.262064810082848e-09,
+        "kind": "npu_core",
+        "golden_npz": "deployment/test_vectors/s2d_c64b3_k5_m4_qat_golden.npz"
+      },
+      {
+        "onnx_path": "deployment/onnx/pureconv/s2d_c64b3_k5_m4_qat_pureconv_fp32.onnx",
+        "size_kb": 779.09,
+        "sha256": "667977247a9906c53d3f3ce4fc4ed6bb6bd8bc403456668729d4e02aa8e74336",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          27,
+          360,
+          640
+        ],
+        "pt_vs_ort_max_abs_diff": 4.4796615839004517e-07,
+        "pt_vs_ort_mean_abs_diff": 8.262064810082848e-09,
+        "kind": "npu_pureconv",
+        "golden_npz": "deployment/test_vectors/s2d_c64b3_k5_m4_qat_golden.npz"
+      }
+    ]
+  },
+  {
+    "run_name": "s2d_c32b4_m4_qat",
+    "scale": "720p",
+    "model": "s2d_c32b4_repdbb_rgb",
+    "exports": [
+      {
+        "onnx_path": "deployment/onnx/s2d_c32b4_m4_qat_npucore_fp32.onnx",
+        "size_kb": 191.36,
+        "sha256": "8c5d8a3af697dc6a5d0d435ff46e52c614f96d862c1bb2600564b380274b13a3",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          3,
+          1080,
+          1920
+        ],
+        "pt_vs_ort_max_abs_diff": 2.905726432800293e-07,
+        "pt_vs_ort_mean_abs_diff": 5.6744049459211965e-09,
+        "kind": "npu_core",
+        "golden_npz": "deployment/test_vectors/s2d_c32b4_m4_qat_golden.npz"
+      },
+      {
+        "onnx_path": "deployment/onnx/pureconv/s2d_c32b4_m4_qat_pureconv_fp32.onnx",
+        "size_kb": 191.26,
+        "sha256": "cc59ea3a296ab762f852183bd1d20dcfd1d68db77d012052776cc2fa84dd5c13",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          27,
+          360,
+          640
+        ],
+        "pt_vs_ort_max_abs_diff": 2.905726432800293e-07,
+        "pt_vs_ort_mean_abs_diff": 5.6744049459211965e-09,
+        "kind": "npu_pureconv",
+        "golden_npz": "deployment/test_vectors/s2d_c32b4_m4_qat_golden.npz"
+      }
+    ]
+  },
+  {
+    "run_name": "unet_perf_m4",
+    "scale": "720p",
+    "model": "unet_perf_repdbb",
+    "exports": [
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/unet_perf_m4_npucore_fp32.onnx",
+        "size_kb": 1466.98,
+        "sha256": "a235840ad7436b120381b82743b150c6b8bdd33430e4446ed62c17a3e15d5535",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          3,
+          1080,
+          1920
+        ],
+        "pt_vs_ort_max_abs_diff": 2.3096799850463867e-07,
+        "pt_vs_ort_mean_abs_diff": 7.496697485009918e-09,
+        "kind": "npu_core",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/unet_perf_m4_golden.npz"
+      },
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/pureconv/unet_perf_m4_pureconv_fp32.onnx",
+        "size_kb": 1466.9,
+        "sha256": "bf9e28bef77455f1bc61773f92a5720a31ce48999f1f4763d490658742a53262",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          27,
+          360,
+          640
+        ],
+        "pt_vs_ort_max_abs_diff": 2.3096799850463867e-07,
+        "pt_vs_ort_mean_abs_diff": 7.496697485009918e-09,
+        "kind": "npu_pureconv",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/unet_perf_m4_golden.npz"
+      }
+    ]
+  },
+  {
+    "run_name": "unet_quality_m4",
+    "scale": "720p",
+    "model": "unet_quality_repdbb",
+    "exports": [
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/unet_quality_m4_npucore_fp32.onnx",
+        "size_kb": 5646.84,
+        "sha256": "26b0cece71175b67f03e4035b5e5e0557a9d382f35038c86f4bb98791f7073c0",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          3,
+          1080,
+          1920
+        ],
+        "pt_vs_ort_max_abs_diff": 2.2491440176963806e-07,
+        "pt_vs_ort_mean_abs_diff": 7.90272913775425e-09,
+        "kind": "npu_core",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/unet_quality_m4_golden.npz"
+      },
+      {
+        "onnx_path": "/mnt/d/Bazzite-NPU/deployment/onnx/pureconv/unet_quality_m4_pureconv_fp32.onnx",
+        "size_kb": 5646.75,
+        "sha256": "cfcaad38698b76296585000cc74398451a844e3537c63c231e6207687ad25a9b",
+        "input_shape": [
+          1,
+          12,
+          360,
+          640
+        ],
+        "output_shape": [
+          1,
+          27,
+          360,
+          640
+        ],
+        "pt_vs_ort_max_abs_diff": 2.2491440176963806e-07,
+        "pt_vs_ort_mean_abs_diff": 7.90272824957583e-09,
+        "kind": "npu_pureconv",
+        "golden_npz": "/mnt/d/Bazzite-NPU/deployment/test_vectors/unet_quality_m4_golden.npz"
+      }
+    ]
+  }
+]

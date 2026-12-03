@@ -1,0 +1,55 @@
+#version 460
+// Gamescope Linux Auto SR Pre-Pass Compute Shader:
+// Packs a low-resolution game surface (e.g. 1280x720 or 960x540 RGBA8) into a
+// quantized INT8 SpaceToDepth(2) NHWC linear buffer backed by an AMDXDNA_BO_SHARE
+// (DMA-BUF / host-cached) buffer for zero-copy / near-zero-copy XDNA 2 NPU ingestion.
+
+layout(local_size_x = 16, local_size_y = 16, local_size_z = 1) in;
+
+layout(set = 0, binding = 0) uniform sampler2D u_srcGameTex;
+
+// Packed INT8 output buffer: 12 channels (3 RGB * 2x2 S2D) padded to 16 bytes/pixel
+// for 128-bit aligned AIE2P ShimDMA / vector loads (4 uint32 = 16 int8 per latent pixel).
+layout(std430, set = 0, binding = 1) writeonly buffer NpuInputBuffer {
+    uvec4 packed_s2d[];
+};
+
+layout(push_constant) uniform PushConstants {
+    uint latent_w;     // e.g. 640 for 720p, 480 for 540p
+    uint latent_h;     // e.g. 360 for 720p, 270 for 540p
+    float inv_scale;   // 1.0 / input_quant_scale (power-of-two XINT8 scale, e.g. 128.0)
+    int zero_point;    // 0 for symmetric XINT8
+} pc;
+
+int quant_i8(float v) {
+    int q = int(round(clamp(v, 0.0, 1.0) * pc.inv_scale)) + pc.zero_point;
+    return clamp(q, -128, 127) & 0xFF;
+}
+
+uint pack4(int a, int b, int c, int d) {
+    return uint(a) | (uint(b) << 8u) | (uint(c) << 16u) | (uint(d) << 24u);
+}
+
+void main() {
+    uint lx = gl_GlobalInvocationID.x;
+    uint ly = gl_GlobalInvocationID.y;
+    if (lx >= pc.latent_w || ly >= pc.latent_h) {
+        return;
+    }
+
+    ivec2 base = ivec2(lx * 2u, ly * 2u);
+    vec3 p00 = texelFetch(u_srcGameTex, base + ivec2(0, 0), 0).rgb;
+    vec3 p01 = texelFetch(u_srcGameTex, base + ivec2(1, 0), 0).rgb;
+    vec3 p10 = texelFetch(u_srcGameTex, base + ivec2(0, 1), 0).rgb;
+    vec3 p11 = texelFetch(u_srcGameTex, base + ivec2(1, 1), 0).rgb;
+
+    // Channel-first SpaceToDepth(2) order matching PyTorch/ONNX PixelUnshuffle(2):
+    // [R00, R01, R10, R11, G00, G01, G10, G11, B00, B01, B10, B11, 0, 0, 0, 0]
+    uvec4 word;
+    word.x = pack4(quant_i8(p00.r), quant_i8(p01.r), quant_i8(p10.r), quant_i8(p11.r));
+    word.y = pack4(quant_i8(p00.g), quant_i8(p01.g), quant_i8(p10.g), quant_i8(p11.g));
+    word.z = pack4(quant_i8(p00.b), quant_i8(p01.b), quant_i8(p10.b), quant_i8(p11.b));
+    word.w = 0u;
+
+    packed_s2d[ly * pc.latent_w + lx] = word;
+}

@@ -1,0 +1,581 @@
+{
+  "version": "v3_val_diverse_720p",
+  "count": 64,
+  "leakage_policy": "Strictly disjoint from v2 benchmark, v3 benchmark, and v3 training sources.",
+  "splits": {
+    "val": [
+      {
+        "id": "val_srgd_00",
+        "frame_id": "val_srgd_00",
+        "domain": "3d_game",
+        "scene": "SRGD_SunTemple",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/hr_1080p/val_srgd_00.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_srgd_00.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/mask_1080p/val_srgd_00.png"
+      },
+      {
+        "id": "val_srgd_01",
+        "frame_id": "val_srgd_01",
+        "domain": "3d_game",
+        "scene": "SRGD_SunTemple",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/SunTemple/val-1080p/00039.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_srgd_01.png"
+      },
+      {
+        "id": "val_srgd_02",
+        "frame_id": "val_srgd_02",
+        "domain": "3d_game",
+        "scene": "SRGD_SunTemple",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/SunTemple/val-1080p/00044.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_srgd_02.png"
+      },
+      {
+        "id": "val_srgd_03",
+        "frame_id": "val_srgd_03",
+        "domain": "3d_game",
+        "scene": "SRGD_SunTemple",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/SunTemple/val-1080p/00076.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_srgd_03.png"
+      },
+      {
+        "id": "val_srgd_04",
+        "frame_id": "val_srgd_04",
+        "domain": "3d_game",
+        "scene": "SRGD_SunTemple",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/SunTemple/val-1080p/00090.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_srgd_04.png"
+      },
+      {
+        "id": "val_srgd_05",
+        "frame_id": "val_srgd_05",
+        "domain": "3d_game",
+        "scene": "SRGD_SunTemple",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/SunTemple/val-1080p/00102.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_srgd_05.png"
+      },
+      {
+        "id": "val_srgd_06",
+        "frame_id": "val_srgd_06",
+        "domain": "3d_game",
+        "scene": "SRGD_SunTemple",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/hr_1080p/val_srgd_06.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_srgd_06.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/mask_1080p/val_srgd_06.png"
+      },
+      {
+        "id": "val_srgd_07",
+        "frame_id": "val_srgd_07",
+        "domain": "3d_game",
+        "scene": "SRGD_SunTemple",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/SunTemple/val-1080p/00116.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_srgd_07.png"
+      },
+      {
+        "id": "val_srgd_08",
+        "frame_id": "val_srgd_08",
+        "domain": "3d_game",
+        "scene": "SRGD_SunTemple",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/SunTemple/val-1080p/00127.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_srgd_08.png"
+      },
+      {
+        "id": "val_srgd_09",
+        "frame_id": "val_srgd_09",
+        "domain": "3d_game",
+        "scene": "SRGD_SunTemple",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/SunTemple/val-1080p/00144.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_srgd_09.png"
+      },
+      {
+        "id": "val_srgd_10",
+        "frame_id": "val_srgd_10",
+        "domain": "3d_game",
+        "scene": "SRGD_SunTemple",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/SunTemple/val-1080p/00165.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_srgd_10.png"
+      },
+      {
+        "id": "val_srgd_11",
+        "frame_id": "val_srgd_11",
+        "domain": "3d_game",
+        "scene": "SRGD_SunTemple",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/SunTemple/val-1080p/00168.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_srgd_11.png"
+      },
+      {
+        "id": "val_srgd_12",
+        "frame_id": "val_srgd_12",
+        "domain": "3d_game",
+        "scene": "SRGD_SunTemple",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/hr_1080p/val_srgd_12.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_srgd_12.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/mask_1080p/val_srgd_12.png"
+      },
+      {
+        "id": "val_srgd_13",
+        "frame_id": "val_srgd_13",
+        "domain": "3d_game",
+        "scene": "SRGD_SunTemple",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/SunTemple/val-1080p/00202.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_srgd_13.png"
+      },
+      {
+        "id": "val_srgd_14",
+        "frame_id": "val_srgd_14",
+        "domain": "3d_game",
+        "scene": "SRGD_SunTemple",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/SunTemple/val-1080p/00234.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_srgd_14.png"
+      },
+      {
+        "id": "val_srgd_15",
+        "frame_id": "val_srgd_15",
+        "domain": "3d_game",
+        "scene": "SRGD_SunTemple",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/SunTemple/val-1080p/00257.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_srgd_15.png"
+      },
+      {
+        "id": "val_srgd_16",
+        "frame_id": "val_srgd_16",
+        "domain": "3d_game",
+        "scene": "SRGD_SunTemple",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/SunTemple/val-1080p/00284.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_srgd_16.png"
+      },
+      {
+        "id": "val_srgd_17",
+        "frame_id": "val_srgd_17",
+        "domain": "3d_game",
+        "scene": "SRGD_SunTemple",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/SunTemple/val-1080p/00301.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_srgd_17.png"
+      },
+      {
+        "id": "val_srgd_18",
+        "frame_id": "val_srgd_18",
+        "domain": "3d_game",
+        "scene": "SRGD_SunTemple",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/hr_1080p/val_srgd_18.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_srgd_18.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/mask_1080p/val_srgd_18.png"
+      },
+      {
+        "id": "val_srgd_19",
+        "frame_id": "val_srgd_19",
+        "domain": "3d_game",
+        "scene": "SRGD_SunTemple",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/SunTemple/val-1080p/00333.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_srgd_19.png"
+      },
+      {
+        "id": "val_srgd_20",
+        "frame_id": "val_srgd_20",
+        "domain": "3d_game",
+        "scene": "SRGD_SunTemple",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/SunTemple/val-1080p/00340.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_srgd_20.png"
+      },
+      {
+        "id": "val_srgd_21",
+        "frame_id": "val_srgd_21",
+        "domain": "3d_game",
+        "scene": "SRGD_SunTemple",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/SunTemple/val-1080p/00355.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_srgd_21.png"
+      },
+      {
+        "id": "val_srgd_22",
+        "frame_id": "val_srgd_22",
+        "domain": "3d_game",
+        "scene": "SRGD_SunTemple",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/SunTemple/val-1080p/00366.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_srgd_22.png"
+      },
+      {
+        "id": "val_srgd_23",
+        "frame_id": "val_srgd_23",
+        "domain": "3d_game",
+        "scene": "SRGD_SunTemple",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/SunTemple/val-1080p/00391.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_srgd_23.png"
+      },
+      {
+        "id": "val_grip_00",
+        "frame_id": "val_grip_00",
+        "domain": "3d_game",
+        "scene": "SuperScale_GRIP_Val",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/hr_1080p/val_grip_00.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_grip_00.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/mask_1080p/val_grip_00.png"
+      },
+      {
+        "id": "val_grip_01",
+        "frame_id": "val_grip_01",
+        "domain": "3d_game",
+        "scene": "SuperScale_GRIP_Val",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/hr_1080p/val_grip_01.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_grip_01.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/mask_1080p/val_grip_01.png"
+      },
+      {
+        "id": "val_grip_02",
+        "frame_id": "val_grip_02",
+        "domain": "3d_game",
+        "scene": "SuperScale_GRIP_Val",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/hr_1080p/val_grip_02.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_grip_02.png"
+      },
+      {
+        "id": "val_grip_03",
+        "frame_id": "val_grip_03",
+        "domain": "3d_game",
+        "scene": "SuperScale_GRIP_Val",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/hr_1080p/val_grip_03.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_grip_03.png"
+      },
+      {
+        "id": "val_grip_04",
+        "frame_id": "val_grip_04",
+        "domain": "3d_game",
+        "scene": "SuperScale_GRIP_Val",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/hr_1080p/val_grip_04.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_grip_04.png"
+      },
+      {
+        "id": "val_grip_05",
+        "frame_id": "val_grip_05",
+        "domain": "3d_game",
+        "scene": "SuperScale_GRIP_Val",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/hr_1080p/val_grip_05.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_grip_05.png"
+      },
+      {
+        "id": "val_grip_06",
+        "frame_id": "val_grip_06",
+        "domain": "3d_game",
+        "scene": "SuperScale_GRIP_Val",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/hr_1080p/val_grip_06.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_grip_06.png"
+      },
+      {
+        "id": "val_grip_07",
+        "frame_id": "val_grip_07",
+        "domain": "3d_game",
+        "scene": "SuperScale_GRIP_Val",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/hr_1080p/val_grip_07.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_grip_07.png"
+      },
+      {
+        "id": "val_grip_08",
+        "frame_id": "val_grip_08",
+        "domain": "3d_game",
+        "scene": "SuperScale_GRIP_Val",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/hr_1080p/val_grip_08.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_grip_08.png"
+      },
+      {
+        "id": "val_grip_09",
+        "frame_id": "val_grip_09",
+        "domain": "3d_game",
+        "scene": "SuperScale_GRIP_Val",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/hr_1080p/val_grip_09.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_grip_09.png"
+      },
+      {
+        "id": "val_grip_10",
+        "frame_id": "val_grip_10",
+        "domain": "3d_game",
+        "scene": "SuperScale_GRIP_Val",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/hr_1080p/val_grip_10.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_grip_10.png"
+      },
+      {
+        "id": "val_grip_11",
+        "frame_id": "val_grip_11",
+        "domain": "3d_game",
+        "scene": "SuperScale_GRIP_Val",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/hr_1080p/val_grip_11.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_grip_11.png"
+      },
+      {
+        "id": "val_grip_12",
+        "frame_id": "val_grip_12",
+        "domain": "3d_game",
+        "scene": "SuperScale_GRIP_Val",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/hr_1080p/val_grip_12.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_grip_12.png"
+      },
+      {
+        "id": "val_grip_13",
+        "frame_id": "val_grip_13",
+        "domain": "3d_game",
+        "scene": "SuperScale_GRIP_Val",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/hr_1080p/val_grip_13.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_grip_13.png"
+      },
+      {
+        "id": "val_gi_00",
+        "frame_id": "val_gi_00",
+        "domain": "3d_game",
+        "scene": "GameIR_Town07_Val",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/hr_1080p/val_gi_00.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_gi_00.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/mask_1080p/val_gi_00.png"
+      },
+      {
+        "id": "val_gi_01",
+        "frame_id": "val_gi_01",
+        "domain": "3d_game",
+        "scene": "GameIR_Town07_Val",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/hr_1080p/val_gi_01.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_gi_01.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/mask_1080p/val_gi_01.png"
+      },
+      {
+        "id": "val_gi_02",
+        "frame_id": "val_gi_02",
+        "domain": "3d_game",
+        "scene": "GameIR_Town07_Val",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/hr_1080p/val_gi_02.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_gi_02.png"
+      },
+      {
+        "id": "val_gi_03",
+        "frame_id": "val_gi_03",
+        "domain": "3d_game",
+        "scene": "GameIR_Town07_Val",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/hr_1080p/val_gi_03.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_gi_03.png"
+      },
+      {
+        "id": "val_gi_04",
+        "frame_id": "val_gi_04",
+        "domain": "3d_game",
+        "scene": "GameIR_Town07_Val",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/hr_1080p/val_gi_04.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_gi_04.png"
+      },
+      {
+        "id": "val_gi_05",
+        "frame_id": "val_gi_05",
+        "domain": "3d_game",
+        "scene": "GameIR_Town07_Val",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/hr_1080p/val_gi_05.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_gi_05.png"
+      },
+      {
+        "id": "val_gi_06",
+        "frame_id": "val_gi_06",
+        "domain": "3d_game",
+        "scene": "GameIR_Town07_Val",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/hr_1080p/val_gi_06.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_gi_06.png"
+      },
+      {
+        "id": "val_gi_07",
+        "frame_id": "val_gi_07",
+        "domain": "3d_game",
+        "scene": "GameIR_Town07_Val",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/hr_1080p/val_gi_07.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_gi_07.png"
+      },
+      {
+        "id": "val_gi_08",
+        "frame_id": "val_gi_08",
+        "domain": "3d_game",
+        "scene": "GameIR_Town07_Val",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/hr_1080p/val_gi_08.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_gi_08.png"
+      },
+      {
+        "id": "val_gi_09",
+        "frame_id": "val_gi_09",
+        "domain": "3d_game",
+        "scene": "GameIR_Town07_Val",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/hr_1080p/val_gi_09.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_gi_09.png"
+      },
+      {
+        "id": "val_gi_10",
+        "frame_id": "val_gi_10",
+        "domain": "3d_game",
+        "scene": "GameIR_Town07_Val",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/hr_1080p/val_gi_10.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_gi_10.png"
+      },
+      {
+        "id": "val_gi_11",
+        "frame_id": "val_gi_11",
+        "domain": "3d_game",
+        "scene": "GameIR_Town07_Val",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/hr_1080p/val_gi_11.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_gi_11.png"
+      },
+      {
+        "id": "val_gi_12",
+        "frame_id": "val_gi_12",
+        "domain": "3d_game",
+        "scene": "GameIR_Town07_Val",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/hr_1080p/val_gi_12.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_gi_12.png"
+      },
+      {
+        "id": "val_gi_13",
+        "frame_id": "val_gi_13",
+        "domain": "3d_game",
+        "scene": "GameIR_Town07_Val",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/hr_1080p/val_gi_13.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/val_720p_v3/lr_720p/val_gi_13.png"
+      },
+      {
+        "id": "rpg_val_0000",
+        "frame_id": "rpg_val_0000",
+        "domain": "2d_rpg",
+        "scene": "val_biome_0",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/val/1080p/rpg_val_0000.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/val/720p/rpg_val_0000.png"
+      },
+      {
+        "id": "rpg_val_0007",
+        "frame_id": "rpg_val_0007",
+        "domain": "2d_rpg",
+        "scene": "val_biome_7",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/val/1080p/rpg_val_0007.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/val/720p/rpg_val_0007.png"
+      },
+      {
+        "id": "rpg_val_0014",
+        "frame_id": "rpg_val_0014",
+        "domain": "2d_rpg",
+        "scene": "val_biome_6",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/val/1080p/rpg_val_0014.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/val/720p/rpg_val_0014.png"
+      },
+      {
+        "id": "rpg_val_0021",
+        "frame_id": "rpg_val_0021",
+        "domain": "2d_rpg",
+        "scene": "val_biome_5",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/val/1080p/rpg_val_0021.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/val/720p/rpg_val_0021.png"
+      },
+      {
+        "id": "rpg_val_0028",
+        "frame_id": "rpg_val_0028",
+        "domain": "2d_rpg",
+        "scene": "val_biome_4",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/val/1080p/rpg_val_0028.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/val/720p/rpg_val_0028.png"
+      },
+      {
+        "id": "rpg_val_0035",
+        "frame_id": "rpg_val_0035",
+        "domain": "2d_rpg",
+        "scene": "val_biome_3",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/val/1080p/rpg_val_0035.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/val/720p/rpg_val_0035.png"
+      },
+      {
+        "id": "rpg_val_0043",
+        "frame_id": "rpg_val_0043",
+        "domain": "2d_rpg",
+        "scene": "val_biome_3",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/val/1080p/rpg_val_0043.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/val/720p/rpg_val_0043.png"
+      },
+      {
+        "id": "rpgseq_val_000_f02",
+        "frame_id": "rpgseq_val_000_f02",
+        "domain": "2d_rpg",
+        "scene": "val_seq_000",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/val/1080p/rpgseq_val_000_f02.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/val/720p/rpgseq_val_000_f02.png"
+      },
+      {
+        "id": "rpgseq_val_001_f01",
+        "frame_id": "rpgseq_val_001_f01",
+        "domain": "2d_rpg",
+        "scene": "val_seq_001",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/val/1080p/rpgseq_val_001_f01.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/val/720p/rpgseq_val_001_f01.png"
+      },
+      {
+        "id": "rpgseq_val_002_f00",
+        "frame_id": "rpgseq_val_002_f00",
+        "domain": "2d_rpg",
+        "scene": "val_seq_002",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/val/1080p/rpgseq_val_002_f00.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/val/720p/rpgseq_val_002_f00.png"
+      },
+      {
+        "id": "rpgseq_val_002_f07",
+        "frame_id": "rpgseq_val_002_f07",
+        "domain": "2d_rpg",
+        "scene": "val_seq_002",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/val/1080p/rpgseq_val_002_f07.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/val/720p/rpgseq_val_002_f07.png"
+      },
+      {
+        "id": "rpgseq_val_003_f07",
+        "frame_id": "rpgseq_val_003_f07",
+        "domain": "2d_rpg",
+        "scene": "val_seq_003",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/val/1080p/rpgseq_val_003_f07.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/val/720p/rpgseq_val_003_f07.png"
+      }
+    ]
+  }
+}

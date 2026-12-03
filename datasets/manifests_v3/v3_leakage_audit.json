@@ -1,0 +1,126 @@
+{
+  "status": "PASS",
+  "max_hamming_dist_threshold": 6,
+  "total_overlaps": 0,
+  "counts": {
+    "v3_train": 21217,
+    "v2_bench": 848,
+    "v3_bench": 1100,
+    "v3_val": 128,
+    "calib": 64
+  },
+  "excluded_superscale_grip_sids": [],
+  "forbidden_train_substring_hits": [],
+  "comparisons": [
+    {
+      "pair": "v3_train_vs_v2_bench",
+      "count_a": 21217,
+      "count_b": 848,
+      "path_overlap_count": 0,
+      "path_overlaps": [],
+      "sha256_overlap_count": 0,
+      "sha256_overlaps": [],
+      "perceptual_overlap_count": 0,
+      "perceptual_overlaps": []
+    },
+    {
+      "pair": "v3_train_vs_v3_bench",
+      "count_a": 21217,
+      "count_b": 1100,
+      "path_overlap_count": 0,
+      "path_overlaps": [],
+      "sha256_overlap_count": 0,
+      "sha256_overlaps": [],
+      "perceptual_overlap_count": 0,
+      "perceptual_overlaps": []
+    },
+    {
+      "pair": "v3_train_vs_v3_val",
+      "count_a": 21217,
+      "count_b": 128,
+      "path_overlap_count": 0,
+      "path_overlaps": [],
+      "sha256_overlap_count": 0,
+      "sha256_overlaps": [],
+      "perceptual_overlap_count": 0,
+      "perceptual_overlaps": []
+    },
+    {
+      "pair": "v3_train_vs_calib",
+      "count_a": 21217,
+      "count_b": 64,
+      "path_overlap_count": 0,
+      "path_overlaps": [],
+      "sha256_overlap_count": 0,
+      "sha256_overlaps": [],
+      "perceptual_overlap_count": 0,
+      "perceptual_overlaps": []
+    },
+    {
+      "pair": "calib_vs_v2_bench",
+      "count_a": 64,
+      "count_b": 848,
+      "path_overlap_count": 0,
+      "path_overlaps": [],
+      "sha256_overlap_count": 0,
+      "sha256_overlaps": [],
+      "perceptual_overlap_count": 0,
+      "perceptual_overlaps": []
+    },
+    {
+      "pair": "calib_vs_v3_bench",
+      "count_a": 64,
+      "count_b": 1100,
+      "path_overlap_count": 0,
+      "path_overlaps": [],
+      "sha256_overlap_count": 0,
+      "sha256_overlaps": [],
+      "perceptual_overlap_count": 0,
+      "perceptual_overlaps": []
+    },
+    {
+      "pair": "calib_vs_v3_val",
+      "count_a": 64,
+      "count_b": 128,
+      "path_overlap_count": 0,
+      "path_overlaps": [],
+      "sha256_overlap_count": 0,
+      "sha256_overlaps": [],
+      "perceptual_overlap_count": 0,
+      "perceptual_overlaps": []
+    },
+    {
+      "pair": "v3_bench_vs_v3_val",
+      "count_a": 1100,
+      "count_b": 128,
+      "path_overlap_count": 0,
+      "path_overlaps": [],
+      "sha256_overlap_count": 0,
+      "sha256_overlaps": [],
+      "perceptual_overlap_count": 0,
+      "perceptual_overlaps": []
+    },
+    {
+      "pair": "v2_bench_vs_v3_bench",
+      "count_a": 848,
+      "count_b": 1100,
+      "path_overlap_count": 0,
+      "path_overlaps": [],
+      "sha256_overlap_count": 0,
+      "sha256_overlaps": [],
+      "perceptual_overlap_count": 0,
+      "perceptual_overlaps": []
+    },
+    {
+      "pair": "v2_bench_vs_v3_val",
+      "count_a": 848,
+      "count_b": 128,
+      "path_overlap_count": 0,
+      "path_overlaps": [],
+      "sha256_overlap_count": 0,
+      "sha256_overlaps": [],
+      "perceptual_overlap_count": 0,
+      "perceptual_overlaps": []
+    }
+  ]
+}

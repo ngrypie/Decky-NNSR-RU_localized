@@ -1,0 +1,159 @@
+{
+  "baselines": {
+    "720p_3d": {
+      "bicubic_psnr": 41.6163,
+      "bicubic_ssim": 0.98612,
+      "fsr1_psnr": 40.4979,
+      "fsr1_ssim": 0.98287
+    },
+    "720p_2d": {
+      "bicubic_psnr": 24.4375,
+      "bicubic_ssim": 0.95259,
+      "fsr1_psnr": 24.9422,
+      "fsr1_ssim": 0.97061
+    },
+    "540p_3d": {
+      "bicubic_psnr": 31.166,
+      "bicubic_ssim": 0.9192,
+      "fsr1_psnr": 31.2432,
+      "fsr1_ssim": 0.92005
+    },
+    "540p_2d": {
+      "bicubic_psnr": 23.5888,
+      "bicubic_ssim": 0.92799,
+      "fsr1_psnr": 24.4162,
+      "fsr1_ssim": 0.962
+    },
+    "900p_3d": {
+      "bicubic_psnr": 43.6879,
+      "bicubic_ssim": 0.9914,
+      "fsr1_psnr": 42.3955,
+      "fsr1_ssim": 0.98826
+    },
+    "900p_2d": {
+      "bicubic_psnr": 26.0994,
+      "bicubic_ssim": 0.97647,
+      "fsr1_psnr": 26.0898,
+      "fsr1_ssim": 0.97609
+    }
+  },
+  "ally_x_hw_renders": [
+    {
+      "file": "allyx_s2d_balanced_direct_900p_2d_1080p.png",
+      "scale": "900p",
+      "domain": "2d",
+      "hw_render_psnr": 26.1503,
+      "hw_render_ssim": 0.97826,
+      "delta_vs_bicubic_db": 0.0509,
+      "delta_vs_fsr1_db": 0.0605
+    },
+    {
+      "file": "allyx_s2d_balanced_direct_900p_3d_1080p.png",
+      "scale": "900p",
+      "domain": "3d",
+      "hw_render_psnr": 42.4595,
+      "hw_render_ssim": 0.9898,
+      "delta_vs_bicubic_db": -1.2284,
+      "delta_vs_fsr1_db": 0.064
+    },
+    {
+      "file": "allyx_s2d_balanced_rgb_540p_2d_1080p.png",
+      "scale": "540p",
+      "domain": "2d",
+      "hw_render_psnr": 26.7075,
+      "hw_render_ssim": 0.96665,
+      "delta_vs_bicubic_db": 3.1187,
+      "delta_vs_fsr1_db": 2.2913
+    },
+    {
+      "file": "allyx_s2d_balanced_rgb_540p_3d_1080p.png",
+      "scale": "540p",
+      "domain": "3d",
+      "hw_render_psnr": 31.12,
+      "hw_render_ssim": 0.91897,
+      "delta_vs_bicubic_db": -0.046,
+      "delta_vs_fsr1_db": -0.1232
+    },
+    {
+      "file": "allyx_s2d_balanced_rgb_720p_2d_1080p.png",
+      "scale": "720p",
+      "domain": "2d",
+      "hw_render_psnr": 28.268,
+      "hw_render_ssim": 0.97846,
+      "delta_vs_bicubic_db": 3.8305,
+      "delta_vs_fsr1_db": 3.3258
+    },
+    {
+      "file": "allyx_s2d_balanced_rgb_720p_3d_1080p.png",
+      "scale": "720p",
+      "domain": "3d",
+      "hw_render_psnr": 39.794,
+      "hw_render_ssim": 0.98353,
+      "delta_vs_bicubic_db": -1.8223,
+      "delta_vs_fsr1_db": -0.7039
+    },
+    {
+      "file": "allyx_s2d_nano_rgb_540p_2d_1080p.png",
+      "scale": "540p",
+      "domain": "2d",
+      "hw_render_psnr": 25.9585,
+      "hw_render_ssim": 0.96201,
+      "delta_vs_bicubic_db": 2.3697,
+      "delta_vs_fsr1_db": 1.5423
+    },
+    {
+      "file": "allyx_s2d_nano_rgb_540p_3d_1080p.png",
+      "scale": "540p",
+      "domain": "3d",
+      "hw_render_psnr": 30.8069,
+      "hw_render_ssim": 0.91678,
+      "delta_vs_bicubic_db": -0.3591,
+      "delta_vs_fsr1_db": -0.4363
+    },
+    {
+      "file": "allyx_s2d_nano_rgb_720p_2d_1080p.png",
+      "scale": "720p",
+      "domain": "2d",
+      "hw_render_psnr": 27.5331,
+      "hw_render_ssim": 0.97539,
+      "delta_vs_bicubic_db": 3.0956,
+      "delta_vs_fsr1_db": 2.5909
+    },
+    {
+      "file": "allyx_s2d_nano_rgb_720p_3d_1080p.png",
+      "scale": "720p",
+      "domain": "3d",
+      "hw_render_psnr": 39.5296,
+      "hw_render_ssim": 0.98304,
+      "delta_vs_bicubic_db": -2.0867,
+      "delta_vs_fsr1_db": -0.9683
+    },
+    {
+      "file": "allyx_s2d_nano_y_720p_2d_1080p.png",
+      "scale": "720p",
+      "domain": "2d",
+      "hw_render_psnr": 27.6758,
+      "hw_render_ssim": 0.97405,
+      "delta_vs_bicubic_db": 3.2383,
+      "delta_vs_fsr1_db": 2.7336
+    },
+    {
+      "file": "allyx_s2d_nano_y_720p_3d_1080p.png",
+      "scale": "720p",
+      "domain": "3d",
+      "hw_render_psnr": 40.3193,
+      "hw_render_ssim": 0.98429,
+      "delta_vs_bicubic_db": -1.297,
+      "delta_vs_fsr1_db": -0.1786
+    },
+    {
+      "file": "allyx_s2d_pro_rgb_720p_2d_1080p.png",
+      "scale": "720p",
+      "domain": "2d",
+      "hw_render_psnr": 28.3817,
+      "hw_render_ssim": 0.98117,
+      "delta_vs_bicubic_db": 3.9442,
+      "delta_vs_fsr1_db": 3.4395
+    }
+  ]
+}

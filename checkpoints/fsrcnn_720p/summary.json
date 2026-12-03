@@ -1,0 +1,5 @@
+{
+  "run_name": "fsrcnn_720p",
+  "best_val_psnr_avg": 31.6188,
+  "total_train_sec": 283.6
+}

@@ -1,0 +1,11 @@
+{
+  "status": "elf_loaded_runtime_timeout",
+  "toolchain": "mlir-aie 1.4.5 + llvm-aie 22.0.0 (Peano) -> XRT 2.26.89",
+  "device": "/dev/accel/accel0 (NPU Strix aie2p 6x8, fw 1.1.2.64)",
+  "elf_file": "autosr_stage_npu2.elf",
+  "elf_load_ok": true,
+  "hw_context_ok": true,
+  "kernel_symbol_loaded": "main:sequence",
+  "run_wait_state": "ERT_CMD_STATE_TIMEOUT",
+  "note": "Offline Peano+IRON ELF compiles and loads cleanly into physical XDNA 2 via pyxrt.ext.kernel(ctx, 'main:sequence'); dual-ObjectFifo ShimDMA schedule timed out on run.wait() and is logged as a follow-up custom-kernel task while Ryzen AI 1.9 VitisAIExecutionProvider delivers verified 4.19-13.03 ms live XDNA 2 execution."
+}

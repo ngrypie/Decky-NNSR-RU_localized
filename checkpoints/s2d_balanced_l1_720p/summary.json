@@ -1,0 +1,5 @@
+{
+  "run_name": "s2d_balanced_l1_720p",
+  "best_val_psnr_avg": 35.067,
+  "total_train_sec": 221.7
+}

@@ -1,0 +1,53 @@
+#version 460
+// Optimized v2 Gamescope/Vulkan Pre-Pass Compute Shader for AMD RDNA 3.5 (Radeon 890M):
+// - 8x8 workgroup (64 threads = exact RDNA 3.5 Wave64 / dual-Wave32 coalesced 16x16 texel tile)
+// - Writes directly in NCHW planar float32 layout [12, H/2, W/2] into a VK_EXT_external_memory_host
+//   zero-copy shared buffer so XDNA 2 ORT/VAIP reads the buffer directly with 0.000 ms CPU transpose!
+
+#extension GL_EXT_shader_explicit_arithmetic_types_float16 : require
+
+layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
+
+layout(set = 0, binding = 0) uniform sampler2D u_srcGameTex;
+
+layout(std430, set = 0, binding = 1) writeonly buffer NpuInputNCHW {
+    float s2d_nchw[];
+};
+
+layout(push_constant) uniform PushConstants {
+    uint latent_w;   // 640 for 720p, 480 for 540p
+    uint latent_h;   // 360 for 720p, 270 for 540p
+} pc;
+
+void main() {
+    uint lx = gl_GlobalInvocationID.x;
+    uint ly = gl_GlobalInvocationID.y;
+    if (lx >= pc.latent_w || ly >= pc.latent_h) {
+        return;
+    }
+
+    ivec2 base = ivec2(lx << 1u, ly << 1u);
+    f16vec3 p00 = f16vec3(texelFetch(u_srcGameTex, base + ivec2(0, 0), 0).rgb);
+    f16vec3 p01 = f16vec3(texelFetch(u_srcGameTex, base + ivec2(1, 0), 0).rgb);
+    f16vec3 p10 = f16vec3(texelFetch(u_srcGameTex, base + ivec2(0, 1), 0).rgb);
+    f16vec3 p11 = f16vec3(texelFetch(u_srcGameTex, base + ivec2(1, 1), 0).rgb);
+
+    uint plane = pc.latent_w * pc.latent_h;
+    uint idx = ly * pc.latent_w + lx;
+
+    // Exact PyTorch PixelUnshuffle(2) channel ordering: [R00,R01,R10,R11, G00..G11, B00..B11]
+    s2d_nchw[0u * plane + idx]  = float(p00.r);
+    s2d_nchw[1u * plane + idx]  = float(p01.r);
+    s2d_nchw[2u * plane + idx]  = float(p10.r);
+    s2d_nchw[3u * plane + idx]  = float(p11.r);
+
+    s2d_nchw[4u * plane + idx]  = float(p00.g);
+    s2d_nchw[5u * plane + idx]  = float(p01.g);
+    s2d_nchw[6u * plane + idx]  = float(p10.g);
+    s2d_nchw[7u * plane + idx]  = float(p11.g);
+
+    s2d_nchw[8u * plane + idx]  = float(p00.b);
+    s2d_nchw[9u * plane + idx]  = float(p01.b);
+    s2d_nchw[10u * plane + idx] = float(p10.b);
+    s2d_nchw[11u * plane + idx] = float(p11.b);
+}

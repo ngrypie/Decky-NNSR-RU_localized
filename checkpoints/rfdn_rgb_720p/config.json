@@ -1,0 +1,43 @@
+{
+  "run_name": "rfdn_rgb_720p",
+  "model": "rfdn_game_rgb",
+  "scale": "720p",
+  "loss_mode": "full",
+  "steps": 4000,
+  "batch_size": 32,
+  "lr": 0.0012,
+  "amp": "bf16",
+  "seed": 42,
+  "device": "AMD Radeon RX 9070 XT",
+  "complexity": {
+    "input_shape": [
+      1,
+      3,
+      720,
+      1280
+    ],
+    "output_shape": [
+      1,
+      3,
+      1080,
+      1920
+    ],
+    "params": 397083,
+    "params_k": 397.08,
+    "gmacs": 86.693,
+    "gops": 173.387,
+    "peak_act_mb_int8": 10.547,
+    "peak_act_mb_fp16": 21.094,
+    "untiled_dram_rw_mb_int8": 877.81,
+    "tile_8x8_pingpong_kb_int8": 385.9,
+    "fits_single_512kb_memtile": true,
+    "theo_50tops_floor_ms": 3.468,
+    "op_counts": {
+      "Conv2d": 64,
+      "LeakyReLU": 29,
+      "ReLU": 8,
+      "Sigmoid": 4
+    },
+    "num_conv_layers": 64
+  }
+}

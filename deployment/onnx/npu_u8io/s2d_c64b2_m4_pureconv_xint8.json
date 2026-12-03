@@ -1,0 +1,18 @@
+{
+  "fp32_onnx": "deployment/onnx/pureconv/s2d_c64b2_m4_qat_pureconv_fp32.onnx",
+  "quant_onnx": "deployment/onnx/npu_u8io/s2d_c64b2_m4_pureconv_xint8.onnx",
+  "preset": "XINT8",
+  "scale": "720p",
+  "r_down": 2,
+  "luma_only": false,
+  "fp32_kb": 378.42,
+  "quant_kb": 103.93,
+  "golden_3d_fp32_psnr": 42.6652,
+  "golden_3d_xint8_psnr": 42.6483,
+  "golden_3d_delta_db": -0.017,
+  "golden_3d_res_mae_255": 0.3105,
+  "golden_2d_fp32_psnr": 26.2413,
+  "golden_2d_xint8_psnr": 26.2378,
+  "golden_2d_delta_db": -0.0035,
+  "golden_2d_res_mae_255": 0.4563
+}

@@ -1,0 +1,11 @@
+{
+  "model": "repgamesr_flat_y_720p_pureconv_xint8_u8io.onnx",
+  "vitisai_ep_active": true,
+  "compile_load_sec": 4.36972,
+  "iters": 100,
+  "mean_ms": 15.2725,
+  "p50_ms": 15.2653,
+  "p95_ms": 15.3732,
+  "p99_ms": 15.4375,
+  "sustained_fps": 65.4773
+}

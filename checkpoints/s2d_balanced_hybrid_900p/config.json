@@ -1,0 +1,41 @@
+{
+  "run_name": "s2d_balanced_hybrid_900p",
+  "model": "s2d_autosr_balanced_hybrid",
+  "scale": "900p",
+  "loss_mode": "full",
+  "steps": 4000,
+  "batch_size": 24,
+  "lr": 0.0012,
+  "amp": "bf16",
+  "seed": 42,
+  "device": "AMD Radeon RX 9070 XT",
+  "complexity": {
+    "input_shape": [
+      1,
+      3,
+      900,
+      1600
+    ],
+    "output_shape": [
+      1,
+      3,
+      1080,
+      1920
+    ],
+    "params": 176700,
+    "params_k": 176.7,
+    "gmacs": 63.452,
+    "gops": 126.904,
+    "peak_act_mb_int8": 16.479,
+    "peak_act_mb_fp16": 32.959,
+    "untiled_dram_rw_mb_int8": 304.87,
+    "tile_8x8_pingpong_kb_int8": 585.0,
+    "fits_single_512kb_memtile": false,
+    "theo_50tops_floor_ms": 2.538,
+    "op_counts": {
+      "Conv2d": 10,
+      "ReLU": 9
+    },
+    "num_conv_layers": 10
+  }
+}

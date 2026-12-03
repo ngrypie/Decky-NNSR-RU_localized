@@ -1,0 +1,10 @@
+{
+  "fp32_onnx": "/mnt/d/Bazzite-NPU/deployment/onnx/pureconv/repgamesr_flat_y_720p_pureconv_fp32.onnx",
+  "quant_onnx": "/mnt/d/Bazzite-NPU/deployment/onnx/pureconv/repgamesr_flat_y_720p_pureconv_xint8.onnx",
+  "preset": "XINT8",
+  "scale": "720p",
+  "r_down": 1,
+  "luma_only": true,
+  "fp32_kb": 268.19,
+  "quant_kb": 86.95
+}

@@ -1,0 +1,5 @@
+{
+  "run_name": "rfdn_rgb_720p",
+  "best_val_psnr_avg": 36.2048,
+  "total_train_sec": 632.0
+}

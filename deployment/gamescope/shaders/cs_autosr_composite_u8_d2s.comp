@@ -1,0 +1,265 @@
+#version 450
+// Linux Auto SR - Fused 5-Tap HW-Bilinear Catmull-Rom + Zero-Cost UINT8 DepthToSpace(r_up)
+// + Hybrid Coherent 1-Frame ASR / Over-FPS |LR_N - LR_k| Motion-Gated Composite
+// + Single-Pass Packed-FP16 LDS Contrast-Adaptive Sharpening (AMD FSR RCAS Anti-Ringing)
+// Eliminates XDNA 2 VAIP's unsupported DepthToSpace(3/4) CPU fallback AND eliminates CPU DequantizeLinear!
+
+layout(local_size_x = 16, local_size_y = 16, local_size_z = 1) in;
+layout(local_size_x_id = 0, local_size_y_id = 1) in;
+
+layout(set = 0, binding = 0) uniform sampler2D u_slot_lr; // LR_k: exact 720p frame matching u_npu_out residual
+layout(std430, set = 0, binding = 1) readonly buffer NpuOutputU32 {
+    uint data[];
+} u_npu_out;
+#ifdef OUT_R10G10B10A2
+layout(set = 0, binding = 2, r32ui) uniform writeonly uimage2D u_dst_hr;
+#else
+layout(set = 0, binding = 2, rgba8) uniform writeonly image2D u_dst_hr;
+#endif
+layout(set = 0, binding = 3) uniform sampler2D u_cur_lr;  // LR_N: current swapchain 720p frame (used in motion_gate_mode)
+
+layout(push_constant) uniform PushConsts {
+    uint dst_w;            // 1920
+    uint dst_h;            // 1080
+    uint lr_w;             // 640 (720p), 480 (540p), 320 (900p-direct)
+    uint lr_h;             // 360 (720p), 270 (540p), 180 (900p-direct)
+    uint r_up;             // 3 (720p), 4 (540p), 6 (900p-direct)
+    uint luma_only;        // 0 = RGB, 1 = Y-only residual
+    float out_scale;       // output dequant scale (e.g. 0.00390625)
+    float out_zp;          // output dequant zero_point (e.g. 128.0)
+    float res_gain;        // Knob 1: Neural Detail Strength [0.00 .. 1.50] (1.0 normal, 0.0 Catmull-Rom only)
+    float rcas_sharpness;  // Knob 2: Fused LDS RCAS Anti-Ringing Sharpness [0.00 .. 1.00]
+    float inv_src_w;       // 1.0 / src_w (1.0/1280.0 etc.)
+    float inv_src_h;       // 1.0 / src_h (1.0/720.0 etc.)
+    uint src_w;            // 1280 / 960 / 1600
+    uint src_h;            // 720 / 540 / 900
+    uint motion_gate_mode; // 0 = ASR 1-Frame Coherent (u_slot_lr + R_k), 1 = Over-FPS Zero-Lag (u_cur_lr + w(|LR_N-LR_k|)*R_k)
+    uint swizzle_bgra;     // 0 = RGBA8 output, 1 = BGRA8 byte order for zero-gamma vkCmdCopyImage to B8G8R8A8_{UNORM,SRGB}
+} pc;
+
+// 8-byte-aligned packed FP16 LDS tile (2,592 B/WG -> ds_write_b64/ds_read_b64, zero Wave32 bank conflicts, core GLSL 450!)
+shared uvec2 s_tile[18][18];
+
+uvec2 pack_rgb(vec3 c) {
+    return uvec2(packHalf2x16(c.rg), packHalf2x16(vec2(c.b, 0.0)));
+}
+
+vec3 unpack_rgb(uvec2 p) {
+    vec2 rg = unpackHalf2x16(p.x);
+    vec2 b0 = unpackHalf2x16(p.y);
+    return vec3(rg, b0.x);
+}
+
+vec3 sample_catmull_rom_5tap_slot(vec2 uv) {
+    vec2 tex_size = vec2(float(pc.src_w), float(pc.src_h));
+    vec2 inv_size = vec2(pc.inv_src_w, pc.inv_src_h);
+    vec2 sample_pos = uv * tex_size;
+    vec2 tc1 = floor(sample_pos - 0.5) + 0.5;
+    vec2 f = sample_pos - tc1;
+    vec2 f2 = f * f;
+    vec2 f3 = f2 * f;
+
+    vec2 w0 = f2 - 0.5 * (f3 + f);
+    vec2 w1 = 1.5 * f3 - 2.5 * f2 + 1.0;
+    vec2 w3 = 0.5 * (f3 - f2);
+    vec2 w2 = 1.0 - w0 - w1 - w3;
+
+    vec2 w12 = w1 + w2;
+    vec2 tc0 = (tc1 - 1.0) * inv_size;
+    vec2 tc3 = (tc1 + 2.0) * inv_size;
+    vec2 tc12 = (tc1 + w2 / w12) * inv_size;
+
+    vec3 result = vec3(0.0);
+    float w_sum = 0.0;
+    float wt = w12.x * w0.y;  result += textureLod(u_slot_lr, vec2(tc12.x, tc0.y), 0.0).rgb * wt;  w_sum += wt;
+    wt = w0.x * w12.y;        result += textureLod(u_slot_lr, vec2(tc0.x, tc12.y), 0.0).rgb * wt;  w_sum += wt;
+    wt = w12.x * w12.y;       result += textureLod(u_slot_lr, vec2(tc12.x, tc12.y), 0.0).rgb * wt; w_sum += wt;
+    wt = w3.x * w12.y;        result += textureLod(u_slot_lr, vec2(tc3.x, tc12.y), 0.0).rgb * wt;  w_sum += wt;
+    wt = w12.x * w3.y;        result += textureLod(u_slot_lr, vec2(tc12.x, tc3.y), 0.0).rgb * wt;  w_sum += wt;
+    float inv_wsum = 1.0 / w_sum;
+    return clamp(result * inv_wsum, 0.0, 1.0);
+}
+
+vec3 sample_catmull_rom_5tap_cur(vec2 uv) {
+    vec2 tex_size = vec2(float(pc.src_w), float(pc.src_h));
+    vec2 inv_size = vec2(pc.inv_src_w, pc.inv_src_h);
+    vec2 sample_pos = uv * tex_size;
+    vec2 tc1 = floor(sample_pos - 0.5) + 0.5;
+    vec2 f = sample_pos - tc1;
+    vec2 f2 = f * f;
+    vec2 f3 = f2 * f;
+
+    vec2 w0 = f2 - 0.5 * (f3 + f);
+    vec2 w1 = 1.5 * f3 - 2.5 * f2 + 1.0;
+    vec2 w3 = 0.5 * (f3 - f2);
+    vec2 w2 = 1.0 - w0 - w1 - w3;
+
+    vec2 w12 = w1 + w2;
+    vec2 tc0 = (tc1 - 1.0) * inv_size;
+    vec2 tc3 = (tc1 + 2.0) * inv_size;
+    vec2 tc12 = (tc1 + w2 / w12) * inv_size;
+
+    vec3 result = vec3(0.0);
+    float w_sum = 0.0;
+    float wt = w12.x * w0.y;  result += textureLod(u_cur_lr, vec2(tc12.x, tc0.y), 0.0).rgb * wt;  w_sum += wt;
+    wt = w0.x * w12.y;        result += textureLod(u_cur_lr, vec2(tc0.x, tc12.y), 0.0).rgb * wt;  w_sum += wt;
+    wt = w12.x * w12.y;       result += textureLod(u_cur_lr, vec2(tc12.x, tc12.y), 0.0).rgb * wt; w_sum += wt;
+    wt = w3.x * w12.y;        result += textureLod(u_cur_lr, vec2(tc3.x, tc12.y), 0.0).rgb * wt;  w_sum += wt;
+    wt = w12.x * w3.y;        result += textureLod(u_cur_lr, vec2(tc12.x, tc3.y), 0.0).rgb * wt;  w_sum += wt;
+    float inv_wsum = 1.0 / w_sum;
+    return clamp(result * inv_wsum, 0.0, 1.0);
+}
+
+float read_u8_dequant(uint byte_idx, float neg_zp_scaled) {
+    uint word = u_npu_out.data[byte_idx >> 2];
+    uint byte_val = (word >> ((byte_idx & 3u) * 8u)) & 0xFFu;
+    return fma(float(byte_val), pc.out_scale, neg_zp_scaled);
+}
+
+float luma_proxy(vec3 c) {
+    return 0.5 * c.g + 0.25 * (c.r + c.b);
+}
+
+vec3 eval_sr_pixel(int px, int py, vec2 inv_dst) {
+    uint cx = uint(clamp(px, 0, int(pc.dst_w) - 1));
+    uint cy = uint(clamp(py, 0, int(pc.dst_h) - 1));
+    vec2 uv = (vec2(float(cx), float(cy)) + 0.5) * inv_dst;
+
+    vec3 base;
+    float gain = pc.res_gain;
+    if (pc.motion_gate_mode != 0u) {
+        base = sample_catmull_rom_5tap_cur(uv);
+        if (gain > 0.0001) {
+            // 4-bilinear-tap (3x3 Gaussian-like) low-pass blurred luma BEFORE abs()
+            // Cancels +/-0.5px TAA jitter, film grain & 8-bit dither while cleanly gating true motion!
+            float dx = 0.75 * pc.inv_src_w;
+            float dy = 0.75 * pc.inv_src_h;
+            float l_cur = 0.25 * (
+                luma_proxy(textureLod(u_cur_lr, uv + vec2(-dx, -dy), 0.0).rgb) +
+                luma_proxy(textureLod(u_cur_lr, uv + vec2( dx, -dy), 0.0).rgb) +
+                luma_proxy(textureLod(u_cur_lr, uv + vec2(-dx,  dy), 0.0).rgb) +
+                luma_proxy(textureLod(u_cur_lr, uv + vec2( dx,  dy), 0.0).rgb));
+            float l_slot = 0.25 * (
+                luma_proxy(textureLod(u_slot_lr, uv + vec2(-dx, -dy), 0.0).rgb) +
+                luma_proxy(textureLod(u_slot_lr, uv + vec2( dx, -dy), 0.0).rgb) +
+                luma_proxy(textureLod(u_slot_lr, uv + vec2(-dx,  dy), 0.0).rgb) +
+                luma_proxy(textureLod(u_slot_lr, uv + vec2( dx,  dy), 0.0).rgb));
+            float luma_diff = abs(l_cur - l_slot);
+            float w_mot = 1.0 - smoothstep(0.035, 0.16, luma_diff);
+            gain *= w_mot;
+        }
+    } else {
+        base = sample_catmull_rom_5tap_slot(uv);
+    }
+
+    if (gain <= 0.0001) {
+        return base;
+    }
+
+    uint r = pc.r_up;
+    uint r2 = r * r;
+    uint lr_x;
+    uint lr_y;
+    if (r == 3u) {
+        uint hi, lo;
+        umulExtended(cx, 0xAAAAAAABu, hi, lo);
+        lr_x = hi >> 1u;
+        umulExtended(cy, 0xAAAAAAABu, hi, lo);
+        lr_y = hi >> 1u;
+    } else if (r == 4u) {
+        lr_x = cx >> 2;
+        lr_y = cy >> 2;
+    } else {
+        lr_x = cx / r;
+        lr_y = cy / r;
+    }
+    uint sub = (cy - lr_y * r) * r + (cx - lr_x * r);
+    uint spatial_off = lr_y * pc.lr_w + lr_x;
+    float neg_zp_scaled = -pc.out_zp * pc.out_scale;
+
+    vec3 res;
+    if (pc.luma_only == 0u) {
+        uint base_byte = spatial_off * (3u * r2);
+        uint idx_r = base_byte + sub;
+        uint idx_g = idx_r + r2;
+        uint idx_b = idx_g + r2;
+        res = vec3(
+            read_u8_dequant(idx_r, neg_zp_scaled),
+            read_u8_dequant(idx_g, neg_zp_scaled),
+            read_u8_dequant(idx_b, neg_zp_scaled));
+    } else {
+        uint idx_y = spatial_off * r2 + sub;
+        res = vec3(read_u8_dequant(idx_y, neg_zp_scaled));
+    }
+
+    return clamp(base + gain * res, 0.0, 1.0);
+}
+
+void store_hr_pixel(ivec2 pos, vec3 out_rgb) {
+    if (pc.swizzle_bgra != 0u) out_rgb = out_rgb.bgr;
+#ifdef OUT_R10G10B10A2
+    uvec3 q10 = uvec3(clamp(out_rgb, 0.0, 1.0) * 1023.0 + 0.5);
+    uint packed = (3u << 30) | (q10.b << 20) | (q10.g << 10) | q10.r;
+    imageStore(u_dst_hr, pos, uvec4(packed, 0u, 0u, 0u));
+#else
+    imageStore(u_dst_hr, pos, vec4(out_rgb, 1.0));
+#endif
+}
+
+void main() {
+    uint x = gl_GlobalInvocationID.x;
+    uint y = gl_GlobalInvocationID.y;
+    vec2 inv_dst = vec2(1.0 / float(pc.dst_w), 1.0 / float(pc.dst_h));
+
+    // Uniform fast path: skip LDS cooperative load + barrier completely when RCAS sharpness is disabled
+    if (pc.rcas_sharpness <= 0.001) {
+        if (x >= pc.dst_w || y >= pc.dst_h) return;
+        vec3 out_rgb = eval_sr_pixel(int(x), int(y), inv_dst);
+        store_hr_pixel(ivec2(x, y), out_rgb);
+        return;
+    }
+
+    // Cooperatively load (wg_w+2)x(wg_h+2) SR pixels into packed-FP16 LDS (supports 16x16 and specialized 8x8 WGs)
+    uint wg_w = min(gl_WorkGroupSize.x, 16u);
+    uint wg_h = min(gl_WorkGroupSize.y, 16u);
+    uint tile_w = wg_w + 2u;
+    uint tile_elems = tile_w * (wg_h + 2u);
+    uint wg_threads = wg_w * wg_h;
+    uint tid = gl_LocalInvocationIndex;
+    int base_gx = int(gl_WorkGroupID.x * wg_w) - 1;
+    int base_gy = int(gl_WorkGroupID.y * wg_h) - 1;
+    for (uint i = tid; i < tile_elems; i += wg_threads) {
+        uint ty = i / tile_w;
+        uint tx = i - ty * tile_w;
+        s_tile[ty][tx] = pack_rgb(eval_sr_pixel(base_gx + int(tx), base_gy + int(ty), inv_dst));
+    }
+    barrier();
+
+    if (x >= pc.dst_w || y >= pc.dst_h) return;
+
+    uint lx = gl_LocalInvocationID.x;
+    uint ly = gl_LocalInvocationID.y;
+    vec3 e = unpack_rgb(s_tile[ly + 1u][lx + 1u]);
+    vec3 b = unpack_rgb(s_tile[ly][lx + 1u]);
+    vec3 d = unpack_rgb(s_tile[ly + 1u][lx]);
+    vec3 f = unpack_rgb(s_tile[ly + 1u][lx + 2u]);
+    vec3 h = unpack_rgb(s_tile[ly + 2u][lx + 1u]);
+
+    // Official AMD FSR 1.0 RCAS anti-ringing lobe solver (FSR_RCAS_LIMIT = -(0.25 - 1/16) = -0.1875 -> denom >= 0.25!)
+    vec3 mn4 = min(min(b, d), min(f, h));
+    vec3 mx4 = max(max(b, d), max(f, h));
+    vec3 hit_min = min(mn4, e) / (4.0 * mx4 + 1e-6);
+    vec3 hit_max = (1.0 - max(mx4, e)) / (4.0 * mn4 - 4.0 - 1e-6);
+    vec3 lobe_rgb = max(-hit_min, hit_max);
+    float lobe = max(-0.1875, min(max(lobe_rgb.r, max(lobe_rgb.g, lobe_rgb.b)), 0.0)) * clamp(pc.rcas_sharpness, 0.0, 1.0);
+
+    // High-contrast HUD/font edge overshoot protection
+    float le = luma_proxy(e), lb = luma_proxy(b), ld = luma_proxy(d), lf = luma_proxy(f), lh = luma_proxy(h);
+    float lmax = max(max(lb, ld), max(lf, max(lh, le)));
+    float lmin = min(min(lb, ld), min(lf, min(lh, le)));
+    float lc = lmax - lmin;
+    lobe *= clamp(1.0 - 0.35 * smoothstep(0.55, 0.90, lc), 0.25, 1.0);
+
+    vec3 out_rgb = clamp((lobe * (b + d + f + h) + e) / (4.0 * lobe + 1.0), 0.0, 1.0);
+    store_hr_pixel(ivec2(x, y), out_rgb);
+}

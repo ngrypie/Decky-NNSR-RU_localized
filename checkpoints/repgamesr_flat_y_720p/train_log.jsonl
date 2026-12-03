@@ -1,0 +1,26 @@
+{"step": 200, "loss": NaN, "lr": 0.0012, "steps_per_sec": 3.9, "elapsed_sec": 50.9, "charb": NaN, "grad": NaN, "fft": NaN, "dc": NaN, "temp": NaN}
+{"step": 400, "loss": NaN, "lr": 0.001192, "steps_per_sec": 8.7, "elapsed_sec": 73.8, "charb": NaN, "grad": NaN, "fft": NaN, "dc": NaN, "temp": NaN}
+{"step": 200, "loss": 0.02863, "lr": 0.0012, "steps_per_sec": 2.9, "elapsed_sec": 68.2, "charb": 0.01033, "grad": 0.03076, "fft": 0.00766, "dc": 0.01874, "temp": 0.00489}
+{"step": 400, "loss": 0.02276, "lr": 0.001192, "steps_per_sec": 6.6, "elapsed_sec": 98.4, "charb": 0.00985, "grad": 0.02991, "fft": 0.00854, "dc": 0.01683, "temp": 0.00482}
+{"step": 600, "loss": 0.01937, "lr": 0.0011681, "steps_per_sec": 7.4, "elapsed_sec": 125.4, "charb": 0.01065, "grad": 0.03345, "fft": 0.00902, "dc": 0.01725, "temp": 0.0056}
+{"step": 800, "loss": 0.01844, "lr": 0.0011291, "steps_per_sec": 7.4, "elapsed_sec": 152.4, "charb": 0.00983, "grad": 0.03125, "fft": 0.00965, "dc": 0.01749, "temp": 0.00262}
+{"step": 1000, "loss": 0.01756, "lr": 0.001076, "steps_per_sec": 7.5, "elapsed_sec": 179.1, "charb": 0.00782, "grad": 0.02441, "fft": 0.00722, "dc": 0.01649, "temp": 0.00242}
+{"val_psnr_3d": 41.1757, "val_psnr_2d": 25.6038, "val_psnr_avg": 33.3897, "step": 1000}
+{"step": 1200, "loss": 0.01712, "lr": 0.0010102, "steps_per_sec": 6.4, "elapsed_sec": 210.2, "charb": 0.00976, "grad": 0.03174, "fft": 0.00936, "dc": 0.01717, "temp": 0.00342}
+{"step": 1400, "loss": 0.01682, "lr": 0.0009336, "steps_per_sec": 8.0, "elapsed_sec": 235.3, "charb": 0.00875, "grad": 0.02856, "fft": 0.00787, "dc": 0.01678, "temp": 0.00302}
+{"step": 1600, "loss": 0.01648, "lr": 0.0008482, "steps_per_sec": 7.9, "elapsed_sec": 260.6, "charb": 0.00495, "grad": 0.01202, "fft": 0.00444, "dc": 0.01621, "temp": 0.00325}
+{"step": 1800, "loss": 0.01661, "lr": 0.0007563, "steps_per_sec": 8.1, "elapsed_sec": 285.4, "charb": 0.00686, "grad": 0.02014, "fft": 0.00654, "dc": 0.01691, "temp": 0.0023}
+{"step": 2000, "loss": 0.01612, "lr": 0.0006606, "steps_per_sec": 7.9, "elapsed_sec": 310.6, "charb": 0.01146, "grad": 0.04028, "fft": 0.01166, "dc": 0.01765, "temp": 0.00342}
+{"val_psnr_3d": 41.2018, "val_psnr_2d": 26.3323, "val_psnr_avg": 33.767, "step": 2000}
+{"step": 2200, "loss": 0.01617, "lr": 0.0005634, "steps_per_sec": 6.0, "elapsed_sec": 343.7, "charb": 0.00722, "grad": 0.02234, "fft": 0.00743, "dc": 0.01709, "temp": 0.00232}
+{"step": 2400, "loss": 0.0157, "lr": 0.0004677, "steps_per_sec": 8.0, "elapsed_sec": 368.6, "charb": 0.00635, "grad": 0.01807, "fft": 0.00605, "dc": 0.01703, "temp": 0.00252}
+{"step": 2600, "loss": 0.0159, "lr": 0.0003758, "steps_per_sec": 8.0, "elapsed_sec": 393.5, "charb": 0.01023, "grad": 0.03491, "fft": 0.01053, "dc": 0.01703, "temp": 0.00312}
+{"step": 2800, "loss": 0.0159, "lr": 0.0002904, "steps_per_sec": 8.0, "elapsed_sec": 418.4, "charb": 0.0081, "grad": 0.02539, "fft": 0.00919, "dc": 0.01664, "temp": 0.00298}
+{"step": 3000, "loss": 0.01523, "lr": 0.0002138, "steps_per_sec": 8.0, "elapsed_sec": 443.3, "charb": 0.00654, "grad": 0.0188, "fft": 0.00632, "dc": 0.01663, "temp": 0.00205}
+{"val_psnr_3d": 41.4825, "val_psnr_2d": 26.2736, "val_psnr_avg": 33.8781, "step": 3000}
+{"step": 3200, "loss": 0.01521, "lr": 0.000148, "steps_per_sec": 7.0, "elapsed_sec": 471.9, "charb": 0.00659, "grad": 0.01941, "fft": 0.00673, "dc": 0.01637, "temp": 0.00219}
+{"step": 3400, "loss": 0.01574, "lr": 9.49e-05, "steps_per_sec": 8.0, "elapsed_sec": 496.8, "charb": 0.00873, "grad": 0.026, "fft": 0.00933, "dc": 0.0172, "temp": 0.00326}
+{"step": 3600, "loss": 0.01513, "lr": 5.59e-05, "steps_per_sec": 8.0, "elapsed_sec": 521.8, "charb": 0.00716, "grad": 0.02112, "fft": 0.00717, "dc": 0.01702, "temp": 0.0026}
+{"step": 3800, "loss": 0.0152, "lr": 3.2e-05, "steps_per_sec": 8.0, "elapsed_sec": 546.8, "charb": 0.00583, "grad": 0.01538, "fft": 0.00584, "dc": 0.01659, "temp": 0.0023}
+{"step": 4000, "loss": 0.01526, "lr": 2.4e-05, "steps_per_sec": 6.6, "elapsed_sec": 577.1, "charb": 0.00739, "grad": 0.02136, "fft": 0.00639, "dc": 0.0168, "temp": 0.00467}
+{"val_psnr_3d": 41.5785, "val_psnr_2d": 26.2301, "val_psnr_avg": 33.9043, "step": 4000}

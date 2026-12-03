@@ -1,0 +1,11 @@
+{
+  "model": "s2d_c32b4_r025_m2_pureconv_xint8_u8io.onnx",
+  "vitisai_ep_active": true,
+  "compile_load_sec": 2.10884,
+  "iters": 150,
+  "mean_ms": 3.25916,
+  "p50_ms": 3.25766,
+  "p95_ms": 3.29394,
+  "p99_ms": 3.32749,
+  "sustained_fps": 306.827
+}

@@ -1,0 +1,14 @@
+{
+  "gpu": "AMD Ryzen AI Z2 Extreme (RADV GFX1150)",
+  "zero_copy_ext_host_s2d": true,
+  "zero_copy_ext_host_res": true,
+  "zero_copy_data_verified": true,
+  "pre_s2d_opt_p50_us": 430.658,
+  "pre_s2d_opt_p95_us": 447.691,
+  "composite_v1_16tap_int8_p50_us": 263.02,
+  "composite_v2_5tap_fp32_nchw_p50_us": 446.849,
+  "composite_v3_5tap_fp16_int8_p50_us": 223.545,
+  "composite_v3_5tap_fp16_int8_p95_us": 228.033,
+  "composite_v3_vs_v1_speedup_x": 1.17659,
+  "total_gpu_overhead_v3_ms": 0.654203
+}

@@ -1,0 +1,82 @@
+#version 460
+// Optimized v3 Composite Shader for AMD RDNA 3.5 (Radeon 890M):
+// Combines BOTH wins discovered from live Radeon 890M VkQueryPool profiling:
+//   1. Jimenez 5-Tap Hardware-Bilinear Catmull-Rom Bicubic (FP16) -> 3.2x fewer texture fetches
+//   2. Coalesced 4-byte/pixel INT8 RGBX SSBO read (8.29 MB total vs 24.88 MB float32 NCHW)
+//   3. 16x16 workgroup matching RDNA 3.5 cache line tiles
+
+#extension GL_EXT_shader_explicit_arithmetic_types_float16 : require
+
+layout(local_size_x = 16, local_size_y = 16, local_size_z = 1) in;
+
+layout(set = 0, binding = 0) uniform sampler2D u_srcGameTex;
+
+layout(std430, set = 0, binding = 1) readonly buffer NpuResidualRGBX8 {
+    uint npu_res_rgba8[];
+};
+
+layout(rgba8, set = 0, binding = 2) writeonly uniform image2D u_dst1080p;
+
+layout(push_constant) uniform PushConstants {
+    uint dst_w;
+    uint dst_h;
+    float res_scale;
+    float sharpness;
+} pc;
+
+f16vec3 unpack_s8_rgb_f16(uint word) {
+    int r = bitfieldExtract(int(word), 0, 8);
+    int g = bitfieldExtract(int(word), 8, 8);
+    int b = bitfieldExtract(int(word), 16, 8);
+    return f16vec3(float16_t(r), float16_t(g), float16_t(b)) * float16_t(pc.res_scale);
+}
+
+f16vec3 sample_catmull_rom_5tap(vec2 uv) {
+    vec2 tex_size = vec2(textureSize(u_srcGameTex, 0));
+    vec2 inv_size = 1.0 / tex_size;
+    vec2 sample_pos = uv * tex_size;
+    vec2 tc1 = floor(sample_pos - 0.5) + 0.5;
+    vec2 f = sample_pos - tc1;
+    vec2 f2 = f * f;
+    vec2 f3 = f2 * f;
+
+    vec2 w0 = f2 - 0.5 * (f3 + f);
+    vec2 w1 = 1.5 * f3 - 2.5 * f2 + 1.0;
+    vec2 w3 = 0.5 * (f3 - f2);
+    vec2 w2 = 1.0 - w0 - w1 - w3;
+
+    vec2 w12 = w1 + w2;
+    vec2 tc0 = (tc1 - 1.0) * inv_size;
+    vec2 tc3 = (tc1 + 2.0) * inv_size;
+    vec2 tc12 = (tc1 + w2 / max(w12, vec2(1e-5))) * inv_size;
+
+    f16vec3 c = f16vec3(0.0);
+    float w_a = w12.x * w0.y;
+    float w_b = w0.x * w12.y;
+    float w_c = w12.x * w12.y;
+    float w_d = w3.x * w12.y;
+    float w_e = w12.x * w3.y;
+
+    c += f16vec3(textureLod(u_srcGameTex, vec2(tc12.x, tc0.y), 0.0).rgb) * float16_t(w_a);
+    c += f16vec3(textureLod(u_srcGameTex, vec2(tc0.x, tc12.y), 0.0).rgb) * float16_t(w_b);
+    c += f16vec3(textureLod(u_srcGameTex, vec2(tc12.x, tc12.y), 0.0).rgb) * float16_t(w_c);
+    c += f16vec3(textureLod(u_srcGameTex, vec2(tc3.x, tc12.y), 0.0).rgb) * float16_t(w_d);
+    c += f16vec3(textureLod(u_srcGameTex, vec2(tc12.x, tc3.y), 0.0).rgb) * float16_t(w_e);
+
+    float w_sum = w_a + w_b + w_c + w_d + w_e;
+    return clamp(c / float16_t(w_sum), f16vec3(0.0), f16vec3(1.0));
+}
+
+void main() {
+    uint x = gl_GlobalInvocationID.x;
+    uint y = gl_GlobalInvocationID.y;
+    if (x >= pc.dst_w || y >= pc.dst_h) {
+        return;
+    }
+
+    vec2 uv = (vec2(x, y) + 0.5) / vec2(pc.dst_w, pc.dst_h);
+    f16vec3 base_rgb = sample_catmull_rom_5tap(uv);
+    f16vec3 npu_res = unpack_s8_rgb_f16(npu_res_rgba8[y * pc.dst_w + x]) * float16_t(pc.sharpness);
+    f16vec3 out_rgb = clamp(base_rgb + npu_res, f16vec3(0.0), f16vec3(1.0));
+    imageStore(u_dst1080p, ivec2(x, y), vec4(vec3(out_rgb), 1.0));
+}

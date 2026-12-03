@@ -1,0 +1,11 @@
+{
+  "model": "s2d_nano_c64b2_rgb_720p_pureconv_xint8_u8io.onnx",
+  "vitisai_ep_active": true,
+  "compile_load_sec": 2.32851,
+  "iters": 150,
+  "mean_ms": 4.69221,
+  "p50_ms": 4.69632,
+  "p95_ms": 4.74791,
+  "p99_ms": 4.81366,
+  "sustained_fps": 213.119
+}

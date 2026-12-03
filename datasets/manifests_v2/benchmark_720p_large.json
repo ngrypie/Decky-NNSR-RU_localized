@@ -1,0 +1,3495 @@
+{
+  "version": "v2_large_unseen_720p",
+  "total_frames": 471,
+  "total_temporal_pairs": 120,
+  "leakage_policy": "Prey_8K, NFS_Payback_8K, Cyberpunk_4K, GameIR_Town05_1440p, SRGD_test, and Kenney_2D_test are strictly >=1080p native and strictly excluded from training and calibration (zero SuperScale 512px frames in benchmark or calib).",
+  "categories": {
+    "unseen_srgd_ue5": [
+      {
+        "id": "srgd_RealisticRendering_00008",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00008.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00012",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00012.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00013",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00013.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00022",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00022.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00033",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00033.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00035",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00035.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00036",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00036.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00039",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00039.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00053",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00053.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00055",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00055.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00062",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00062.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00066",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00066.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00071",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00071.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00073",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00073.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00074",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00074.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00078",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00078.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00093",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00093.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00096",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00096.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00098",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00098.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00100",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00100.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00101",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00101.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00106",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00106.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00107",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00107.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00112",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00112.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00114",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00114.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00121",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00121.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00122",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00122.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00126",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00126.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00131",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00131.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00133",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00133.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00138",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00138.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00141",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00141.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00153",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00153.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00155",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00155.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00161",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00161.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00167",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00167.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00169",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00169.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00178",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00178.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00181",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00181.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00191",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00191.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00193",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00193.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00197",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00197.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00202",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00202.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00220",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00220.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00221",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00221.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00222",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00222.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00227",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00227.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00248",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00248.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00254",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00254.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00256",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00256.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00258",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00258.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00267",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00267.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00270",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00270.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00276",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00276.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00280",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00280.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00284",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00284.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00287",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00287.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00289",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00289.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00299",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00299.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00301",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00301.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00310",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00310.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00320",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00320.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00323",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00323.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00324",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00324.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00327",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00327.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00328",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00328.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00339",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00339.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00343",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00343.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00347",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00347.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00352",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00352.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00353",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00353.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00369",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00369.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00374",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00374.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00381",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00381.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00385",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00385.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00390",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00390.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00392",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00392.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00395",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00395.png"
+      },
+      {
+        "id": "srgd_RealisticRendering_00398",
+        "source": "SRGD_RealisticRendering",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/RealisticRendering/val-1080p/00398.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00003",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00003.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00014",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00014.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00016",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00016.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00018",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00018.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00019",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00019.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00025",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00025.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00027",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00027.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00028",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00028.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00029",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00029.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00030",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00030.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00038",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00038.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00043",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00043.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00046",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00046.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00048",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00048.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00049",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00049.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00055",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00055.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00067",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00067.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00079",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00079.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00086",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00086.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00087",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00087.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00088",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00088.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00091",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00091.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00100",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00100.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00110",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00110.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00111",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00111.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00112",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00112.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00115",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00115.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00118",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00118.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00124",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00124.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00129",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00129.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00131",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00131.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00145",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00145.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00146",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00146.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00149",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00149.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00159",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00159.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00164",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00164.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00168",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00168.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00170",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00170.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00173",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00173.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00182",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00182.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00184",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00184.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00186",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00186.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00195",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00195.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00200",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00200.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00201",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00201.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00207",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00207.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00211",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00211.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00214",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00214.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00216",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00216.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00224",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00224.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00228",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00228.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00241",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00241.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00248",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00248.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00251",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00251.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00253",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00253.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00261",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00261.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00266",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00266.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00267",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00267.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00275",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00275.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00277",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00277.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00281",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00281.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00292",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00292.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00306",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00306.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00311",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00311.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00313",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00313.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00319",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00319.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00324",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00324.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00327",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00327.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00336",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00336.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00341",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00341.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00350",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00350.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00356",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00356.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00360",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00360.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00364",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00364.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00368",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00368.png"
+      },
+      {
+        "id": "srgd_ASCTeuthisan_00380",
+        "source": "SRGD_ASCTeuthisan",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00380.png"
+      }
+    ],
+    "unseen_aaa_multi_no_aa": [
+      {
+        "id": "prey_noaa_000",
+        "source": "Prey_8K",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/prey_noaa_000.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/prey_noaa_000.png"
+      },
+      {
+        "id": "prey_noaa_001",
+        "source": "Prey_8K",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/prey_noaa_001.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/prey_noaa_001.png"
+      },
+      {
+        "id": "prey_noaa_002",
+        "source": "Prey_8K",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/prey_noaa_002.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/prey_noaa_002.png"
+      },
+      {
+        "id": "prey_noaa_003",
+        "source": "Prey_8K",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/prey_noaa_003.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/prey_noaa_003.png"
+      },
+      {
+        "id": "prey_noaa_004",
+        "source": "Prey_8K",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/prey_noaa_004.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/prey_noaa_004.png"
+      },
+      {
+        "id": "prey_noaa_005",
+        "source": "Prey_8K",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/prey_noaa_005.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/prey_noaa_005.png"
+      },
+      {
+        "id": "prey_noaa_006",
+        "source": "Prey_8K",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/prey_noaa_006.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/prey_noaa_006.png"
+      },
+      {
+        "id": "prey_noaa_007",
+        "source": "Prey_8K",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/prey_noaa_007.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/prey_noaa_007.png"
+      },
+      {
+        "id": "prey_noaa_008",
+        "source": "Prey_8K",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/prey_noaa_008.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/prey_noaa_008.png"
+      },
+      {
+        "id": "prey_noaa_009",
+        "source": "Prey_8K",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/prey_noaa_009.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/prey_noaa_009.png"
+      },
+      {
+        "id": "prey_noaa_010",
+        "source": "Prey_8K",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/prey_noaa_010.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/prey_noaa_010.png"
+      },
+      {
+        "id": "prey_noaa_011",
+        "source": "Prey_8K",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/prey_noaa_011.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/prey_noaa_011.png"
+      },
+      {
+        "id": "prey_noaa_012",
+        "source": "Prey_8K",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/prey_noaa_012.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/prey_noaa_012.png"
+      },
+      {
+        "id": "prey_noaa_013",
+        "source": "Prey_8K",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/prey_noaa_013.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/prey_noaa_013.png"
+      },
+      {
+        "id": "prey_noaa_014",
+        "source": "Prey_8K",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/prey_noaa_014.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/prey_noaa_014.png"
+      },
+      {
+        "id": "prey_noaa_015",
+        "source": "Prey_8K",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/prey_noaa_015.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/prey_noaa_015.png"
+      },
+      {
+        "id": "prey_noaa_016",
+        "source": "Prey_8K",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/prey_noaa_016.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/prey_noaa_016.png"
+      },
+      {
+        "id": "prey_noaa_017",
+        "source": "Prey_8K",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/prey_noaa_017.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/prey_noaa_017.png"
+      },
+      {
+        "id": "prey_noaa_018",
+        "source": "Prey_8K",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/prey_noaa_018.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/prey_noaa_018.png"
+      },
+      {
+        "id": "prey_noaa_019",
+        "source": "Prey_8K",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/prey_noaa_019.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/prey_noaa_019.png"
+      },
+      {
+        "id": "prey_noaa_020",
+        "source": "Prey_8K",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/prey_noaa_020.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/prey_noaa_020.png"
+      },
+      {
+        "id": "prey_noaa_021",
+        "source": "Prey_8K",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/prey_noaa_021.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/prey_noaa_021.png"
+      },
+      {
+        "id": "prey_noaa_022",
+        "source": "Prey_8K",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/prey_noaa_022.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/prey_noaa_022.png"
+      },
+      {
+        "id": "prey_noaa_023",
+        "source": "Prey_8K",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/prey_noaa_023.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/prey_noaa_023.png"
+      },
+      {
+        "id": "prey_noaa_024",
+        "source": "Prey_8K",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/prey_noaa_024.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/prey_noaa_024.png"
+      },
+      {
+        "id": "prey_noaa_025",
+        "source": "Prey_8K",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/prey_noaa_025.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/prey_noaa_025.png"
+      },
+      {
+        "id": "prey_noaa_026",
+        "source": "Prey_8K",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/prey_noaa_026.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/prey_noaa_026.png"
+      },
+      {
+        "id": "prey_noaa_027",
+        "source": "Prey_8K",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/prey_noaa_027.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/prey_noaa_027.png"
+      },
+      {
+        "id": "prey_noaa_028",
+        "source": "Prey_8K",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/prey_noaa_028.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/prey_noaa_028.png"
+      },
+      {
+        "id": "nfs_noaa_000",
+        "source": "NFS_Payback_8K",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/nfs_noaa_000.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/nfs_noaa_000.png"
+      },
+      {
+        "id": "nfs_noaa_001",
+        "source": "NFS_Payback_8K",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/nfs_noaa_001.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/nfs_noaa_001.png"
+      },
+      {
+        "id": "nfs_noaa_002",
+        "source": "NFS_Payback_8K",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/nfs_noaa_002.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/nfs_noaa_002.png"
+      },
+      {
+        "id": "nfs_noaa_003",
+        "source": "NFS_Payback_8K",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/nfs_noaa_003.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/nfs_noaa_003.png"
+      },
+      {
+        "id": "nfs_noaa_004",
+        "source": "NFS_Payback_8K",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/nfs_noaa_004.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/nfs_noaa_004.png"
+      },
+      {
+        "id": "nfs_noaa_005",
+        "source": "NFS_Payback_8K",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/nfs_noaa_005.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/nfs_noaa_005.png"
+      },
+      {
+        "id": "nfs_noaa_006",
+        "source": "NFS_Payback_8K",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/nfs_noaa_006.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/nfs_noaa_006.png"
+      },
+      {
+        "id": "nfs_noaa_007",
+        "source": "NFS_Payback_8K",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/nfs_noaa_007.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/nfs_noaa_007.png"
+      },
+      {
+        "id": "nfs_noaa_008",
+        "source": "NFS_Payback_8K",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/nfs_noaa_008.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/nfs_noaa_008.png"
+      },
+      {
+        "id": "gameir_town05_noaa_000",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_000.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_000.png"
+      },
+      {
+        "id": "gameir_town05_noaa_001",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_001.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_001.png"
+      },
+      {
+        "id": "gameir_town05_noaa_002",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_002.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_002.png"
+      },
+      {
+        "id": "gameir_town05_noaa_003",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_003.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_003.png"
+      },
+      {
+        "id": "gameir_town05_noaa_004",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_004.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_004.png"
+      },
+      {
+        "id": "gameir_town05_noaa_005",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_005.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_005.png"
+      },
+      {
+        "id": "gameir_town05_noaa_006",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_006.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_006.png"
+      },
+      {
+        "id": "gameir_town05_noaa_007",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_007.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_007.png"
+      },
+      {
+        "id": "gameir_town05_noaa_008",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_008.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_008.png"
+      },
+      {
+        "id": "gameir_town05_noaa_009",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_009.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_009.png"
+      },
+      {
+        "id": "gameir_town05_noaa_010",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_010.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_010.png"
+      },
+      {
+        "id": "gameir_town05_noaa_011",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_011.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_011.png"
+      },
+      {
+        "id": "gameir_town05_noaa_012",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_012.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_012.png"
+      },
+      {
+        "id": "gameir_town05_noaa_013",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_013.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_013.png"
+      },
+      {
+        "id": "gameir_town05_noaa_014",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_014.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_014.png"
+      },
+      {
+        "id": "gameir_town05_noaa_015",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_015.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_015.png"
+      },
+      {
+        "id": "gameir_town05_noaa_016",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_016.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_016.png"
+      },
+      {
+        "id": "gameir_town05_noaa_017",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_017.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_017.png"
+      },
+      {
+        "id": "gameir_town05_noaa_018",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_018.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_018.png"
+      },
+      {
+        "id": "gameir_town05_noaa_019",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_019.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_019.png"
+      },
+      {
+        "id": "gameir_town05_noaa_020",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_020.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_020.png"
+      },
+      {
+        "id": "gameir_town05_noaa_021",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_021.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_021.png"
+      },
+      {
+        "id": "gameir_town05_noaa_022",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_022.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_022.png"
+      },
+      {
+        "id": "gameir_town05_noaa_023",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_023.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_023.png"
+      },
+      {
+        "id": "gameir_town05_noaa_024",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_024.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_024.png"
+      },
+      {
+        "id": "gameir_town05_noaa_025",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_025.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_025.png"
+      },
+      {
+        "id": "gameir_town05_noaa_026",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_026.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_026.png"
+      },
+      {
+        "id": "gameir_town05_noaa_027",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_027.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_027.png"
+      },
+      {
+        "id": "gameir_town05_noaa_028",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_028.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_028.png"
+      },
+      {
+        "id": "gameir_town05_noaa_029",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_029.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_029.png"
+      },
+      {
+        "id": "gameir_town05_noaa_030",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_030.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_030.png"
+      },
+      {
+        "id": "gameir_town05_noaa_031",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_031.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_031.png"
+      },
+      {
+        "id": "gameir_town05_noaa_032",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_032.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_032.png"
+      },
+      {
+        "id": "gameir_town05_noaa_033",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_033.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_033.png"
+      },
+      {
+        "id": "gameir_town05_noaa_034",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_034.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_034.png"
+      },
+      {
+        "id": "gameir_town05_noaa_035",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_035.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_035.png"
+      },
+      {
+        "id": "gameir_town05_noaa_036",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_036.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_036.png"
+      },
+      {
+        "id": "gameir_town05_noaa_037",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_037.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_037.png"
+      },
+      {
+        "id": "gameir_town05_noaa_038",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_038.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_038.png"
+      },
+      {
+        "id": "gameir_town05_noaa_039",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_039.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_039.png"
+      },
+      {
+        "id": "gameir_town05_noaa_040",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_040.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_040.png"
+      },
+      {
+        "id": "gameir_town05_noaa_041",
+        "source": "GameIR_Town05",
+        "mode": "no_aa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/hr_1080p/gameir_town05_noaa_041.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_no_aa/lr_720p/gameir_town05_noaa_041.png"
+      }
+    ],
+    "unseen_aaa_multi_taa": [
+      {
+        "id": "prey_taa_000",
+        "source": "Prey_8K_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/prey_taa_000.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/prey_taa_000.png"
+      },
+      {
+        "id": "prey_taa_001",
+        "source": "Prey_8K_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/prey_taa_001.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/prey_taa_001.png"
+      },
+      {
+        "id": "prey_taa_002",
+        "source": "Prey_8K_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/prey_taa_002.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/prey_taa_002.png"
+      },
+      {
+        "id": "prey_taa_003",
+        "source": "Prey_8K_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/prey_taa_003.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/prey_taa_003.png"
+      },
+      {
+        "id": "prey_taa_004",
+        "source": "Prey_8K_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/prey_taa_004.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/prey_taa_004.png"
+      },
+      {
+        "id": "prey_taa_005",
+        "source": "Prey_8K_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/prey_taa_005.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/prey_taa_005.png"
+      },
+      {
+        "id": "prey_taa_006",
+        "source": "Prey_8K_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/prey_taa_006.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/prey_taa_006.png"
+      },
+      {
+        "id": "prey_taa_007",
+        "source": "Prey_8K_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/prey_taa_007.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/prey_taa_007.png"
+      },
+      {
+        "id": "prey_taa_008",
+        "source": "Prey_8K_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/prey_taa_008.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/prey_taa_008.png"
+      },
+      {
+        "id": "prey_taa_009",
+        "source": "Prey_8K_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/prey_taa_009.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/prey_taa_009.png"
+      },
+      {
+        "id": "prey_taa_010",
+        "source": "Prey_8K_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/prey_taa_010.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/prey_taa_010.png"
+      },
+      {
+        "id": "prey_taa_011",
+        "source": "Prey_8K_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/prey_taa_011.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/prey_taa_011.png"
+      },
+      {
+        "id": "prey_taa_012",
+        "source": "Prey_8K_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/prey_taa_012.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/prey_taa_012.png"
+      },
+      {
+        "id": "prey_taa_013",
+        "source": "Prey_8K_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/prey_taa_013.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/prey_taa_013.png"
+      },
+      {
+        "id": "prey_taa_014",
+        "source": "Prey_8K_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/prey_taa_014.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/prey_taa_014.png"
+      },
+      {
+        "id": "prey_taa_015",
+        "source": "Prey_8K_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/prey_taa_015.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/prey_taa_015.png"
+      },
+      {
+        "id": "prey_taa_016",
+        "source": "Prey_8K_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/prey_taa_016.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/prey_taa_016.png"
+      },
+      {
+        "id": "prey_taa_017",
+        "source": "Prey_8K_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/prey_taa_017.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/prey_taa_017.png"
+      },
+      {
+        "id": "prey_taa_018",
+        "source": "Prey_8K_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/prey_taa_018.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/prey_taa_018.png"
+      },
+      {
+        "id": "prey_taa_019",
+        "source": "Prey_8K_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/prey_taa_019.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/prey_taa_019.png"
+      },
+      {
+        "id": "prey_taa_020",
+        "source": "Prey_8K_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/prey_taa_020.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/prey_taa_020.png"
+      },
+      {
+        "id": "prey_taa_021",
+        "source": "Prey_8K_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/prey_taa_021.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/prey_taa_021.png"
+      },
+      {
+        "id": "prey_taa_022",
+        "source": "Prey_8K_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/prey_taa_022.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/prey_taa_022.png"
+      },
+      {
+        "id": "prey_taa_023",
+        "source": "Prey_8K_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/prey_taa_023.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/prey_taa_023.png"
+      },
+      {
+        "id": "prey_taa_024",
+        "source": "Prey_8K_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/prey_taa_024.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/prey_taa_024.png"
+      },
+      {
+        "id": "prey_taa_025",
+        "source": "Prey_8K_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/prey_taa_025.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/prey_taa_025.png"
+      },
+      {
+        "id": "prey_taa_026",
+        "source": "Prey_8K_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/prey_taa_026.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/prey_taa_026.png"
+      },
+      {
+        "id": "prey_taa_027",
+        "source": "Prey_8K_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/prey_taa_027.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/prey_taa_027.png"
+      },
+      {
+        "id": "prey_taa_028",
+        "source": "Prey_8K_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/prey_taa_028.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/prey_taa_028.png"
+      },
+      {
+        "id": "gameir_town05_taa_000",
+        "source": "GameIR_Town05_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/gameir_town05_taa_000.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/gameir_town05_taa_000.png"
+      },
+      {
+        "id": "gameir_town05_taa_001",
+        "source": "GameIR_Town05_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/gameir_town05_taa_001.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/gameir_town05_taa_001.png"
+      },
+      {
+        "id": "gameir_town05_taa_002",
+        "source": "GameIR_Town05_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/gameir_town05_taa_002.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/gameir_town05_taa_002.png"
+      },
+      {
+        "id": "gameir_town05_taa_003",
+        "source": "GameIR_Town05_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/gameir_town05_taa_003.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/gameir_town05_taa_003.png"
+      },
+      {
+        "id": "gameir_town05_taa_004",
+        "source": "GameIR_Town05_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/gameir_town05_taa_004.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/gameir_town05_taa_004.png"
+      },
+      {
+        "id": "gameir_town05_taa_005",
+        "source": "GameIR_Town05_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/gameir_town05_taa_005.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/gameir_town05_taa_005.png"
+      },
+      {
+        "id": "gameir_town05_taa_006",
+        "source": "GameIR_Town05_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/gameir_town05_taa_006.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/gameir_town05_taa_006.png"
+      },
+      {
+        "id": "gameir_town05_taa_007",
+        "source": "GameIR_Town05_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/gameir_town05_taa_007.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/gameir_town05_taa_007.png"
+      },
+      {
+        "id": "gameir_town05_taa_008",
+        "source": "GameIR_Town05_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/gameir_town05_taa_008.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/gameir_town05_taa_008.png"
+      },
+      {
+        "id": "gameir_town05_taa_009",
+        "source": "GameIR_Town05_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/gameir_town05_taa_009.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/gameir_town05_taa_009.png"
+      },
+      {
+        "id": "gameir_town05_taa_010",
+        "source": "GameIR_Town05_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/gameir_town05_taa_010.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/gameir_town05_taa_010.png"
+      },
+      {
+        "id": "gameir_town05_taa_011",
+        "source": "GameIR_Town05_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/gameir_town05_taa_011.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/gameir_town05_taa_011.png"
+      },
+      {
+        "id": "gameir_town05_taa_012",
+        "source": "GameIR_Town05_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/gameir_town05_taa_012.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/gameir_town05_taa_012.png"
+      },
+      {
+        "id": "gameir_town05_taa_013",
+        "source": "GameIR_Town05_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/gameir_town05_taa_013.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/gameir_town05_taa_013.png"
+      },
+      {
+        "id": "gameir_town05_taa_014",
+        "source": "GameIR_Town05_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/gameir_town05_taa_014.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/gameir_town05_taa_014.png"
+      },
+      {
+        "id": "gameir_town05_taa_015",
+        "source": "GameIR_Town05_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/gameir_town05_taa_015.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/gameir_town05_taa_015.png"
+      },
+      {
+        "id": "gameir_town05_taa_016",
+        "source": "GameIR_Town05_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/gameir_town05_taa_016.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/gameir_town05_taa_016.png"
+      },
+      {
+        "id": "gameir_town05_taa_017",
+        "source": "GameIR_Town05_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/gameir_town05_taa_017.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/gameir_town05_taa_017.png"
+      },
+      {
+        "id": "gameir_town05_taa_018",
+        "source": "GameIR_Town05_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/gameir_town05_taa_018.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/gameir_town05_taa_018.png"
+      },
+      {
+        "id": "gameir_town05_taa_019",
+        "source": "GameIR_Town05_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/gameir_town05_taa_019.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/gameir_town05_taa_019.png"
+      },
+      {
+        "id": "gameir_town05_taa_020",
+        "source": "GameIR_Town05_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/gameir_town05_taa_020.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/gameir_town05_taa_020.png"
+      },
+      {
+        "id": "gameir_town05_taa_021",
+        "source": "GameIR_Town05_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/gameir_town05_taa_021.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/gameir_town05_taa_021.png"
+      },
+      {
+        "id": "gameir_town05_taa_022",
+        "source": "GameIR_Town05_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/gameir_town05_taa_022.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/gameir_town05_taa_022.png"
+      },
+      {
+        "id": "gameir_town05_taa_023",
+        "source": "GameIR_Town05_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/gameir_town05_taa_023.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/gameir_town05_taa_023.png"
+      },
+      {
+        "id": "gameir_town05_taa_024",
+        "source": "GameIR_Town05_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/gameir_town05_taa_024.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/gameir_town05_taa_024.png"
+      },
+      {
+        "id": "gameir_town05_taa_025",
+        "source": "GameIR_Town05_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/gameir_town05_taa_025.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/gameir_town05_taa_025.png"
+      },
+      {
+        "id": "gameir_town05_taa_026",
+        "source": "GameIR_Town05_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/gameir_town05_taa_026.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/gameir_town05_taa_026.png"
+      },
+      {
+        "id": "gameir_town05_taa_027",
+        "source": "GameIR_Town05_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/gameir_town05_taa_027.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/gameir_town05_taa_027.png"
+      },
+      {
+        "id": "gameir_town05_taa_028",
+        "source": "GameIR_Town05_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/gameir_town05_taa_028.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/gameir_town05_taa_028.png"
+      },
+      {
+        "id": "gameir_town05_taa_029",
+        "source": "GameIR_Town05_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/gameir_town05_taa_029.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/gameir_town05_taa_029.png"
+      },
+      {
+        "id": "gameir_town05_taa_030",
+        "source": "GameIR_Town05_TAA",
+        "mode": "taa",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/hr_1080p/gameir_town05_taa_030.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/aaa_taa/lr_720p/gameir_town05_taa_030.png"
+      }
+    ],
+    "unseen_3d_hud_text": [
+      {
+        "id": "hud_srgd_000",
+        "source": "SRGD_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_srgd_000.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_srgd_000.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_srgd_000.png"
+      },
+      {
+        "id": "hud_srgd_001",
+        "source": "SRGD_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_srgd_001.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_srgd_001.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_srgd_001.png"
+      },
+      {
+        "id": "hud_srgd_002",
+        "source": "SRGD_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_srgd_002.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_srgd_002.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_srgd_002.png"
+      },
+      {
+        "id": "hud_srgd_003",
+        "source": "SRGD_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_srgd_003.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_srgd_003.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_srgd_003.png"
+      },
+      {
+        "id": "hud_srgd_004",
+        "source": "SRGD_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_srgd_004.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_srgd_004.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_srgd_004.png"
+      },
+      {
+        "id": "hud_srgd_005",
+        "source": "SRGD_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_srgd_005.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_srgd_005.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_srgd_005.png"
+      },
+      {
+        "id": "hud_srgd_006",
+        "source": "SRGD_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_srgd_006.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_srgd_006.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_srgd_006.png"
+      },
+      {
+        "id": "hud_srgd_007",
+        "source": "SRGD_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_srgd_007.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_srgd_007.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_srgd_007.png"
+      },
+      {
+        "id": "hud_srgd_008",
+        "source": "SRGD_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_srgd_008.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_srgd_008.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_srgd_008.png"
+      },
+      {
+        "id": "hud_srgd_009",
+        "source": "SRGD_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_srgd_009.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_srgd_009.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_srgd_009.png"
+      },
+      {
+        "id": "hud_srgd_010",
+        "source": "SRGD_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_srgd_010.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_srgd_010.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_srgd_010.png"
+      },
+      {
+        "id": "hud_srgd_011",
+        "source": "SRGD_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_srgd_011.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_srgd_011.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_srgd_011.png"
+      },
+      {
+        "id": "hud_srgd_012",
+        "source": "SRGD_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_srgd_012.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_srgd_012.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_srgd_012.png"
+      },
+      {
+        "id": "hud_srgd_013",
+        "source": "SRGD_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_srgd_013.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_srgd_013.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_srgd_013.png"
+      },
+      {
+        "id": "hud_srgd_014",
+        "source": "SRGD_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_srgd_014.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_srgd_014.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_srgd_014.png"
+      },
+      {
+        "id": "hud_srgd_015",
+        "source": "SRGD_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_srgd_015.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_srgd_015.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_srgd_015.png"
+      },
+      {
+        "id": "hud_srgd_016",
+        "source": "SRGD_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_srgd_016.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_srgd_016.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_srgd_016.png"
+      },
+      {
+        "id": "hud_srgd_017",
+        "source": "SRGD_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_srgd_017.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_srgd_017.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_srgd_017.png"
+      },
+      {
+        "id": "hud_srgd_018",
+        "source": "SRGD_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_srgd_018.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_srgd_018.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_srgd_018.png"
+      },
+      {
+        "id": "hud_srgd_019",
+        "source": "SRGD_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_srgd_019.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_srgd_019.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_srgd_019.png"
+      },
+      {
+        "id": "hud_srgd_020",
+        "source": "SRGD_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_srgd_020.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_srgd_020.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_srgd_020.png"
+      },
+      {
+        "id": "hud_srgd_021",
+        "source": "SRGD_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_srgd_021.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_srgd_021.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_srgd_021.png"
+      },
+      {
+        "id": "hud_srgd_022",
+        "source": "SRGD_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_srgd_022.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_srgd_022.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_srgd_022.png"
+      },
+      {
+        "id": "hud_srgd_023",
+        "source": "SRGD_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_srgd_023.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_srgd_023.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_srgd_023.png"
+      },
+      {
+        "id": "hud_srgd_024",
+        "source": "SRGD_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_srgd_024.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_srgd_024.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_srgd_024.png"
+      },
+      {
+        "id": "hud_srgd_025",
+        "source": "SRGD_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_srgd_025.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_srgd_025.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_srgd_025.png"
+      },
+      {
+        "id": "hud_srgd_026",
+        "source": "SRGD_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_srgd_026.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_srgd_026.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_srgd_026.png"
+      },
+      {
+        "id": "hud_srgd_027",
+        "source": "SRGD_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_srgd_027.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_srgd_027.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_srgd_027.png"
+      },
+      {
+        "id": "hud_srgd_028",
+        "source": "SRGD_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_srgd_028.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_srgd_028.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_srgd_028.png"
+      },
+      {
+        "id": "hud_srgd_029",
+        "source": "SRGD_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_srgd_029.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_srgd_029.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_srgd_029.png"
+      },
+      {
+        "id": "hud_srgd_030",
+        "source": "SRGD_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_srgd_030.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_srgd_030.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_srgd_030.png"
+      },
+      {
+        "id": "hud_srgd_031",
+        "source": "SRGD_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_srgd_031.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_srgd_031.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_srgd_031.png"
+      },
+      {
+        "id": "hud_aaa_000",
+        "source": "Prey_8K_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_aaa_000.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_aaa_000.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_aaa_000.png"
+      },
+      {
+        "id": "hud_aaa_001",
+        "source": "Prey_8K_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_aaa_001.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_aaa_001.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_aaa_001.png"
+      },
+      {
+        "id": "hud_aaa_002",
+        "source": "Prey_8K_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_aaa_002.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_aaa_002.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_aaa_002.png"
+      },
+      {
+        "id": "hud_aaa_003",
+        "source": "Prey_8K_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_aaa_003.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_aaa_003.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_aaa_003.png"
+      },
+      {
+        "id": "hud_aaa_004",
+        "source": "Prey_8K_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_aaa_004.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_aaa_004.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_aaa_004.png"
+      },
+      {
+        "id": "hud_aaa_005",
+        "source": "Prey_8K_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_aaa_005.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_aaa_005.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_aaa_005.png"
+      },
+      {
+        "id": "hud_aaa_006",
+        "source": "Prey_8K_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_aaa_006.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_aaa_006.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_aaa_006.png"
+      },
+      {
+        "id": "hud_aaa_007",
+        "source": "Prey_8K_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_aaa_007.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_aaa_007.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_aaa_007.png"
+      },
+      {
+        "id": "hud_aaa_008",
+        "source": "Prey_8K_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_aaa_008.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_aaa_008.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_aaa_008.png"
+      },
+      {
+        "id": "hud_aaa_009",
+        "source": "Prey_8K_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_aaa_009.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_aaa_009.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_aaa_009.png"
+      },
+      {
+        "id": "hud_aaa_010",
+        "source": "Prey_8K_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_aaa_010.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_aaa_010.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_aaa_010.png"
+      },
+      {
+        "id": "hud_aaa_011",
+        "source": "Prey_8K_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_aaa_011.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_aaa_011.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_aaa_011.png"
+      },
+      {
+        "id": "hud_aaa_012",
+        "source": "Prey_8K_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_aaa_012.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_aaa_012.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_aaa_012.png"
+      },
+      {
+        "id": "hud_aaa_013",
+        "source": "Prey_8K_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_aaa_013.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_aaa_013.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_aaa_013.png"
+      },
+      {
+        "id": "hud_aaa_014",
+        "source": "Prey_8K_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_aaa_014.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_aaa_014.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_aaa_014.png"
+      },
+      {
+        "id": "hud_aaa_015",
+        "source": "NFS_Payback_8K_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_aaa_015.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_aaa_015.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_aaa_015.png"
+      },
+      {
+        "id": "hud_aaa_016",
+        "source": "NFS_Payback_8K_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_aaa_016.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_aaa_016.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_aaa_016.png"
+      },
+      {
+        "id": "hud_aaa_017",
+        "source": "NFS_Payback_8K_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_aaa_017.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_aaa_017.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_aaa_017.png"
+      },
+      {
+        "id": "hud_aaa_018",
+        "source": "NFS_Payback_8K_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_aaa_018.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_aaa_018.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_aaa_018.png"
+      },
+      {
+        "id": "hud_aaa_019",
+        "source": "GameIR_Town05_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_aaa_019.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_aaa_019.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_aaa_019.png"
+      },
+      {
+        "id": "hud_aaa_020",
+        "source": "GameIR_Town05_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_aaa_020.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_aaa_020.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_aaa_020.png"
+      },
+      {
+        "id": "hud_aaa_021",
+        "source": "GameIR_Town05_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_aaa_021.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_aaa_021.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_aaa_021.png"
+      },
+      {
+        "id": "hud_aaa_022",
+        "source": "GameIR_Town05_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_aaa_022.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_aaa_022.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_aaa_022.png"
+      },
+      {
+        "id": "hud_aaa_023",
+        "source": "GameIR_Town05_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_aaa_023.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_aaa_023.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_aaa_023.png"
+      },
+      {
+        "id": "hud_aaa_024",
+        "source": "GameIR_Town05_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_aaa_024.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_aaa_024.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_aaa_024.png"
+      },
+      {
+        "id": "hud_aaa_025",
+        "source": "GameIR_Town05_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_aaa_025.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_aaa_025.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_aaa_025.png"
+      },
+      {
+        "id": "hud_aaa_026",
+        "source": "GameIR_Town05_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_aaa_026.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_aaa_026.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_aaa_026.png"
+      },
+      {
+        "id": "hud_aaa_027",
+        "source": "GameIR_Town05_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_aaa_027.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_aaa_027.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_aaa_027.png"
+      },
+      {
+        "id": "hud_aaa_028",
+        "source": "GameIR_Town05_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_aaa_028.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_aaa_028.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_aaa_028.png"
+      },
+      {
+        "id": "hud_aaa_029",
+        "source": "GameIR_Town05_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_aaa_029.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_aaa_029.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_aaa_029.png"
+      },
+      {
+        "id": "hud_aaa_030",
+        "source": "GameIR_Town05_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_aaa_030.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_aaa_030.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_aaa_030.png"
+      },
+      {
+        "id": "hud_aaa_031",
+        "source": "GameIR_Town05_HUD",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/hr_1080p/hud_aaa_031.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/lr_720p/hud_aaa_031.png",
+        "hud_mask": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/hud_3d/mask_1080p/hud_aaa_031.png"
+      }
+    ],
+    "unseen_2d_rpg": [
+      {
+        "id": "rpg_test_0000",
+        "source": "test_biome_0",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0000.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0000.png"
+      },
+      {
+        "id": "rpg_test_0001",
+        "source": "test_biome_1",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0001.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0001.png"
+      },
+      {
+        "id": "rpg_test_0002",
+        "source": "test_biome_2",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0002.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0002.png"
+      },
+      {
+        "id": "rpg_test_0003",
+        "source": "test_biome_3",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0003.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0003.png"
+      },
+      {
+        "id": "rpg_test_0004",
+        "source": "test_biome_4",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0004.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0004.png"
+      },
+      {
+        "id": "rpg_test_0005",
+        "source": "test_biome_5",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0005.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0005.png"
+      },
+      {
+        "id": "rpg_test_0006",
+        "source": "test_biome_6",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0006.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0006.png"
+      },
+      {
+        "id": "rpg_test_0007",
+        "source": "test_biome_7",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0007.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0007.png"
+      },
+      {
+        "id": "rpg_test_0008",
+        "source": "test_biome_0",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0008.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0008.png"
+      },
+      {
+        "id": "rpg_test_0009",
+        "source": "test_biome_1",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0009.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0009.png"
+      },
+      {
+        "id": "rpg_test_0010",
+        "source": "test_biome_2",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0010.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0010.png"
+      },
+      {
+        "id": "rpg_test_0011",
+        "source": "test_biome_3",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0011.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0011.png"
+      },
+      {
+        "id": "rpg_test_0012",
+        "source": "test_biome_4",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0012.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0012.png"
+      },
+      {
+        "id": "rpg_test_0013",
+        "source": "test_biome_5",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0013.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0013.png"
+      },
+      {
+        "id": "rpg_test_0014",
+        "source": "test_biome_6",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0014.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0014.png"
+      },
+      {
+        "id": "rpg_test_0015",
+        "source": "test_biome_7",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0015.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0015.png"
+      },
+      {
+        "id": "rpg_test_0016",
+        "source": "test_biome_0",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0016.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0016.png"
+      },
+      {
+        "id": "rpg_test_0017",
+        "source": "test_biome_1",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0017.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0017.png"
+      },
+      {
+        "id": "rpg_test_0018",
+        "source": "test_biome_2",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0018.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0018.png"
+      },
+      {
+        "id": "rpg_test_0019",
+        "source": "test_biome_3",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0019.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0019.png"
+      },
+      {
+        "id": "rpg_test_0020",
+        "source": "test_biome_4",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0020.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0020.png"
+      },
+      {
+        "id": "rpg_test_0021",
+        "source": "test_biome_5",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0021.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0021.png"
+      },
+      {
+        "id": "rpg_test_0022",
+        "source": "test_biome_6",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0022.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0022.png"
+      },
+      {
+        "id": "rpg_test_0023",
+        "source": "test_biome_7",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0023.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0023.png"
+      },
+      {
+        "id": "rpg_test_0024",
+        "source": "test_biome_0",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0024.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0024.png"
+      },
+      {
+        "id": "rpg_test_0025",
+        "source": "test_biome_1",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0025.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0025.png"
+      },
+      {
+        "id": "rpg_test_0026",
+        "source": "test_biome_2",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0026.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0026.png"
+      },
+      {
+        "id": "rpg_test_0027",
+        "source": "test_biome_3",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0027.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0027.png"
+      },
+      {
+        "id": "rpg_test_0028",
+        "source": "test_biome_4",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0028.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0028.png"
+      },
+      {
+        "id": "rpg_test_0029",
+        "source": "test_biome_5",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0029.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0029.png"
+      },
+      {
+        "id": "rpg_test_0030",
+        "source": "test_biome_6",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0030.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0030.png"
+      },
+      {
+        "id": "rpg_test_0031",
+        "source": "test_biome_7",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0031.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0031.png"
+      },
+      {
+        "id": "rpg_test_0032",
+        "source": "test_biome_0",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0032.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0032.png"
+      },
+      {
+        "id": "rpg_test_0033",
+        "source": "test_biome_1",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0033.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0033.png"
+      },
+      {
+        "id": "rpg_test_0034",
+        "source": "test_biome_2",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0034.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0034.png"
+      },
+      {
+        "id": "rpg_test_0035",
+        "source": "test_biome_3",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0035.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0035.png"
+      },
+      {
+        "id": "rpg_test_0036",
+        "source": "test_biome_4",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0036.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0036.png"
+      },
+      {
+        "id": "rpg_test_0037",
+        "source": "test_biome_5",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0037.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0037.png"
+      },
+      {
+        "id": "rpg_test_0038",
+        "source": "test_biome_6",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0038.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0038.png"
+      },
+      {
+        "id": "rpg_test_0039",
+        "source": "test_biome_7",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0039.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0039.png"
+      },
+      {
+        "id": "rpg_test_0040",
+        "source": "test_biome_0",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0040.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0040.png"
+      },
+      {
+        "id": "rpg_test_0041",
+        "source": "test_biome_1",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0041.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0041.png"
+      },
+      {
+        "id": "rpg_test_0042",
+        "source": "test_biome_2",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0042.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0042.png"
+      },
+      {
+        "id": "rpg_test_0043",
+        "source": "test_biome_3",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0043.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0043.png"
+      },
+      {
+        "id": "rpg_test_0044",
+        "source": "test_biome_4",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0044.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0044.png"
+      },
+      {
+        "id": "rpg_test_0045",
+        "source": "test_biome_5",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0045.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0045.png"
+      },
+      {
+        "id": "rpg_test_0046",
+        "source": "test_biome_6",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0046.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0046.png"
+      },
+      {
+        "id": "rpg_test_0047",
+        "source": "test_biome_7",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0047.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0047.png"
+      },
+      {
+        "id": "rpg_test_0048",
+        "source": "test_biome_0",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0048.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0048.png"
+      },
+      {
+        "id": "rpg_test_0049",
+        "source": "test_biome_1",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0049.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0049.png"
+      },
+      {
+        "id": "rpg_test_0050",
+        "source": "test_biome_2",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0050.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0050.png"
+      },
+      {
+        "id": "rpg_test_0051",
+        "source": "test_biome_3",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0051.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0051.png"
+      },
+      {
+        "id": "rpg_test_0052",
+        "source": "test_biome_4",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0052.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0052.png"
+      },
+      {
+        "id": "rpg_test_0053",
+        "source": "test_biome_5",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0053.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0053.png"
+      },
+      {
+        "id": "rpg_test_0054",
+        "source": "test_biome_6",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0054.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0054.png"
+      },
+      {
+        "id": "rpg_test_0055",
+        "source": "test_biome_7",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0055.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0055.png"
+      },
+      {
+        "id": "rpg_test_0056",
+        "source": "test_biome_0",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0056.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0056.png"
+      },
+      {
+        "id": "rpg_test_0057",
+        "source": "test_biome_1",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0057.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0057.png"
+      },
+      {
+        "id": "rpg_test_0058",
+        "source": "test_biome_2",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0058.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0058.png"
+      },
+      {
+        "id": "rpg_test_0059",
+        "source": "test_biome_3",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0059.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0059.png"
+      },
+      {
+        "id": "rpg_test_0060",
+        "source": "test_biome_4",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0060.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0060.png"
+      },
+      {
+        "id": "rpg_test_0061",
+        "source": "test_biome_5",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0061.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0061.png"
+      },
+      {
+        "id": "rpg_test_0062",
+        "source": "test_biome_6",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0062.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0062.png"
+      },
+      {
+        "id": "rpg_test_0063",
+        "source": "test_biome_7",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpg_test_0063.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpg_test_0063.png"
+      },
+      {
+        "id": "rpgseq_test_000_f00",
+        "source": "test_seq_000",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_000_f00.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_000_f00.png"
+      },
+      {
+        "id": "rpgseq_test_000_f01",
+        "source": "test_seq_000",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_000_f01.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_000_f01.png"
+      },
+      {
+        "id": "rpgseq_test_000_f02",
+        "source": "test_seq_000",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_000_f02.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_000_f02.png"
+      },
+      {
+        "id": "rpgseq_test_000_f03",
+        "source": "test_seq_000",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_000_f03.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_000_f03.png"
+      },
+      {
+        "id": "rpgseq_test_000_f04",
+        "source": "test_seq_000",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_000_f04.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_000_f04.png"
+      },
+      {
+        "id": "rpgseq_test_000_f05",
+        "source": "test_seq_000",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_000_f05.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_000_f05.png"
+      },
+      {
+        "id": "rpgseq_test_000_f06",
+        "source": "test_seq_000",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_000_f06.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_000_f06.png"
+      },
+      {
+        "id": "rpgseq_test_000_f07",
+        "source": "test_seq_000",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_000_f07.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_000_f07.png"
+      },
+      {
+        "id": "rpgseq_test_001_f00",
+        "source": "test_seq_001",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_001_f00.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_001_f00.png"
+      },
+      {
+        "id": "rpgseq_test_001_f01",
+        "source": "test_seq_001",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_001_f01.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_001_f01.png"
+      },
+      {
+        "id": "rpgseq_test_001_f02",
+        "source": "test_seq_001",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_001_f02.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_001_f02.png"
+      },
+      {
+        "id": "rpgseq_test_001_f03",
+        "source": "test_seq_001",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_001_f03.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_001_f03.png"
+      },
+      {
+        "id": "rpgseq_test_001_f04",
+        "source": "test_seq_001",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_001_f04.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_001_f04.png"
+      },
+      {
+        "id": "rpgseq_test_001_f05",
+        "source": "test_seq_001",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_001_f05.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_001_f05.png"
+      },
+      {
+        "id": "rpgseq_test_001_f06",
+        "source": "test_seq_001",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_001_f06.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_001_f06.png"
+      },
+      {
+        "id": "rpgseq_test_001_f07",
+        "source": "test_seq_001",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_001_f07.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_001_f07.png"
+      },
+      {
+        "id": "rpgseq_test_002_f00",
+        "source": "test_seq_002",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_002_f00.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_002_f00.png"
+      },
+      {
+        "id": "rpgseq_test_002_f01",
+        "source": "test_seq_002",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_002_f01.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_002_f01.png"
+      },
+      {
+        "id": "rpgseq_test_002_f02",
+        "source": "test_seq_002",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_002_f02.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_002_f02.png"
+      },
+      {
+        "id": "rpgseq_test_002_f03",
+        "source": "test_seq_002",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_002_f03.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_002_f03.png"
+      },
+      {
+        "id": "rpgseq_test_002_f04",
+        "source": "test_seq_002",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_002_f04.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_002_f04.png"
+      },
+      {
+        "id": "rpgseq_test_002_f05",
+        "source": "test_seq_002",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_002_f05.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_002_f05.png"
+      },
+      {
+        "id": "rpgseq_test_002_f06",
+        "source": "test_seq_002",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_002_f06.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_002_f06.png"
+      },
+      {
+        "id": "rpgseq_test_002_f07",
+        "source": "test_seq_002",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_002_f07.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_002_f07.png"
+      },
+      {
+        "id": "rpgseq_test_003_f00",
+        "source": "test_seq_003",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_003_f00.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_003_f00.png"
+      },
+      {
+        "id": "rpgseq_test_003_f01",
+        "source": "test_seq_003",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_003_f01.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_003_f01.png"
+      },
+      {
+        "id": "rpgseq_test_003_f02",
+        "source": "test_seq_003",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_003_f02.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_003_f02.png"
+      },
+      {
+        "id": "rpgseq_test_003_f03",
+        "source": "test_seq_003",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_003_f03.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_003_f03.png"
+      },
+      {
+        "id": "rpgseq_test_003_f04",
+        "source": "test_seq_003",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_003_f04.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_003_f04.png"
+      },
+      {
+        "id": "rpgseq_test_003_f05",
+        "source": "test_seq_003",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_003_f05.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_003_f05.png"
+      },
+      {
+        "id": "rpgseq_test_003_f06",
+        "source": "test_seq_003",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_003_f06.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_003_f06.png"
+      },
+      {
+        "id": "rpgseq_test_003_f07",
+        "source": "test_seq_003",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_003_f07.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_003_f07.png"
+      },
+      {
+        "id": "rpgseq_test_004_f00",
+        "source": "test_seq_004",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_004_f00.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_004_f00.png"
+      },
+      {
+        "id": "rpgseq_test_004_f01",
+        "source": "test_seq_004",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_004_f01.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_004_f01.png"
+      },
+      {
+        "id": "rpgseq_test_004_f02",
+        "source": "test_seq_004",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_004_f02.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_004_f02.png"
+      },
+      {
+        "id": "rpgseq_test_004_f03",
+        "source": "test_seq_004",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_004_f03.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_004_f03.png"
+      },
+      {
+        "id": "rpgseq_test_004_f04",
+        "source": "test_seq_004",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_004_f04.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_004_f04.png"
+      },
+      {
+        "id": "rpgseq_test_004_f05",
+        "source": "test_seq_004",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_004_f05.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_004_f05.png"
+      },
+      {
+        "id": "rpgseq_test_004_f06",
+        "source": "test_seq_004",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_004_f06.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_004_f06.png"
+      },
+      {
+        "id": "rpgseq_test_004_f07",
+        "source": "test_seq_004",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_004_f07.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_004_f07.png"
+      },
+      {
+        "id": "rpgseq_test_005_f00",
+        "source": "test_seq_005",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_005_f00.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_005_f00.png"
+      },
+      {
+        "id": "rpgseq_test_005_f01",
+        "source": "test_seq_005",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_005_f01.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_005_f01.png"
+      },
+      {
+        "id": "rpgseq_test_005_f02",
+        "source": "test_seq_005",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_005_f02.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_005_f02.png"
+      },
+      {
+        "id": "rpgseq_test_005_f03",
+        "source": "test_seq_005",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_005_f03.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_005_f03.png"
+      },
+      {
+        "id": "rpgseq_test_005_f04",
+        "source": "test_seq_005",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_005_f04.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_005_f04.png"
+      },
+      {
+        "id": "rpgseq_test_005_f05",
+        "source": "test_seq_005",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_005_f05.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_005_f05.png"
+      },
+      {
+        "id": "rpgseq_test_005_f06",
+        "source": "test_seq_005",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_005_f06.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_005_f06.png"
+      },
+      {
+        "id": "rpgseq_test_005_f07",
+        "source": "test_seq_005",
+        "hr_1080p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/1080p/rpgseq_test_005_f07.png",
+        "lr_720p": "/mnt/d/Bazzite-NPU/datasets/rpg2d_rendered/test/720p/rpgseq_test_005_f07.png"
+      }
+    ]
+  },
+  "temporal_sequences": [
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00003.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00014.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00014.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00016.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00016.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00018.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00018.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00019.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00019.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00025.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00025.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00027.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00027.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00028.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00028.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00029.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00029.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00030.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00030.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00038.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00038.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00043.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00043.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00046.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00046.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00048.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00048.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00049.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00049.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00055.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00055.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00067.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00067.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00079.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00079.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00086.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00086.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00087.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00087.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00088.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00088.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00091.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00091.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00100.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00100.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00110.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00110.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00111.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00111.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00112.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00112.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00115.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00115.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00118.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00118.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00124.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00124.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00129.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00129.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00131.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00131.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00145.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00145.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00146.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00146.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00149.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00149.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00159.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00159.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00164.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00164.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00168.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00168.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00170.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00170.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00173.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00173.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00182.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00182.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00184.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00184.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00186.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00186.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00195.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00195.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00200.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00200.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00201.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00201.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00207.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00207.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00211.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00211.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00214.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00214.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00216.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00216.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00224.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00224.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00228.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00228.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00241.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00241.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00248.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00248.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00251.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00251.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00253.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00253.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00261.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00261.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00266.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00266.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00267.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00267.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00275.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00275.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00277.png"
+    },
+    {
+      "source": "SRGD_ASCTeuthisan",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00277.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/srgd_extracted/ASCTeuthisan/val-1080p/00281.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0000.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0001.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0001.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0002.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0002.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0003.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0003.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0004.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0004.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0005.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0005.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0006.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0006.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0007.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0007.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0008.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0008.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0009.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0009.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0010.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0010.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0011.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0011.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0012.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0012.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0013.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0013.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0014.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0014.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0015.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0015.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0016.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0016.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0017.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0017.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0018.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0018.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0019.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0019.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0020.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0020.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0021.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0021.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0022.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0022.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0023.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0023.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0024.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0024.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0025.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0025.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0026.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0026.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0027.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0027.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0028.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0028.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0029.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0029.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0030.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0030.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0031.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0031.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0032.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0032.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0033.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0033.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0034.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0034.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0035.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0035.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0036.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0036.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0037.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0037.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0038.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0038.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0039.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0039.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0040.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0040.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0041.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0041.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0042.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0042.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0043.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0043.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0044.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0044.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0045.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0045.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0046.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0046.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0047.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0047.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0048.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0048.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0049.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0049.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0050.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0050.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0051.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0051.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0052.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0052.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0053.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0053.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0054.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0054.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0055.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0055.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0056.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0056.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0057.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0057.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0058.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0058.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0059.png"
+    },
+    {
+      "source": "GameIR_Town05",
+      "hr0": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0059.png",
+      "hr1": "/mnt/d/Bazzite-NPU/datasets/unseen_bench_720p_v2/temp_gameir_1080p/town05_0060.png"
+    }
+  ]
+}

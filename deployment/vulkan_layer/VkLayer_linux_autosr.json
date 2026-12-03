@@ -1,0 +1,17 @@
+{
+  "file_format_version": "1.2.0",
+  "layer": {
+    "name": "VK_LAYER_LINUX_autosr",
+    "type": "GLOBAL",
+    "library_path": "./libVkLayer_linux_autosr.so",
+    "api_version": "1.3.275",
+    "implementation_version": "1",
+    "description": "Linux Auto SR — AMD XDNA 2 NPU Asynchronous Zero-Copy Upscaling Vulkan Layer",
+    "enable_environment": {
+      "LINUX_AUTOSR_ENABLE": "1"
+    },
+    "disable_environment": {
+      "LINUX_AUTOSR_DISABLE": "1"
+    }
+  }
+}

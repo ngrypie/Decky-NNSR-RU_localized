@@ -1,0 +1,18 @@
+all:
+{
+  id_code = 0x14ca8093
+  extended_id_code = 0x01
+  metaheader
+  {
+    revoke_id = 0
+  }
+  image
+  {
+    name=aie_image, id=0x1c000000
+    { type=cdo
+      file="/mnt/d/Bazzite-NPU/deployment/compile_xdna2/artifacts/autosr_stage_npu2.mlir.prj/cdo_main/main_aie_cdo_elfs.bin"
+      file="/mnt/d/Bazzite-NPU/deployment/compile_xdna2/artifacts/autosr_stage_npu2.mlir.prj/cdo_main/main_aie_cdo_init.bin"
+      file="/mnt/d/Bazzite-NPU/deployment/compile_xdna2/artifacts/autosr_stage_npu2.mlir.prj/cdo_main/main_aie_cdo_enable.bin"
+    }
+  }
+}

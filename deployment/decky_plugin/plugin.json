@@ -1,0 +1,11 @@
+{
+  "name": "Linux Auto SR",
+  "author": "Linux Auto SR",
+  "flags": [],
+  "api_version": 1,
+  "publish": {
+    "tags": ["upscaling", "npu", "xdna2", "bazzite", "rog-ally", "720p"],
+    "description": "720p -> 1080p AMD XDNA 2 NPU Neural Super-Resolution for Bazzite Linux (Zero Distrobox; supports Steam & Faugus Launcher repack games).",
+    "image": ""
+  }
+}

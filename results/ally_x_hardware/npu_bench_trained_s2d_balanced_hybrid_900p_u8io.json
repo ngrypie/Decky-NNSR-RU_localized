@@ -1,0 +1,11 @@
+{
+  "model": "s2d_balanced_hybrid_900p_pureconv_xint8_u8io.onnx",
+  "vitisai_ep_active": true,
+  "compile_load_sec": 5.44005,
+  "iters": 150,
+  "mean_ms": 16.9981,
+  "p50_ms": 17.0539,
+  "p95_ms": 17.1969,
+  "p99_ms": 17.3059,
+  "sustained_fps": 58.8301
+}

@@ -1,0 +1,5 @@
+{
+  "run_name": "s2d_balanced_hybrid_900p",
+  "best_val_psnr_avg": 34.3529,
+  "total_train_sec": 308.9
+}

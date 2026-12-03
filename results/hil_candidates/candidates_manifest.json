@@ -1,0 +1,324 @@
+[
+  {
+    "name": "hil_c32_b8",
+    "channels": 32,
+    "blocks": 8,
+    "variant": "pureconv_asym",
+    "params_k": 85.28,
+    "gmacs": 19.575,
+    "u8io_onnx": "/mnt/d/Bazzite-NPU/results/hil_candidates/u8io/hil_c32_b8_nhwc_u8io.onnx",
+    "u8io_filename": "hil_c32_b8_nhwc_u8io.onnx",
+    "size_kb": 100.16,
+    "input_quant": {
+      "scale": 0.0078125,
+      "inv_scale": 128.0,
+      "zero_point": 128,
+      "dtype": "uint8"
+    },
+    "output_quant": {
+      "scale": 6.103515625e-05,
+      "zero_point": 128,
+      "dtype": "uint8",
+      "vaip_neg_clip_stripped": true
+    }
+  },
+  {
+    "name": "hil_c32_b10",
+    "channels": 32,
+    "blocks": 10,
+    "variant": "pureconv_asym",
+    "params_k": 103.77,
+    "gmacs": 23.822,
+    "u8io_onnx": "/mnt/d/Bazzite-NPU/results/hil_candidates/u8io/hil_c32_b10_nhwc_u8io.onnx",
+    "u8io_filename": "hil_c32_b10_nhwc_u8io.onnx",
+    "size_kb": 121.61,
+    "input_quant": {
+      "scale": 0.0078125,
+      "inv_scale": 128.0,
+      "zero_point": 128,
+      "dtype": "uint8"
+    },
+    "output_quant": {
+      "scale": 6.103515625e-05,
+      "zero_point": 128,
+      "dtype": "uint8",
+      "vaip_neg_clip_stripped": true
+    }
+  },
+  {
+    "name": "hil_c32_b12",
+    "channels": 32,
+    "blocks": 12,
+    "variant": "pureconv_asym",
+    "params_k": 122.27,
+    "gmacs": 28.068,
+    "u8io_onnx": "/mnt/d/Bazzite-NPU/results/hil_candidates/u8io/hil_c32_b12_nhwc_u8io.onnx",
+    "u8io_filename": "hil_c32_b12_nhwc_u8io.onnx",
+    "size_kb": 143.12,
+    "input_quant": {
+      "scale": 0.0078125,
+      "inv_scale": 128.0,
+      "zero_point": 128,
+      "dtype": "uint8"
+    },
+    "output_quant": {
+      "scale": 0.0001220703125,
+      "zero_point": 128,
+      "dtype": "uint8",
+      "vaip_neg_clip_stripped": true
+    }
+  },
+  {
+    "name": "hil_c32_b14",
+    "channels": 32,
+    "blocks": 14,
+    "variant": "pureconv_asym",
+    "params_k": 140.76,
+    "gmacs": 32.315,
+    "u8io_onnx": "/mnt/d/Bazzite-NPU/results/hil_candidates/u8io/hil_c32_b14_nhwc_u8io.onnx",
+    "u8io_filename": "hil_c32_b14_nhwc_u8io.onnx",
+    "size_kb": 164.63,
+    "input_quant": {
+      "scale": 0.0078125,
+      "inv_scale": 128.0,
+      "zero_point": 128,
+      "dtype": "uint8"
+    },
+    "output_quant": {
+      "scale": 6.103515625e-05,
+      "zero_point": 128,
+      "dtype": "uint8",
+      "vaip_neg_clip_stripped": true
+    }
+  },
+  {
+    "name": "hil_c40_b6",
+    "channels": 40,
+    "blocks": 6,
+    "variant": "pureconv_asym",
+    "params_k": 100.75,
+    "gmacs": 23.141,
+    "u8io_onnx": "/mnt/d/Bazzite-NPU/results/hil_candidates/u8io/hil_c40_b6_nhwc_u8io.onnx",
+    "u8io_filename": "hil_c40_b6_nhwc_u8io.onnx",
+    "size_kb": 111.89,
+    "input_quant": {
+      "scale": 0.0078125,
+      "inv_scale": 128.0,
+      "zero_point": 128,
+      "dtype": "uint8"
+    },
+    "output_quant": {
+      "scale": 0.00048828125,
+      "zero_point": 128,
+      "dtype": "uint8",
+      "vaip_neg_clip_stripped": true
+    }
+  },
+  {
+    "name": "hil_c40_b8",
+    "channels": 40,
+    "blocks": 8,
+    "variant": "pureconv_asym",
+    "params_k": 129.63,
+    "gmacs": 29.777,
+    "u8io_onnx": "/mnt/d/Bazzite-NPU/results/hil_candidates/u8io/hil_c40_b8_nhwc_u8io.onnx",
+    "u8io_filename": "hil_c40_b8_nhwc_u8io.onnx",
+    "size_kb": 143.48,
+    "input_quant": {
+      "scale": 0.0078125,
+      "inv_scale": 128.0,
+      "zero_point": 128,
+      "dtype": "uint8"
+    },
+    "output_quant": {
+      "scale": 0.000244140625,
+      "zero_point": 128,
+      "dtype": "uint8",
+      "vaip_neg_clip_stripped": true
+    }
+  },
+  {
+    "name": "hil_c48_b6",
+    "channels": 48,
+    "blocks": 6,
+    "variant": "pureconv_asym",
+    "params_k": 141.63,
+    "gmacs": 32.547,
+    "u8io_onnx": "/mnt/d/Bazzite-NPU/results/hil_candidates/u8io/hil_c48_b6_nhwc_u8io.onnx",
+    "u8io_filename": "hil_c48_b6_nhwc_u8io.onnx",
+    "size_kb": 151.83,
+    "input_quant": {
+      "scale": 0.0078125,
+      "inv_scale": 128.0,
+      "zero_point": 128,
+      "dtype": "uint8"
+    },
+    "output_quant": {
+      "scale": 0.00048828125,
+      "zero_point": 128,
+      "dtype": "uint8",
+      "vaip_neg_clip_stripped": true
+    }
+  },
+  {
+    "name": "hil_c48_b8",
+    "channels": 48,
+    "blocks": 8,
+    "variant": "pureconv_asym",
+    "params_k": 183.19,
+    "gmacs": 42.102,
+    "u8io_onnx": "/mnt/d/Bazzite-NPU/results/hil_candidates/u8io/hil_c48_b8_nhwc_u8io.onnx",
+    "u8io_filename": "hil_c48_b8_nhwc_u8io.onnx",
+    "size_kb": 195.8,
+    "input_quant": {
+      "scale": 0.0078125,
+      "inv_scale": 128.0,
+      "zero_point": 128,
+      "dtype": "uint8"
+    },
+    "output_quant": {
+      "scale": 0.00048828125,
+      "zero_point": 128,
+      "dtype": "uint8",
+      "vaip_neg_clip_stripped": true
+    }
+  },
+  {
+    "name": "hil_c64_b4",
+    "channels": 64,
+    "blocks": 4,
+    "variant": "pureconv_asym",
+    "params_k": 170.27,
+    "gmacs": 39.15,
+    "u8io_onnx": "/mnt/d/Bazzite-NPU/results/hil_candidates/u8io/hil_c64_b4_nhwc_u8io.onnx",
+    "u8io_filename": "hil_c64_b4_nhwc_u8io.onnx",
+    "size_kb": 176.41,
+    "input_quant": {
+      "scale": 0.0078125,
+      "inv_scale": 128.0,
+      "zero_point": 128,
+      "dtype": "uint8"
+    },
+    "output_quant": {
+      "scale": 0.001953125,
+      "zero_point": 128,
+      "dtype": "uint8",
+      "vaip_neg_clip_stripped": true
+    }
+  },
+  {
+    "name": "hil_c64_b5",
+    "channels": 64,
+    "blocks": 5,
+    "variant": "pureconv_asym",
+    "params_k": 207.19,
+    "gmacs": 47.643,
+    "u8io_onnx": "/mnt/d/Bazzite-NPU/results/hil_candidates/u8io/hil_c64_b5_nhwc_u8io.onnx",
+    "u8io_filename": "hil_c64_b5_nhwc_u8io.onnx",
+    "size_kb": 214.17,
+    "input_quant": {
+      "scale": 0.0078125,
+      "inv_scale": 128.0,
+      "zero_point": 128,
+      "dtype": "uint8"
+    },
+    "output_quant": {
+      "scale": 0.001953125,
+      "zero_point": 128,
+      "dtype": "uint8",
+      "vaip_neg_clip_stripped": true
+    }
+  },
+  {
+    "name": "hil_c64_b6",
+    "channels": 64,
+    "blocks": 6,
+    "variant": "pureconv_asym",
+    "params_k": 244.12,
+    "gmacs": 56.136,
+    "u8io_onnx": "/mnt/d/Bazzite-NPU/results/hil_candidates/u8io/hil_c64_b6_nhwc_u8io.onnx",
+    "u8io_filename": "hil_c64_b6_nhwc_u8io.onnx",
+    "size_kb": 251.92,
+    "input_quant": {
+      "scale": 0.0078125,
+      "inv_scale": 128.0,
+      "zero_point": 128,
+      "dtype": "uint8"
+    },
+    "output_quant": {
+      "scale": 0.0009765625,
+      "zero_point": 128,
+      "dtype": "uint8",
+      "vaip_neg_clip_stripped": true
+    }
+  },
+  {
+    "name": "hil_c32_b10_noasym",
+    "channels": 32,
+    "blocks": 10,
+    "variant": "pureconv_noasym",
+    "params_k": 103.77,
+    "gmacs": 23.822,
+    "u8io_onnx": "/mnt/d/Bazzite-NPU/results/hil_candidates/u8io/hil_c32_b10_noasym_nhwc_u8io.onnx",
+    "u8io_filename": "hil_c32_b10_noasym_nhwc_u8io.onnx",
+    "size_kb": 121.61,
+    "input_quant": {
+      "scale": 0.0078125,
+      "inv_scale": 128.0,
+      "zero_point": 128,
+      "dtype": "uint8"
+    },
+    "output_quant": {
+      "scale": 0.0001220703125,
+      "zero_point": 128,
+      "dtype": "uint8",
+      "vaip_neg_clip_stripped": true
+    }
+  },
+  {
+    "name": "hil_c32_b8_resadd",
+    "channels": 32,
+    "blocks": 8,
+    "variant": "residual_add",
+    "params_k": 85.275,
+    "gmacs": 19.575,
+    "u8io_onnx": "/mnt/d/Bazzite-NPU/results/hil_candidates/u8io/hil_c32_b8_resadd_nhwc_u8io.onnx",
+    "u8io_filename": "hil_c32_b8_resadd_nhwc_u8io.onnx",
+    "size_kb": 103.35,
+    "input_quant": {
+      "scale": 0.0078125,
+      "inv_scale": 128.0,
+      "zero_point": 128,
+      "dtype": "uint8"
+    },
+    "output_quant": {
+      "scale": 0.00390625,
+      "zero_point": 128,
+      "dtype": "uint8",
+      "vaip_neg_clip_stripped": true
+    }
+  },
+  {
+    "name": "hil_c32_b6_exp1x1",
+    "channels": 32,
+    "blocks": 6,
+    "variant": "exp_1x1_32_64_32",
+    "params_k": 134.747,
+    "gmacs": 30.899,
+    "u8io_onnx": "/mnt/d/Bazzite-NPU/results/hil_candidates/u8io/hil_c32_b6_exp1x1_nhwc_u8io.onnx",
+    "u8io_filename": "hil_c32_b6_exp1x1_nhwc_u8io.onnx",
+    "size_kb": 152.59,
+    "input_quant": {
+      "scale": 0.0078125,
+      "inv_scale": 128.0,
+      "zero_point": 128,
+      "dtype": "uint8"
+    },
+    "output_quant": {
+      "scale": 6.103515625e-05,
+      "zero_point": 128,
+      "dtype": "uint8",
+      "vaip_neg_clip_stripped": true
+    }
+  }
+]

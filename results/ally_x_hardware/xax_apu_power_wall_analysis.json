@@ -1,0 +1,1559 @@
+{
+  "timestamp_utc": "2026-12-01T09:59:03Z",
+  "host_platform": {
+    "model": "ROG Xbox Ally X RC73XA_RC73XA_1.0",
+    "kernel": "7.3.5-ogc3.1.fc45.x86_64",
+    "asus_armoury_ppt_w": {
+      "pl1_spl": 35,
+      "pl2_sppt": 36,
+      "pl3_fppt": 37
+    },
+    "throttle_thermal_policy": "1",
+    "cpu_governor": "powersave",
+    "cpu_epp": "balance_power",
+    "cpu_boost": "0",
+    "cpu_scaling_max_freq_khz": 2000000,
+    "power_supply": {
+      "ac_online": 1,
+      "bat_status": "Full",
+      "bat_capacity": 100
+    }
+  },
+  "hygiene": {
+    "pre": {
+      "podman_empty": true,
+      "gpu_dpm": "auto",
+      "npu_power_mode": "default"
+    },
+    "post_runner": {
+      "podman_empty": true,
+      "gpu_dpm": "auto",
+      "npu_power_mode": "default",
+      "daemon_active": true
+    },
+    "post_cleanup": {
+      "daemon_active": true,
+      "podman_empty": true,
+      "gpu_dpm": "auto",
+      "npu_power_mode": "default",
+      "pruned_runtime_vaip_entries": []
+    }
+  },
+  "sensors_discovered": {
+    "drm_dev": "/sys/class/drm/card1/device",
+    "gpu_dpm_path": "/sys/class/drm/card1/device/power_dpm_force_performance_level",
+    "gpu_busy_path": "/sys/class/drm/card1/device/gpu_busy_percent",
+    "pp_dpm_sclk_path": "/sys/class/drm/card1/device/pp_dpm_sclk",
+    "pp_dpm_mclk_path": "/sys/class/drm/card1/device/pp_dpm_mclk",
+    "pp_dpm_fclk_path": "/sys/class/drm/card1/device/pp_dpm_fclk",
+    "pp_dpm_socclk_path": "/sys/class/drm/card1/device/pp_dpm_socclk",
+    "apu_ppt_path": "/sys/class/hwmon/hwmon7/power1_average",
+    "gpu_sclk_path": "/sys/class/hwmon/hwmon7/freq1_input",
+    "amdgpu_edge_temp_path": "/sys/class/hwmon/hwmon7/temp1_input",
+    "k10temp_tctl_path": "/sys/class/hwmon/hwmon8/temp1_input",
+    "acpitz_temp1_path": "/sys/class/hwmon/hwmon2/temp1_input",
+    "fan1_path": "/sys/class/hwmon/hwmon9/fan1_input",
+    "fan2_path": "/sys/class/hwmon/hwmon9/fan2_input",
+    "npu_power_state_path": "/sys/class/accel/accel0/device/power_state",
+    "rapl_readable": false
+  },
+  "methodology": {
+    "warmup_sec": 3.0,
+    "steady_state_window_sec": 12.0,
+    "cooldown_sec": 5.0,
+    "sample_hz": 10,
+    "target_fps": 60,
+    "note": "No TDP/DPM modifications; gpu_dpm=auto, npu_power_mode=default, podman empty."
+  },
+  "idle_baseline": {
+    "samples_count": 50,
+    "apu_ppt_w": {
+      "mean": 5.675,
+      "p50": 5.627,
+      "p95": 5.883,
+      "min": 5.588,
+      "max": 5.954
+    },
+    "gpu_sclk_mhz": {
+      "mean": 600.0,
+      "p50": 600.0,
+      "p95": 600.0,
+      "min": 600.0,
+      "max": 600.0
+    },
+    "gpu_busy_pct": {
+      "mean": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "temps_c": {
+      "amdgpu_edge_mean": 43.76,
+      "k10temp_tctl_mean": 46.42
+    },
+    "fan_rpm_mean": {
+      "fan1": 0,
+      "fan2": 0
+    },
+    "npu_power_state": "D0"
+  },
+  "workloads": {
+    "f8_60hz": {
+      "stress_config": {
+        "gpu_iters": 32,
+        "gpu_batch": 2,
+        "gpu_sleep_us": 1500,
+        "stress_cpus": 12
+      },
+      "regimes": {
+        "bypass_start": {
+          "model": "Bypass (0% NPU)",
+          "family": "Bypass",
+          "tier": "bypass_0pct",
+          "params_k": 0.0,
+          "autosr_on": false,
+          "samples_count": 123,
+          "apu_ppt_w": {
+            "mean": 34.923,
+            "p50": 34.996,
+            "p95": 35.005,
+            "min": 34.064,
+            "max": 35.01
+          },
+          "gpu_sclk_mhz": {
+            "mean": 2225.7,
+            "p50": 2228.0,
+            "p95": 2244.0,
+            "min": 2200.0,
+            "max": 2250.0
+          },
+          "gpu_busy_pct": {
+            "mean": 95.5,
+            "p50": 96.0,
+            "p95": 99.0,
+            "min": 91.0,
+            "max": 99.0
+          },
+          "gpu_mclk_mhz_mode": 1000,
+          "gpu_fclk_mhz_mode": 1600,
+          "gpu_socclk_mhz_mode": 1261,
+          "gpu_est_alu_gflops": 1328.56,
+          "gpu_dispatches": 19776,
+          "gpu_elapsed_s": 15.983,
+          "gpu_dispatches_per_sec": 1237.31,
+          "app_fps": 60.0,
+          "layer_fps": 0.0,
+          "trace_p99_jitter_ms": 0.0,
+          "npu_frames": 0,
+          "total_frames": 0,
+          "npu_mean_ms": 0.0,
+          "npu_p50_ms": 0.0,
+          "npu_p95_ms": 0.0,
+          "npu_p99_ms": 0.0,
+          "npu_duty_cycle_60hz_pct": 0.0,
+          "temps_c": {
+            "amdgpu_edge_mean": 64.19,
+            "amdgpu_edge_end": 69.0,
+            "k10temp_tctl_mean": 67.24
+          },
+          "fan_rpm_mean": {
+            "fan1": 3622.0,
+            "fan2": 3630.0
+          },
+          "npu_power_state": "D3hot",
+          "deltas_vs_bypass": {
+            "delta_apu_ppt_w": 0.0,
+            "delta_gpu_sclk_mhz": 1.2,
+            "delta_gpu_gflops": 1.57,
+            "delta_gpu_gflops_pct": 0.12,
+            "delta_app_fps": 0.0
+          }
+        },
+        "s2d_perf": {
+          "model": "s2d_c32b4_r025_m2_pureconv_xint8_u8io.onnx",
+          "family": "S2D",
+          "tier": "perf",
+          "params_k": 48.28,
+          "autosr_on": true,
+          "samples_count": 123,
+          "apu_ppt_w": {
+            "mean": 34.889,
+            "p50": 34.967,
+            "p95": 35.002,
+            "min": 34.101,
+            "max": 35.006
+          },
+          "gpu_sclk_mhz": {
+            "mean": 2273.8,
+            "p50": 2267.0,
+            "p95": 2315.0,
+            "min": 2240.0,
+            "max": 2335.0
+          },
+          "gpu_busy_pct": {
+            "mean": 98.9,
+            "p50": 99.0,
+            "p95": 100.0,
+            "min": 94.0,
+            "max": 100.0
+          },
+          "gpu_mclk_mhz_mode": 1000,
+          "gpu_fclk_mhz_mode": 1600,
+          "gpu_socclk_mhz_mode": 1261,
+          "gpu_est_alu_gflops": 1191.49,
+          "gpu_dispatches": 17798,
+          "gpu_elapsed_s": 16.039,
+          "gpu_dispatches_per_sec": 1109.66,
+          "app_fps": 59.82,
+          "layer_fps": 59.7,
+          "trace_p99_jitter_ms": 1.08,
+          "npu_frames": 899,
+          "total_frames": 900,
+          "npu_mean_ms": 8.2,
+          "npu_p50_ms": 6.8,
+          "npu_p95_ms": 15.0,
+          "npu_p99_ms": 17.46,
+          "npu_duty_cycle_60hz_pct": 49.2,
+          "temps_c": {
+            "amdgpu_edge_mean": 64.86,
+            "amdgpu_edge_end": 67.0,
+            "k10temp_tctl_mean": 67.95
+          },
+          "fan_rpm_mean": {
+            "fan1": 5468.0,
+            "fan2": 5380.0
+          },
+          "npu_power_state": "D0",
+          "deltas_vs_bypass": {
+            "delta_apu_ppt_w": -0.034,
+            "delta_gpu_sclk_mhz": 49.3,
+            "delta_gpu_gflops": -135.5,
+            "delta_gpu_gflops_pct": -10.21,
+            "delta_app_fps": -0.18
+          }
+        },
+        "s2d_balanced": {
+          "model": "s2d_c64b2_r025_m2_pureconv_xint8_u8io.onnx",
+          "family": "S2D",
+          "tier": "balanced",
+          "params_k": 96.41,
+          "autosr_on": true,
+          "samples_count": 123,
+          "apu_ppt_w": {
+            "mean": 34.926,
+            "p50": 34.996,
+            "p95": 35.007,
+            "min": 34.1,
+            "max": 35.013
+          },
+          "gpu_sclk_mhz": {
+            "mean": 2247.2,
+            "p50": 2237.0,
+            "p95": 2314.0,
+            "min": 2177.0,
+            "max": 2333.0
+          },
+          "gpu_busy_pct": {
+            "mean": 99.6,
+            "p50": 100.0,
+            "p95": 100.0,
+            "min": 96.0,
+            "max": 100.0
+          },
+          "gpu_mclk_mhz_mode": 1000,
+          "gpu_fclk_mhz_mode": 1600,
+          "gpu_socclk_mhz_mode": 1261,
+          "gpu_est_alu_gflops": 1095.05,
+          "gpu_dispatches": 16310,
+          "gpu_elapsed_s": 15.993,
+          "gpu_dispatches_per_sec": 1019.84,
+          "app_fps": 60.0,
+          "layer_fps": 59.9,
+          "trace_p99_jitter_ms": 0.62,
+          "npu_frames": 900,
+          "total_frames": 900,
+          "npu_mean_ms": 9.53,
+          "npu_p50_ms": 8.92,
+          "npu_p95_ms": 12.83,
+          "npu_p99_ms": 14.32,
+          "npu_duty_cycle_60hz_pct": 57.18,
+          "temps_c": {
+            "amdgpu_edge_mean": 63.7,
+            "amdgpu_edge_end": 67.0,
+            "k10temp_tctl_mean": 67.76
+          },
+          "fan_rpm_mean": {
+            "fan1": 5644.0,
+            "fan2": 5403.0
+          },
+          "npu_power_state": "D0",
+          "deltas_vs_bypass": {
+            "delta_apu_ppt_w": 0.003,
+            "delta_gpu_sclk_mhz": 22.7,
+            "delta_gpu_gflops": -231.94,
+            "delta_gpu_gflops_pct": -17.48,
+            "delta_app_fps": 0.0
+          }
+        },
+        "s2d_quality": {
+          "model": "s2d_xax60_r025_m2_pureconv_xint8_u8io.onnx",
+          "family": "S2D",
+          "tier": "quality",
+          "params_k": 170.27,
+          "autosr_on": true,
+          "samples_count": 122,
+          "apu_ppt_w": {
+            "mean": 34.927,
+            "p50": 34.996,
+            "p95": 35.007,
+            "min": 34.117,
+            "max": 35.009
+          },
+          "gpu_sclk_mhz": {
+            "mean": 2289.8,
+            "p50": 2283.0,
+            "p95": 2343.0,
+            "min": 2221.0,
+            "max": 2349.0
+          },
+          "gpu_busy_pct": {
+            "mean": 99.6,
+            "p50": 100.0,
+            "p95": 100.0,
+            "min": 96.0,
+            "max": 100.0
+          },
+          "gpu_mclk_mhz_mode": 1000,
+          "gpu_fclk_mhz_mode": 1600,
+          "gpu_socclk_mhz_mode": 1261,
+          "gpu_est_alu_gflops": 976.49,
+          "gpu_dispatches": 14522,
+          "gpu_elapsed_s": 15.968,
+          "gpu_dispatches_per_sec": 909.43,
+          "app_fps": 60.0,
+          "layer_fps": 59.9,
+          "trace_p99_jitter_ms": 1.002,
+          "npu_frames": 899,
+          "total_frames": 900,
+          "npu_mean_ms": 11.89,
+          "npu_p50_ms": 11.73,
+          "npu_p95_ms": 13.26,
+          "npu_p99_ms": 14.97,
+          "npu_duty_cycle_60hz_pct": 71.34,
+          "temps_c": {
+            "amdgpu_edge_mean": 63.54,
+            "amdgpu_edge_end": 66.0,
+            "k10temp_tctl_mean": 67.9
+          },
+          "fan_rpm_mean": {
+            "fan1": 5660.0,
+            "fan2": 5420.0
+          },
+          "npu_power_state": "D0",
+          "deltas_vs_bypass": {
+            "delta_apu_ppt_w": 0.004,
+            "delta_gpu_sclk_mhz": 65.3,
+            "delta_gpu_gflops": -350.5,
+            "delta_gpu_gflops_pct": -26.41,
+            "delta_app_fps": 0.0
+          }
+        },
+        "unet_perf": {
+          "model": "rs_perf_4lvl_32_32_64_128_b1111_pre1x1_add_nhwc_u8io.onnx",
+          "family": "UNet_RightSized",
+          "tier": "perf",
+          "params_k": 373.47,
+          "autosr_on": true,
+          "samples_count": 123,
+          "apu_ppt_w": {
+            "mean": 34.927,
+            "p50": 34.996,
+            "p95": 35.006,
+            "min": 34.108,
+            "max": 35.011
+          },
+          "gpu_sclk_mhz": {
+            "mean": 2233.4,
+            "p50": 2231.0,
+            "p95": 2278.0,
+            "min": 2176.0,
+            "max": 2286.0
+          },
+          "gpu_busy_pct": {
+            "mean": 99.4,
+            "p50": 100.0,
+            "p95": 100.0,
+            "min": 96.0,
+            "max": 100.0
+          },
+          "gpu_mclk_mhz_mode": 1000,
+          "gpu_fclk_mhz_mode": 1600,
+          "gpu_socclk_mhz_mode": 1261,
+          "gpu_est_alu_gflops": 1143.3,
+          "gpu_dispatches": 17058,
+          "gpu_elapsed_s": 16.02,
+          "gpu_dispatches_per_sec": 1064.78,
+          "app_fps": 60.0,
+          "layer_fps": 59.9,
+          "trace_p99_jitter_ms": 0.73,
+          "npu_frames": 900,
+          "total_frames": 900,
+          "npu_mean_ms": 9.19,
+          "npu_p50_ms": 9.1,
+          "npu_p95_ms": 10.28,
+          "npu_p99_ms": 10.79,
+          "npu_duty_cycle_60hz_pct": 55.14,
+          "temps_c": {
+            "amdgpu_edge_mean": 63.92,
+            "amdgpu_edge_end": 67.0,
+            "k10temp_tctl_mean": 67.67
+          },
+          "fan_rpm_mean": {
+            "fan1": 5664.0,
+            "fan2": 5397.0
+          },
+          "npu_power_state": "D0",
+          "deltas_vs_bypass": {
+            "delta_apu_ppt_w": 0.004,
+            "delta_gpu_sclk_mhz": 8.9,
+            "delta_gpu_gflops": -183.69,
+            "delta_gpu_gflops_pct": -13.84,
+            "delta_app_fps": 0.0
+          }
+        },
+        "unet_quality": {
+          "model": "rs_qual_4lvl_32_32_128_192_pre1x1_add_nhwc_u8io.onnx",
+          "family": "UNet_RightSized",
+          "tier": "quality",
+          "params_k": 1443.23,
+          "autosr_on": true,
+          "samples_count": 122,
+          "apu_ppt_w": {
+            "mean": 34.924,
+            "p50": 34.996,
+            "p95": 35.008,
+            "min": 34.087,
+            "max": 35.015
+          },
+          "gpu_sclk_mhz": {
+            "mean": 2267.7,
+            "p50": 2263.0,
+            "p95": 2329.0,
+            "min": 2212.0,
+            "max": 2354.0
+          },
+          "gpu_busy_pct": {
+            "mean": 99.4,
+            "p50": 100.0,
+            "p95": 100.0,
+            "min": 96.0,
+            "max": 100.0
+          },
+          "gpu_mclk_mhz_mode": 1000,
+          "gpu_fclk_mhz_mode": 1600,
+          "gpu_socclk_mhz_mode": 1261,
+          "gpu_est_alu_gflops": 1097.4,
+          "gpu_dispatches": 16308,
+          "gpu_elapsed_s": 15.956,
+          "gpu_dispatches_per_sec": 1022.04,
+          "app_fps": 60.0,
+          "layer_fps": 59.9,
+          "trace_p99_jitter_ms": 0.806,
+          "npu_frames": 900,
+          "total_frames": 900,
+          "npu_mean_ms": 10.6,
+          "npu_p50_ms": 10.38,
+          "npu_p95_ms": 12.01,
+          "npu_p99_ms": 14.29,
+          "npu_duty_cycle_60hz_pct": 63.6,
+          "temps_c": {
+            "amdgpu_edge_mean": 63.82,
+            "amdgpu_edge_end": 67.0,
+            "k10temp_tctl_mean": 67.72
+          },
+          "fan_rpm_mean": {
+            "fan1": 5680.0,
+            "fan2": 5488.0
+          },
+          "npu_power_state": "D0",
+          "deltas_vs_bypass": {
+            "delta_apu_ppt_w": 0.001,
+            "delta_gpu_sclk_mhz": 43.2,
+            "delta_gpu_gflops": -229.59,
+            "delta_gpu_gflops_pct": -17.3,
+            "delta_app_fps": 0.0
+          }
+        },
+        "unet_oversized_233m": {
+          "model": "hil_unet_qual_4lvl_256_near1x1_addL0_nhwc_u8io.onnx",
+          "family": "UNet_M2B_Oversized",
+          "tier": "oversized_2.33M",
+          "params_k": 2332.38,
+          "autosr_on": true,
+          "samples_count": 122,
+          "apu_ppt_w": {
+            "mean": 34.927,
+            "p50": 34.997,
+            "p95": 35.008,
+            "min": 34.105,
+            "max": 35.013
+          },
+          "gpu_sclk_mhz": {
+            "mean": 2289.0,
+            "p50": 2290.0,
+            "p95": 2331.0,
+            "min": 2229.0,
+            "max": 2339.0
+          },
+          "gpu_busy_pct": {
+            "mean": 99.5,
+            "p50": 100.0,
+            "p95": 100.0,
+            "min": 96.0,
+            "max": 100.0
+          },
+          "gpu_mclk_mhz_mode": 1000,
+          "gpu_fclk_mhz_mode": 1600,
+          "gpu_socclk_mhz_mode": 1261,
+          "gpu_est_alu_gflops": 978.34,
+          "gpu_dispatches": 14534,
+          "gpu_elapsed_s": 15.951,
+          "gpu_dispatches_per_sec": 911.15,
+          "app_fps": 60.0,
+          "layer_fps": 59.9,
+          "trace_p99_jitter_ms": 1.303,
+          "npu_frames": 899,
+          "total_frames": 900,
+          "npu_mean_ms": 13.81,
+          "npu_p50_ms": 13.19,
+          "npu_p95_ms": 16.96,
+          "npu_p99_ms": 19.14,
+          "npu_duty_cycle_60hz_pct": 82.86,
+          "temps_c": {
+            "amdgpu_edge_mean": 63.58,
+            "amdgpu_edge_end": 67.0,
+            "k10temp_tctl_mean": 67.98
+          },
+          "fan_rpm_mean": {
+            "fan1": 5688.0,
+            "fan2": 5431.0
+          },
+          "npu_power_state": "D0",
+          "deltas_vs_bypass": {
+            "delta_apu_ppt_w": 0.004,
+            "delta_gpu_sclk_mhz": 64.5,
+            "delta_gpu_gflops": -348.65,
+            "delta_gpu_gflops_pct": -26.27,
+            "delta_app_fps": 0.0
+          }
+        },
+        "bypass_end": {
+          "model": "Bypass (0% NPU)",
+          "family": "Bypass",
+          "tier": "bypass_0pct",
+          "params_k": 0.0,
+          "autosr_on": false,
+          "samples_count": 123,
+          "apu_ppt_w": {
+            "mean": 34.923,
+            "p50": 34.997,
+            "p95": 35.005,
+            "min": 34.081,
+            "max": 35.007
+          },
+          "gpu_sclk_mhz": {
+            "mean": 2223.3,
+            "p50": 2221.0,
+            "p95": 2253.0,
+            "min": 2186.0,
+            "max": 2268.0
+          },
+          "gpu_busy_pct": {
+            "mean": 95.1,
+            "p50": 95.0,
+            "p95": 99.0,
+            "min": 91.0,
+            "max": 99.0
+          },
+          "gpu_mclk_mhz_mode": 1000,
+          "gpu_fclk_mhz_mode": 1600,
+          "gpu_socclk_mhz_mode": 1261,
+          "gpu_est_alu_gflops": 1325.42,
+          "gpu_dispatches": 19700,
+          "gpu_elapsed_s": 15.959,
+          "gpu_dispatches_per_sec": 1234.4,
+          "app_fps": 60.0,
+          "layer_fps": 0.0,
+          "trace_p99_jitter_ms": 0.0,
+          "npu_frames": 0,
+          "total_frames": 0,
+          "npu_mean_ms": 0.0,
+          "npu_p50_ms": 0.0,
+          "npu_p95_ms": 0.0,
+          "npu_p99_ms": 0.0,
+          "npu_duty_cycle_60hz_pct": 0.0,
+          "temps_c": {
+            "amdgpu_edge_mean": 65.48,
+            "amdgpu_edge_end": 68.0,
+            "k10temp_tctl_mean": 69.57
+          },
+          "fan_rpm_mean": {
+            "fan1": 5854.0,
+            "fan2": 5674.0
+          },
+          "npu_power_state": "D3hot",
+          "deltas_vs_bypass": {
+            "delta_apu_ppt_w": 0.0,
+            "delta_gpu_sclk_mhz": -1.2,
+            "delta_gpu_gflops": -1.57,
+            "delta_gpu_gflops_pct": -0.12,
+            "delta_app_fps": 0.0
+          }
+        }
+      },
+      "bypass_reference": {
+        "apu_ppt_w_mean": 34.923,
+        "gpu_sclk_mhz_mean": 2224.5,
+        "gpu_est_alu_gflops": 1326.99,
+        "gpu_dispatches_per_sec": 1235.86,
+        "app_fps": 60.0,
+        "drift_end_minus_start_ppt_w": 0.0,
+        "drift_end_minus_start_gflops": -3.14
+      },
+      "summary_table": [
+        {
+          "regime": "bypass_start",
+          "family": "Bypass",
+          "tier": "bypass_0pct",
+          "params_k": 0.0,
+          "apu_ppt_w_mean": 34.923,
+          "delta_apu_ppt_w": 0.0,
+          "gpu_sclk_mhz_mean": 2225.7,
+          "delta_gpu_sclk_mhz": 1.2,
+          "gpu_busy_mean_pct": 95.5,
+          "gpu_est_alu_gflops": 1328.56,
+          "delta_gpu_gflops": 1.57,
+          "delta_gpu_gflops_pct": 0.12,
+          "app_fps": 60.0,
+          "delta_app_fps": 0.0,
+          "npu_mean_ms": 0.0,
+          "npu_p99_ms": 0.0,
+          "npu_duty_cycle_60hz_pct": 0.0,
+          "amdgpu_edge_c_mean": 64.19
+        },
+        {
+          "regime": "s2d_perf",
+          "family": "S2D",
+          "tier": "perf",
+          "params_k": 48.28,
+          "apu_ppt_w_mean": 34.889,
+          "delta_apu_ppt_w": -0.034,
+          "gpu_sclk_mhz_mean": 2273.8,
+          "delta_gpu_sclk_mhz": 49.3,
+          "gpu_busy_mean_pct": 98.9,
+          "gpu_est_alu_gflops": 1191.49,
+          "delta_gpu_gflops": -135.5,
+          "delta_gpu_gflops_pct": -10.21,
+          "app_fps": 59.82,
+          "delta_app_fps": -0.18,
+          "npu_mean_ms": 8.2,
+          "npu_p99_ms": 17.46,
+          "npu_duty_cycle_60hz_pct": 49.2,
+          "amdgpu_edge_c_mean": 64.86
+        },
+        {
+          "regime": "s2d_balanced",
+          "family": "S2D",
+          "tier": "balanced",
+          "params_k": 96.41,
+          "apu_ppt_w_mean": 34.926,
+          "delta_apu_ppt_w": 0.003,
+          "gpu_sclk_mhz_mean": 2247.2,
+          "delta_gpu_sclk_mhz": 22.7,
+          "gpu_busy_mean_pct": 99.6,
+          "gpu_est_alu_gflops": 1095.05,
+          "delta_gpu_gflops": -231.94,
+          "delta_gpu_gflops_pct": -17.48,
+          "app_fps": 60.0,
+          "delta_app_fps": 0.0,
+          "npu_mean_ms": 9.53,
+          "npu_p99_ms": 14.32,
+          "npu_duty_cycle_60hz_pct": 57.18,
+          "amdgpu_edge_c_mean": 63.7
+        },
+        {
+          "regime": "s2d_quality",
+          "family": "S2D",
+          "tier": "quality",
+          "params_k": 170.27,
+          "apu_ppt_w_mean": 34.927,
+          "delta_apu_ppt_w": 0.004,
+          "gpu_sclk_mhz_mean": 2289.8,
+          "delta_gpu_sclk_mhz": 65.3,
+          "gpu_busy_mean_pct": 99.6,
+          "gpu_est_alu_gflops": 976.49,
+          "delta_gpu_gflops": -350.5,
+          "delta_gpu_gflops_pct": -26.41,
+          "app_fps": 60.0,
+          "delta_app_fps": 0.0,
+          "npu_mean_ms": 11.89,
+          "npu_p99_ms": 14.97,
+          "npu_duty_cycle_60hz_pct": 71.34,
+          "amdgpu_edge_c_mean": 63.54
+        },
+        {
+          "regime": "unet_perf",
+          "family": "UNet_RightSized",
+          "tier": "perf",
+          "params_k": 373.47,
+          "apu_ppt_w_mean": 34.927,
+          "delta_apu_ppt_w": 0.004,
+          "gpu_sclk_mhz_mean": 2233.4,
+          "delta_gpu_sclk_mhz": 8.9,
+          "gpu_busy_mean_pct": 99.4,
+          "gpu_est_alu_gflops": 1143.3,
+          "delta_gpu_gflops": -183.69,
+          "delta_gpu_gflops_pct": -13.84,
+          "app_fps": 60.0,
+          "delta_app_fps": 0.0,
+          "npu_mean_ms": 9.19,
+          "npu_p99_ms": 10.79,
+          "npu_duty_cycle_60hz_pct": 55.14,
+          "amdgpu_edge_c_mean": 63.92
+        },
+        {
+          "regime": "unet_quality",
+          "family": "UNet_RightSized",
+          "tier": "quality",
+          "params_k": 1443.23,
+          "apu_ppt_w_mean": 34.924,
+          "delta_apu_ppt_w": 0.001,
+          "gpu_sclk_mhz_mean": 2267.7,
+          "delta_gpu_sclk_mhz": 43.2,
+          "gpu_busy_mean_pct": 99.4,
+          "gpu_est_alu_gflops": 1097.4,
+          "delta_gpu_gflops": -229.59,
+          "delta_gpu_gflops_pct": -17.3,
+          "app_fps": 60.0,
+          "delta_app_fps": 0.0,
+          "npu_mean_ms": 10.6,
+          "npu_p99_ms": 14.29,
+          "npu_duty_cycle_60hz_pct": 63.6,
+          "amdgpu_edge_c_mean": 63.82
+        },
+        {
+          "regime": "unet_oversized_233m",
+          "family": "UNet_M2B_Oversized",
+          "tier": "oversized_2.33M",
+          "params_k": 2332.38,
+          "apu_ppt_w_mean": 34.927,
+          "delta_apu_ppt_w": 0.004,
+          "gpu_sclk_mhz_mean": 2289.0,
+          "delta_gpu_sclk_mhz": 64.5,
+          "gpu_busy_mean_pct": 99.5,
+          "gpu_est_alu_gflops": 978.34,
+          "delta_gpu_gflops": -348.65,
+          "delta_gpu_gflops_pct": -26.27,
+          "app_fps": 60.0,
+          "delta_app_fps": 0.0,
+          "npu_mean_ms": 13.81,
+          "npu_p99_ms": 19.14,
+          "npu_duty_cycle_60hz_pct": 82.86,
+          "amdgpu_edge_c_mean": 63.58
+        },
+        {
+          "regime": "bypass_end",
+          "family": "Bypass",
+          "tier": "bypass_0pct",
+          "params_k": 0.0,
+          "apu_ppt_w_mean": 34.923,
+          "delta_apu_ppt_w": 0.0,
+          "gpu_sclk_mhz_mean": 2223.3,
+          "delta_gpu_sclk_mhz": -1.2,
+          "gpu_busy_mean_pct": 95.1,
+          "gpu_est_alu_gflops": 1325.42,
+          "delta_gpu_gflops": -1.57,
+          "delta_gpu_gflops_pct": -0.12,
+          "app_fps": 60.0,
+          "delta_app_fps": 0.0,
+          "npu_mean_ms": 0.0,
+          "npu_p99_ms": 0.0,
+          "npu_duty_cycle_60hz_pct": 0.0,
+          "amdgpu_edge_c_mean": 65.48
+        }
+      ],
+      "right_sizing_savings": {
+        "unet_perf_vs_233m": {
+          "saved_apu_w": 0.0,
+          "saved_gpu_sclk_mhz": -55.6,
+          "saved_gpu_gflops": 164.96,
+          "saved_gpu_gflops_pct": 16.86,
+          "saved_npu_ms": 4.62,
+          "saved_duty_cycle_pct": 27.72
+        },
+        "unet_quality_vs_233m": {
+          "saved_apu_w": 0.003,
+          "saved_gpu_sclk_mhz": -21.3,
+          "saved_gpu_gflops": 119.06,
+          "saved_gpu_gflops_pct": 12.17,
+          "saved_npu_ms": 3.21,
+          "saved_duty_cycle_pct": 19.26
+        }
+      }
+    },
+    "saturated_60hz": {
+      "stress_config": {
+        "gpu_iters": 32,
+        "gpu_batch": 2,
+        "gpu_sleep_us": 0,
+        "stress_cpus": 12
+      },
+      "regimes": {
+        "bypass_start": {
+          "model": "Bypass (0% NPU)",
+          "family": "Bypass",
+          "tier": "bypass_0pct",
+          "params_k": 0.0,
+          "autosr_on": false,
+          "samples_count": 123,
+          "apu_ppt_w": {
+            "mean": 34.924,
+            "p50": 34.999,
+            "p95": 35.006,
+            "min": 34.081,
+            "max": 35.009
+          },
+          "gpu_sclk_mhz": {
+            "mean": 2212.9,
+            "p50": 2203.0,
+            "p95": 2267.0,
+            "min": 2175.0,
+            "max": 2288.0
+          },
+          "gpu_busy_pct": {
+            "mean": 99.7,
+            "p50": 100.0,
+            "p95": 100.0,
+            "min": 97.0,
+            "max": 100.0
+          },
+          "gpu_mclk_mhz_mode": 1000,
+          "gpu_fclk_mhz_mode": 1600,
+          "gpu_socclk_mhz_mode": 1261,
+          "gpu_est_alu_gflops": 1421.8,
+          "gpu_dispatches": 21186,
+          "gpu_elapsed_s": 16.0,
+          "gpu_dispatches_per_sec": 1324.16,
+          "app_fps": 60.0,
+          "layer_fps": 0.0,
+          "trace_p99_jitter_ms": 0.0,
+          "npu_frames": 0,
+          "total_frames": 0,
+          "npu_mean_ms": 0.0,
+          "npu_p50_ms": 0.0,
+          "npu_p95_ms": 0.0,
+          "npu_p99_ms": 0.0,
+          "npu_duty_cycle_60hz_pct": 0.0,
+          "temps_c": {
+            "amdgpu_edge_mean": 66.1,
+            "amdgpu_edge_end": 68.0,
+            "k10temp_tctl_mean": 69.97
+          },
+          "fan_rpm_mean": {
+            "fan1": 5814.0,
+            "fan2": 5598.0
+          },
+          "npu_power_state": "D3hot",
+          "deltas_vs_bypass": {
+            "delta_apu_ppt_w": 0.0,
+            "delta_gpu_sclk_mhz": 16.9,
+            "delta_gpu_gflops": -0.48,
+            "delta_gpu_gflops_pct": -0.03,
+            "delta_app_fps": 0.0
+          }
+        },
+        "s2d_perf": {
+          "model": "s2d_c32b4_r025_m2_pureconv_xint8_u8io.onnx",
+          "family": "S2D",
+          "tier": "perf",
+          "params_k": 48.28,
+          "autosr_on": true,
+          "samples_count": 123,
+          "apu_ppt_w": {
+            "mean": 34.926,
+            "p50": 34.998,
+            "p95": 35.006,
+            "min": 34.102,
+            "max": 35.009
+          },
+          "gpu_sclk_mhz": {
+            "mean": 2222.9,
+            "p50": 2226.0,
+            "p95": 2282.0,
+            "min": 2163.0,
+            "max": 2291.0
+          },
+          "gpu_busy_pct": {
+            "mean": 99.7,
+            "p50": 100.0,
+            "p95": 100.0,
+            "min": 97.0,
+            "max": 100.0
+          },
+          "gpu_mclk_mhz_mode": 1000,
+          "gpu_fclk_mhz_mode": 1600,
+          "gpu_socclk_mhz_mode": 1261,
+          "gpu_est_alu_gflops": 1198.64,
+          "gpu_dispatches": 17836,
+          "gpu_elapsed_s": 15.977,
+          "gpu_dispatches_per_sec": 1116.32,
+          "app_fps": 60.0,
+          "layer_fps": 59.9,
+          "trace_p99_jitter_ms": 0.531,
+          "npu_frames": 900,
+          "total_frames": 900,
+          "npu_mean_ms": 8.42,
+          "npu_p50_ms": 7.66,
+          "npu_p95_ms": 12.24,
+          "npu_p99_ms": 14.7,
+          "npu_duty_cycle_60hz_pct": 50.52,
+          "temps_c": {
+            "amdgpu_edge_mean": 65.02,
+            "amdgpu_edge_end": 68.0,
+            "k10temp_tctl_mean": 69.39
+          },
+          "fan_rpm_mean": {
+            "fan1": 5779.0,
+            "fan2": 5554.0
+          },
+          "npu_power_state": "D0",
+          "deltas_vs_bypass": {
+            "delta_apu_ppt_w": 0.002,
+            "delta_gpu_sclk_mhz": 26.9,
+            "delta_gpu_gflops": -223.64,
+            "delta_gpu_gflops_pct": -15.72,
+            "delta_app_fps": 0.0
+          }
+        },
+        "s2d_balanced": {
+          "model": "s2d_c64b2_r025_m2_pureconv_xint8_u8io.onnx",
+          "family": "S2D",
+          "tier": "balanced",
+          "params_k": 96.41,
+          "autosr_on": true,
+          "samples_count": 122,
+          "apu_ppt_w": {
+            "mean": 34.928,
+            "p50": 34.996,
+            "p95": 35.009,
+            "min": 34.108,
+            "max": 35.013
+          },
+          "gpu_sclk_mhz": {
+            "mean": 2276.3,
+            "p50": 2274.0,
+            "p95": 2322.0,
+            "min": 2220.0,
+            "max": 2332.0
+          },
+          "gpu_busy_pct": {
+            "mean": 99.7,
+            "p50": 100.0,
+            "p95": 100.0,
+            "min": 96.0,
+            "max": 100.0
+          },
+          "gpu_mclk_mhz_mode": 1000,
+          "gpu_fclk_mhz_mode": 1600,
+          "gpu_socclk_mhz_mode": 1261,
+          "gpu_est_alu_gflops": 1098.86,
+          "gpu_dispatches": 16354,
+          "gpu_elapsed_s": 15.98,
+          "gpu_dispatches_per_sec": 1023.4,
+          "app_fps": 60.0,
+          "layer_fps": 59.8,
+          "trace_p99_jitter_ms": 0.642,
+          "npu_frames": 900,
+          "total_frames": 900,
+          "npu_mean_ms": 9.11,
+          "npu_p50_ms": 8.99,
+          "npu_p95_ms": 10.13,
+          "npu_p99_ms": 10.64,
+          "npu_duty_cycle_60hz_pct": 54.66,
+          "temps_c": {
+            "amdgpu_edge_mean": 64.64,
+            "amdgpu_edge_end": 68.0,
+            "k10temp_tctl_mean": 68.8
+          },
+          "fan_rpm_mean": {
+            "fan1": 5730.0,
+            "fan2": 5475.0
+          },
+          "npu_power_state": "D0",
+          "deltas_vs_bypass": {
+            "delta_apu_ppt_w": 0.004,
+            "delta_gpu_sclk_mhz": 80.3,
+            "delta_gpu_gflops": -323.42,
+            "delta_gpu_gflops_pct": -22.74,
+            "delta_app_fps": 0.0
+          }
+        },
+        "s2d_quality": {
+          "model": "s2d_xax60_r025_m2_pureconv_xint8_u8io.onnx",
+          "family": "S2D",
+          "tier": "quality",
+          "params_k": 170.27,
+          "autosr_on": true,
+          "samples_count": 123,
+          "apu_ppt_w": {
+            "mean": 34.927,
+            "p50": 34.996,
+            "p95": 35.007,
+            "min": 34.111,
+            "max": 35.01
+          },
+          "gpu_sclk_mhz": {
+            "mean": 2285.4,
+            "p50": 2290.0,
+            "p95": 2325.0,
+            "min": 2243.0,
+            "max": 2332.0
+          },
+          "gpu_busy_pct": {
+            "mean": 99.7,
+            "p50": 100.0,
+            "p95": 100.0,
+            "min": 97.0,
+            "max": 100.0
+          },
+          "gpu_mclk_mhz_mode": 1000,
+          "gpu_fclk_mhz_mode": 1600,
+          "gpu_socclk_mhz_mode": 1261,
+          "gpu_est_alu_gflops": 986.82,
+          "gpu_dispatches": 14742,
+          "gpu_elapsed_s": 16.041,
+          "gpu_dispatches_per_sec": 919.04,
+          "app_fps": 60.0,
+          "layer_fps": 59.9,
+          "trace_p99_jitter_ms": 1.344,
+          "npu_frames": 900,
+          "total_frames": 900,
+          "npu_mean_ms": 12.19,
+          "npu_p50_ms": 11.66,
+          "npu_p95_ms": 14.73,
+          "npu_p99_ms": 16.42,
+          "npu_duty_cycle_60hz_pct": 73.14,
+          "temps_c": {
+            "amdgpu_edge_mean": 64.28,
+            "amdgpu_edge_end": 68.0,
+            "k10temp_tctl_mean": 69.08
+          },
+          "fan_rpm_mean": {
+            "fan1": 5732.0,
+            "fan2": 5522.0
+          },
+          "npu_power_state": "D0",
+          "deltas_vs_bypass": {
+            "delta_apu_ppt_w": 0.003,
+            "delta_gpu_sclk_mhz": 89.4,
+            "delta_gpu_gflops": -435.46,
+            "delta_gpu_gflops_pct": -30.62,
+            "delta_app_fps": 0.0
+          }
+        },
+        "unet_perf": {
+          "model": "rs_perf_4lvl_32_32_64_128_b1111_pre1x1_add_nhwc_u8io.onnx",
+          "family": "UNet_RightSized",
+          "tier": "perf",
+          "params_k": 373.47,
+          "autosr_on": true,
+          "samples_count": 123,
+          "apu_ppt_w": {
+            "mean": 34.926,
+            "p50": 34.995,
+            "p95": 35.007,
+            "min": 34.11,
+            "max": 35.013
+          },
+          "gpu_sclk_mhz": {
+            "mean": 2228.4,
+            "p50": 2217.0,
+            "p95": 2294.0,
+            "min": 2160.0,
+            "max": 2317.0
+          },
+          "gpu_busy_pct": {
+            "mean": 99.6,
+            "p50": 100.0,
+            "p95": 100.0,
+            "min": 96.0,
+            "max": 100.0
+          },
+          "gpu_mclk_mhz_mode": 1000,
+          "gpu_fclk_mhz_mode": 1600,
+          "gpu_socclk_mhz_mode": 1261,
+          "gpu_est_alu_gflops": 1146.03,
+          "gpu_dispatches": 17080,
+          "gpu_elapsed_s": 16.003,
+          "gpu_dispatches_per_sec": 1067.32,
+          "app_fps": 60.0,
+          "layer_fps": 59.9,
+          "trace_p99_jitter_ms": 0.639,
+          "npu_frames": 900,
+          "total_frames": 900,
+          "npu_mean_ms": 9.74,
+          "npu_p50_ms": 9.09,
+          "npu_p95_ms": 13.56,
+          "npu_p99_ms": 15.24,
+          "npu_duty_cycle_60hz_pct": 58.44,
+          "temps_c": {
+            "amdgpu_edge_mean": 64.41,
+            "amdgpu_edge_end": 67.0,
+            "k10temp_tctl_mean": 68.41
+          },
+          "fan_rpm_mean": {
+            "fan1": 5764.0,
+            "fan2": 5528.0
+          },
+          "npu_power_state": "D0",
+          "deltas_vs_bypass": {
+            "delta_apu_ppt_w": 0.002,
+            "delta_gpu_sclk_mhz": 32.4,
+            "delta_gpu_gflops": -276.25,
+            "delta_gpu_gflops_pct": -19.42,
+            "delta_app_fps": 0.0
+          }
+        },
+        "unet_quality": {
+          "model": "rs_qual_4lvl_32_32_128_192_pre1x1_add_nhwc_u8io.onnx",
+          "family": "UNet_RightSized",
+          "tier": "quality",
+          "params_k": 1443.23,
+          "autosr_on": true,
+          "samples_count": 123,
+          "apu_ppt_w": {
+            "mean": 34.927,
+            "p50": 34.996,
+            "p95": 35.008,
+            "min": 34.109,
+            "max": 35.014
+          },
+          "gpu_sclk_mhz": {
+            "mean": 2226.8,
+            "p50": 2211.0,
+            "p95": 2285.0,
+            "min": 2164.0,
+            "max": 2307.0
+          },
+          "gpu_busy_pct": {
+            "mean": 99.7,
+            "p50": 100.0,
+            "p95": 100.0,
+            "min": 96.0,
+            "max": 100.0
+          },
+          "gpu_mclk_mhz_mode": 1000,
+          "gpu_fclk_mhz_mode": 1600,
+          "gpu_socclk_mhz_mode": 1261,
+          "gpu_est_alu_gflops": 1108.34,
+          "gpu_dispatches": 16526,
+          "gpu_elapsed_s": 16.01,
+          "gpu_dispatches_per_sec": 1032.22,
+          "app_fps": 60.0,
+          "layer_fps": 59.9,
+          "trace_p99_jitter_ms": 0.899,
+          "npu_frames": 900,
+          "total_frames": 900,
+          "npu_mean_ms": 10.56,
+          "npu_p50_ms": 10.43,
+          "npu_p95_ms": 11.74,
+          "npu_p99_ms": 12.59,
+          "npu_duty_cycle_60hz_pct": 63.36,
+          "temps_c": {
+            "amdgpu_edge_mean": 64.06,
+            "amdgpu_edge_end": 68.0,
+            "k10temp_tctl_mean": 68.3
+          },
+          "fan_rpm_mean": {
+            "fan1": 5764.0,
+            "fan2": 5547.0
+          },
+          "npu_power_state": "D0",
+          "deltas_vs_bypass": {
+            "delta_apu_ppt_w": 0.003,
+            "delta_gpu_sclk_mhz": 30.8,
+            "delta_gpu_gflops": -313.94,
+            "delta_gpu_gflops_pct": -22.07,
+            "delta_app_fps": 0.0
+          }
+        },
+        "unet_oversized_233m": {
+          "model": "hil_unet_qual_4lvl_256_near1x1_addL0_nhwc_u8io.onnx",
+          "family": "UNet_M2B_Oversized",
+          "tier": "oversized_2.33M",
+          "params_k": 2332.38,
+          "autosr_on": true,
+          "samples_count": 122,
+          "apu_ppt_w": {
+            "mean": 34.927,
+            "p50": 34.994,
+            "p95": 35.008,
+            "min": 34.108,
+            "max": 35.013
+          },
+          "gpu_sclk_mhz": {
+            "mean": 2278.7,
+            "p50": 2274.0,
+            "p95": 2331.0,
+            "min": 2230.0,
+            "max": 2338.0
+          },
+          "gpu_busy_pct": {
+            "mean": 99.7,
+            "p50": 100.0,
+            "p95": 100.0,
+            "min": 97.0,
+            "max": 100.0
+          },
+          "gpu_mclk_mhz_mode": 1000,
+          "gpu_fclk_mhz_mode": 1600,
+          "gpu_socclk_mhz_mode": 1261,
+          "gpu_est_alu_gflops": 981.28,
+          "gpu_dispatches": 14624,
+          "gpu_elapsed_s": 16.002,
+          "gpu_dispatches_per_sec": 913.89,
+          "app_fps": 60.0,
+          "layer_fps": 59.9,
+          "trace_p99_jitter_ms": 1.473,
+          "npu_frames": 899,
+          "total_frames": 900,
+          "npu_mean_ms": 13.48,
+          "npu_p50_ms": 13.37,
+          "npu_p95_ms": 15.2,
+          "npu_p99_ms": 16.62,
+          "npu_duty_cycle_60hz_pct": 80.88,
+          "temps_c": {
+            "amdgpu_edge_mean": 63.82,
+            "amdgpu_edge_end": 67.0,
+            "k10temp_tctl_mean": 68.26
+          },
+          "fan_rpm_mean": {
+            "fan1": 5726.0,
+            "fan2": 5487.0
+          },
+          "npu_power_state": "D0",
+          "deltas_vs_bypass": {
+            "delta_apu_ppt_w": 0.003,
+            "delta_gpu_sclk_mhz": 82.7,
+            "delta_gpu_gflops": -441.0,
+            "delta_gpu_gflops_pct": -31.01,
+            "delta_app_fps": 0.0
+          }
+        },
+        "bypass_end": {
+          "model": "Bypass (0% NPU)",
+          "family": "Bypass",
+          "tier": "bypass_0pct",
+          "params_k": 0.0,
+          "autosr_on": false,
+          "samples_count": 123,
+          "apu_ppt_w": {
+            "mean": 34.924,
+            "p50": 34.996,
+            "p95": 35.007,
+            "min": 34.089,
+            "max": 35.013
+          },
+          "gpu_sclk_mhz": {
+            "mean": 2179.1,
+            "p50": 2172.0,
+            "p95": 2226.0,
+            "min": 2132.0,
+            "max": 2246.0
+          },
+          "gpu_busy_pct": {
+            "mean": 99.8,
+            "p50": 100.0,
+            "p95": 100.0,
+            "min": 97.0,
+            "max": 100.0
+          },
+          "gpu_mclk_mhz_mode": 1000,
+          "gpu_fclk_mhz_mode": 1600,
+          "gpu_socclk_mhz_mode": 1261,
+          "gpu_est_alu_gflops": 1422.77,
+          "gpu_dispatches": 21196,
+          "gpu_elapsed_s": 15.996,
+          "gpu_dispatches_per_sec": 1325.06,
+          "app_fps": 60.0,
+          "layer_fps": 0.0,
+          "trace_p99_jitter_ms": 0.0,
+          "npu_frames": 0,
+          "total_frames": 0,
+          "npu_mean_ms": 0.0,
+          "npu_p50_ms": 0.0,
+          "npu_p95_ms": 0.0,
+          "npu_p99_ms": 0.0,
+          "npu_duty_cycle_60hz_pct": 0.0,
+          "temps_c": {
+            "amdgpu_edge_mean": 65.76,
+            "amdgpu_edge_end": 68.0,
+            "k10temp_tctl_mean": 69.84
+          },
+          "fan_rpm_mean": {
+            "fan1": 5896.0,
+            "fan2": 5645.0
+          },
+          "npu_power_state": "D3hot",
+          "deltas_vs_bypass": {
+            "delta_apu_ppt_w": 0.0,
+            "delta_gpu_sclk_mhz": -16.9,
+            "delta_gpu_gflops": 0.49,
+            "delta_gpu_gflops_pct": 0.03,
+            "delta_app_fps": 0.0
+          }
+        }
+      },
+      "bypass_reference": {
+        "apu_ppt_w_mean": 34.924,
+        "gpu_sclk_mhz_mean": 2196.0,
+        "gpu_est_alu_gflops": 1422.28,
+        "gpu_dispatches_per_sec": 1324.61,
+        "app_fps": 60.0,
+        "drift_end_minus_start_ppt_w": 0.0,
+        "drift_end_minus_start_gflops": 0.97
+      },
+      "summary_table": [
+        {
+          "regime": "bypass_start",
+          "family": "Bypass",
+          "tier": "bypass_0pct",
+          "params_k": 0.0,
+          "apu_ppt_w_mean": 34.924,
+          "delta_apu_ppt_w": 0.0,
+          "gpu_sclk_mhz_mean": 2212.9,
+          "delta_gpu_sclk_mhz": 16.9,
+          "gpu_busy_mean_pct": 99.7,
+          "gpu_est_alu_gflops": 1421.8,
+          "delta_gpu_gflops": -0.48,
+          "delta_gpu_gflops_pct": -0.03,
+          "app_fps": 60.0,
+          "delta_app_fps": 0.0,
+          "npu_mean_ms": 0.0,
+          "npu_p99_ms": 0.0,
+          "npu_duty_cycle_60hz_pct": 0.0,
+          "amdgpu_edge_c_mean": 66.1
+        },
+        {
+          "regime": "s2d_perf",
+          "family": "S2D",
+          "tier": "perf",
+          "params_k": 48.28,
+          "apu_ppt_w_mean": 34.926,
+          "delta_apu_ppt_w": 0.002,
+          "gpu_sclk_mhz_mean": 2222.9,
+          "delta_gpu_sclk_mhz": 26.9,
+          "gpu_busy_mean_pct": 99.7,
+          "gpu_est_alu_gflops": 1198.64,
+          "delta_gpu_gflops": -223.64,
+          "delta_gpu_gflops_pct": -15.72,
+          "app_fps": 60.0,
+          "delta_app_fps": 0.0,
+          "npu_mean_ms": 8.42,
+          "npu_p99_ms": 14.7,
+          "npu_duty_cycle_60hz_pct": 50.52,
+          "amdgpu_edge_c_mean": 65.02
+        },
+        {
+          "regime": "s2d_balanced",
+          "family": "S2D",
+          "tier": "balanced",
+          "params_k": 96.41,
+          "apu_ppt_w_mean": 34.928,
+          "delta_apu_ppt_w": 0.004,
+          "gpu_sclk_mhz_mean": 2276.3,
+          "delta_gpu_sclk_mhz": 80.3,
+          "gpu_busy_mean_pct": 99.7,
+          "gpu_est_alu_gflops": 1098.86,
+          "delta_gpu_gflops": -323.42,
+          "delta_gpu_gflops_pct": -22.74,
+          "app_fps": 60.0,
+          "delta_app_fps": 0.0,
+          "npu_mean_ms": 9.11,
+          "npu_p99_ms": 10.64,
+          "npu_duty_cycle_60hz_pct": 54.66,
+          "amdgpu_edge_c_mean": 64.64
+        },
+        {
+          "regime": "s2d_quality",
+          "family": "S2D",
+          "tier": "quality",
+          "params_k": 170.27,
+          "apu_ppt_w_mean": 34.927,
+          "delta_apu_ppt_w": 0.003,
+          "gpu_sclk_mhz_mean": 2285.4,
+          "delta_gpu_sclk_mhz": 89.4,
+          "gpu_busy_mean_pct": 99.7,
+          "gpu_est_alu_gflops": 986.82,
+          "delta_gpu_gflops": -435.46,
+          "delta_gpu_gflops_pct": -30.62,
+          "app_fps": 60.0,
+          "delta_app_fps": 0.0,
+          "npu_mean_ms": 12.19,
+          "npu_p99_ms": 16.42,
+          "npu_duty_cycle_60hz_pct": 73.14,
+          "amdgpu_edge_c_mean": 64.28
+        },
+        {
+          "regime": "unet_perf",
+          "family": "UNet_RightSized",
+          "tier": "perf",
+          "params_k": 373.47,
+          "apu_ppt_w_mean": 34.926,
+          "delta_apu_ppt_w": 0.002,
+          "gpu_sclk_mhz_mean": 2228.4,
+          "delta_gpu_sclk_mhz": 32.4,
+          "gpu_busy_mean_pct": 99.6,
+          "gpu_est_alu_gflops": 1146.03,
+          "delta_gpu_gflops": -276.25,
+          "delta_gpu_gflops_pct": -19.42,
+          "app_fps": 60.0,
+          "delta_app_fps": 0.0,
+          "npu_mean_ms": 9.74,
+          "npu_p99_ms": 15.24,
+          "npu_duty_cycle_60hz_pct": 58.44,
+          "amdgpu_edge_c_mean": 64.41
+        },
+        {
+          "regime": "unet_quality",
+          "family": "UNet_RightSized",
+          "tier": "quality",
+          "params_k": 1443.23,
+          "apu_ppt_w_mean": 34.927,
+          "delta_apu_ppt_w": 0.003,
+          "gpu_sclk_mhz_mean": 2226.8,
+          "delta_gpu_sclk_mhz": 30.8,
+          "gpu_busy_mean_pct": 99.7,
+          "gpu_est_alu_gflops": 1108.34,
+          "delta_gpu_gflops": -313.94,
+          "delta_gpu_gflops_pct": -22.07,
+          "app_fps": 60.0,
+          "delta_app_fps": 0.0,
+          "npu_mean_ms": 10.56,
+          "npu_p99_ms": 12.59,
+          "npu_duty_cycle_60hz_pct": 63.36,
+          "amdgpu_edge_c_mean": 64.06
+        },
+        {
+          "regime": "unet_oversized_233m",
+          "family": "UNet_M2B_Oversized",
+          "tier": "oversized_2.33M",
+          "params_k": 2332.38,
+          "apu_ppt_w_mean": 34.927,
+          "delta_apu_ppt_w": 0.003,
+          "gpu_sclk_mhz_mean": 2278.7,
+          "delta_gpu_sclk_mhz": 82.7,
+          "gpu_busy_mean_pct": 99.7,
+          "gpu_est_alu_gflops": 981.28,
+          "delta_gpu_gflops": -441.0,
+          "delta_gpu_gflops_pct": -31.01,
+          "app_fps": 60.0,
+          "delta_app_fps": 0.0,
+          "npu_mean_ms": 13.48,
+          "npu_p99_ms": 16.62,
+          "npu_duty_cycle_60hz_pct": 80.88,
+          "amdgpu_edge_c_mean": 63.82
+        },
+        {
+          "regime": "bypass_end",
+          "family": "Bypass",
+          "tier": "bypass_0pct",
+          "params_k": 0.0,
+          "apu_ppt_w_mean": 34.924,
+          "delta_apu_ppt_w": 0.0,
+          "gpu_sclk_mhz_mean": 2179.1,
+          "delta_gpu_sclk_mhz": -16.9,
+          "gpu_busy_mean_pct": 99.8,
+          "gpu_est_alu_gflops": 1422.77,
+          "delta_gpu_gflops": 0.49,
+          "delta_gpu_gflops_pct": 0.03,
+          "app_fps": 60.0,
+          "delta_app_fps": 0.0,
+          "npu_mean_ms": 0.0,
+          "npu_p99_ms": 0.0,
+          "npu_duty_cycle_60hz_pct": 0.0,
+          "amdgpu_edge_c_mean": 65.76
+        }
+      ],
+      "right_sizing_savings": {
+        "unet_perf_vs_233m": {
+          "saved_apu_w": 0.001,
+          "saved_gpu_sclk_mhz": -50.3,
+          "saved_gpu_gflops": 164.75,
+          "saved_gpu_gflops_pct": 16.79,
+          "saved_npu_ms": 3.74,
+          "saved_duty_cycle_pct": 22.44
+        },
+        "unet_quality_vs_233m": {
+          "saved_apu_w": 0.0,
+          "saved_gpu_sclk_mhz": -51.9,
+          "saved_gpu_gflops": 127.06,
+          "saved_gpu_gflops_pct": 12.95,
+          "saved_npu_ms": 2.92,
+          "saved_duty_cycle_pct": 17.52
+        }
+      }
+    }
+  },
+  "battery_15w_17w_analytical_projections": {
+    "s2d_perf": {
+      "measured_delta_apu_w": 0.002,
+      "measured_npu_ms_60hz": 8.42,
+      "measured_duty_60hz_pct": 50.52,
+      "share_of_15w_battery_pct": 0.01,
+      "share_of_17w_battery_pct": 0.01,
+      "margin_to_16_67ms_cliff_ms": 8.25
+    },
+    "s2d_balanced": {
+      "measured_delta_apu_w": 0.004,
+      "measured_npu_ms_60hz": 9.11,
+      "measured_duty_60hz_pct": 54.66,
+      "share_of_15w_battery_pct": 0.03,
+      "share_of_17w_battery_pct": 0.02,
+      "margin_to_16_67ms_cliff_ms": 7.56
+    },
+    "s2d_quality": {
+      "measured_delta_apu_w": 0.003,
+      "measured_npu_ms_60hz": 12.19,
+      "measured_duty_60hz_pct": 73.14,
+      "share_of_15w_battery_pct": 0.02,
+      "share_of_17w_battery_pct": 0.02,
+      "margin_to_16_67ms_cliff_ms": 4.48
+    },
+    "unet_perf": {
+      "measured_delta_apu_w": 0.002,
+      "measured_npu_ms_60hz": 9.74,
+      "measured_duty_60hz_pct": 58.44,
+      "share_of_15w_battery_pct": 0.01,
+      "share_of_17w_battery_pct": 0.01,
+      "margin_to_16_67ms_cliff_ms": 6.93
+    },
+    "unet_quality": {
+      "measured_delta_apu_w": 0.003,
+      "measured_npu_ms_60hz": 10.56,
+      "measured_duty_60hz_pct": 63.36,
+      "share_of_15w_battery_pct": 0.02,
+      "share_of_17w_battery_pct": 0.02,
+      "margin_to_16_67ms_cliff_ms": 6.11
+    },
+    "unet_oversized_233m": {
+      "measured_delta_apu_w": 0.003,
+      "measured_npu_ms_60hz": 13.48,
+      "measured_duty_60hz_pct": 80.88,
+      "share_of_15w_battery_pct": 0.02,
+      "share_of_17w_battery_pct": 0.02,
+      "margin_to_16_67ms_cliff_ms": 3.19
+    }
+  }
+}

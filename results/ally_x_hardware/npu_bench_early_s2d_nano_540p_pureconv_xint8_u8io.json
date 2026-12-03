@@ -1,0 +1,11 @@
+{
+  "model": "early_s2d_nano_540p_pureconv_xint8_u8io.onnx",
+  "vitisai_ep_active": true,
+  "compile_load_sec": 2.23772,
+  "iters": 150,
+  "mean_ms": 4.24127,
+  "p50_ms": 4.19529,
+  "p95_ms": 4.56313,
+  "p99_ms": 4.70275,
+  "sustained_fps": 235.778
+}

@@ -1,0 +1,17 @@
+{
+  "source_onnx": "deployment/onnx/npu_u8io/unet_quality_m4_pureconv_xint8.onnx",
+  "stripped_onnx": "deployment/onnx/npu_u8io/unet_quality_m4_pureconv_xint8_u8io.onnx",
+  "input_quant": {
+    "scale": 0.0078125,
+    "inv_scale": 128.0,
+    "zero_point": 128,
+    "dtype": "uint8"
+  },
+  "output_quant": {
+    "scale": 0.001953125,
+    "zero_point": 128,
+    "dtype": "uint8",
+    "vaip_neg_clip_stripped": true
+  },
+  "layout": "NHWC"
+}

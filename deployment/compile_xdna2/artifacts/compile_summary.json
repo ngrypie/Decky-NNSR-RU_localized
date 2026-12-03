@@ -1,0 +1,25 @@
+{
+  "target_device": "AMD XDNA 2 (AIEDevice.npu2 / aie2p \u2014 Ryzen AI Z2 Extreme / Strix Point)",
+  "compiled_offline_without_npu": true,
+  "peano_compiler": "~/.venvs/autosr-npu/lib/python3.12/site-packages/llvm-aie/bin/clang++",
+  "kernel_obj": "/mnt/d/Bazzite-NPU/deployment/compile_xdna2/artifacts/autosr_conv3x3_relu_i8.o",
+  "kernel_obj_bytes": 1684,
+  "mlir_file": "/mnt/d/Bazzite-NPU/deployment/compile_xdna2/artifacts/autosr_stage_npu2.mlir",
+  "full_elf_file": "/mnt/d/Bazzite-NPU/deployment/compile_xdna2/artifacts/autosr_stage_npu2.elf",
+  "full_elf_bytes": 4600,
+  "pdi_files": [
+    "/mnt/d/Bazzite-NPU/deployment/compile_xdna2/artifacts/main.pdi"
+  ],
+  "pdi_bytes": 2912,
+  "insts_file": "/mnt/d/Bazzite-NPU/deployment/compile_xdna2/artifacts/insts.bin",
+  "insts_bytes": 420,
+  "xclbin_file": null,
+  "xclbin_bytes": 0,
+  "tile_shape": [
+    16,
+    16,
+    16
+  ],
+  "n_tiles": 8,
+  "note": "Real AIE2P (npu2) ELF + PDI + NPU instruction stream compiled offline via Peano & mlir-aie v1.4.5; hardware execution latency must be measured on physical ROG Xbox Ally X."
+}

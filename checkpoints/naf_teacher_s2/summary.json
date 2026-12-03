@@ -1,0 +1,5 @@
+{
+  "run_name": "naf_teacher_s2",
+  "best_val_psnr_avg": 37.5343,
+  "total_train_sec": 4892.6
+}

@@ -1,0 +1,5 @@
+{
+  "run_name": "s2d_nano_y_720p",
+  "best_val_psnr_avg": 33.8622,
+  "total_train_sec": 224.5
+}

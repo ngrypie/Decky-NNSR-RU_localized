@@ -1,0 +1,8 @@
+=== Radeon Vulkan Compute & Zero-Copy Shader Benchmark ===
+GPU: AMD Ryzen AI Z2 Extreme (RADV GFX1150) | timestampPeriod=10.019 ns
+[Zero-Copy VK_EXT_external_memory_host] s2d_buf=ZERO-COPY IMPORTED | res_buf=ZERO-COPY IMPORTED
+[GPU Timestamp] cs_autosr_pre_s2d_opt (720p->S2D NCHW): p50=428.3 us | p95=444.2 us
+[GPU Timestamp] cs_autosr_composite v1 (16-tap FP32):   p50=263.3 us | p95=268.5 us
+[GPU Timestamp] cs_autosr_composite v2 (5-tap FP16+D2S):p50=442.6 us | p95=451.1 us (0.6x speedup!)
+[GPU Total AutoSR Overhead v2] p50=870.9 us (0.871 ms / frame!)
+[Zero-Copy Data Readback Check] sum_first_1024=432.41 -> VERIFIED ZERO-COPY GPU->HOST!

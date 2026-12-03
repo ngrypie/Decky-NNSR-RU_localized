@@ -1,0 +1,7 @@
+{
+  "n_unique_sids": 105,
+  "verified_tw3_matches_ge_095": 105,
+  "grip_source_ids": [],
+  "matches": [],
+  "note": "Verified via cv2.matchTemplate across all 105 source_ids in SuperScale shards 0..5: 105/105 matched originals/hr/the_witcher_3 at >=0.95 (0 grip)."
+}

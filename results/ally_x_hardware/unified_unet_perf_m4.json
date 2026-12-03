@@ -1,0 +1,83 @@
+{
+  "model": "unet_perf_m4_pureconv_xint8_u8io.onnx",
+  "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+  "vitisai_ep_active": true,
+  "zero_copy_mechanism": "VK_EXT_external_memory_host (posix_memalign 4KB UINT8 ring)",
+  "src_resolution": [
+    1280,
+    720
+  ],
+  "dst_resolution": [
+    1920,
+    1080
+  ],
+  "r_down": 2,
+  "r_up": 3,
+  "in_inv_scale": 128,
+  "in_zp": 128,
+  "out_scale": 0.001953125,
+  "out_zp": 128,
+  "res_gain": 1.0,
+  "rcas_sharpness": 0.0,
+  "motion_gate_mode": 0,
+  "wg_size": 16,
+  "npu_in_bytes": 2764800,
+  "npu_out_bytes": 6220800,
+  "compile_load_sec": 2.8061,
+  "iters": 150,
+  "sync_0delay": {
+    "gpu_pre_u8_us": {
+      "mean": 205.8602,
+      "p50": 213.165,
+      "p95": 220.0581,
+      "p99": 232.2413
+    },
+    "xdna2_npu_ms": {
+      "mean": 4.2667,
+      "p50": 4.2613,
+      "p95": 4.3261,
+      "p99": 4.38
+    },
+    "gpu_comp_u8_d2s_us": {
+      "mean": 510.6754,
+      "p50": 510.6102,
+      "p95": 513.5357,
+      "p99": 514.8582
+    },
+    "gpu_total_ms_p50": 0.7238,
+    "e2e_ms": {
+      "mean": 5.5494,
+      "p50": 5.4573,
+      "p95": 5.5696,
+      "p99": 5.758
+    },
+    "sustained_fps": 180.1986
+  },
+  "async_3slot": {
+    "gpu_combined_us": {
+      "mean": 738.1769,
+      "p50": 745.0155,
+      "p95": 759.483,
+      "p99": 770.9047
+    },
+    "gpu_budget_pct_at_60fps": 4.4701,
+    "xdna2_npu_ms": {
+      "mean": 4.4254,
+      "p50": 4.4206,
+      "p95": 4.4858,
+      "p99": 4.5116
+    },
+    "frame_ms": {
+      "mean": 4.4399,
+      "p50": 4.4348,
+      "p95": 4.5023,
+      "p99": 4.528
+    },
+    "sustained_fps": 225.2301
+  },
+  "verify_non128": 2758128,
+  "verify_lines": [
+    "[QUANT] loaded /home/user/Linux-Auto-SR/repo/deployment/onnx/npu_u8io/unet_perf_m4_pureconv_xint8_u8io.io_quant.json | in_inv_scale=128 in_zp=128 out_scale=0.001953125 out_zp=128",
+    "[VERIFY slot=0] in_u8(min=128 max=255 mean=168.65 non128=2758128/2764800) | out_u8(min=0 max=255 mean=128.21 non128=1926383/6220800)"
+  ]
+}

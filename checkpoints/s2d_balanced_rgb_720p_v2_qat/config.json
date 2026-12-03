@@ -1,0 +1,45 @@
+{
+  "run_name": "s2d_balanced_rgb_720p_v2",
+  "model": "s2d_autosr_balanced_rgb_v2",
+  "scale": "720p",
+  "loss_mode": "distill_multi_level",
+  "teacher_ckpt": "/mnt/d/Bazzite-NPU/checkpoints/rfdn_pro_720p_v2/best.pt",
+  "teacher_model": "rfdn_pro_rgb",
+  "steps": 10000,
+  "batch_size": 32,
+  "lr": 0.0005,
+  "amp": "bf16",
+  "complexity": {
+    "input_shape": [
+      1,
+      3,
+      720,
+      1280
+    ],
+    "output_shape": [
+      1,
+      3,
+      1080,
+      1920
+    ],
+    "params": 183195,
+    "params_k": 183.19,
+    "gmacs": 42.102,
+    "gops": 84.205,
+    "peak_act_mb_int8": 10.547,
+    "peak_act_mb_fp16": 21.094,
+    "untiled_dram_rw_mb_int8": 198.41,
+    "tile_8x8_pingpong_kb_int8": 385.9,
+    "fits_single_512kb_memtile": true,
+    "theo_50tops_floor_ms": 1.684,
+    "op_counts": {
+      "Conv2d": 10,
+      "ReLU": 9
+    },
+    "num_conv_layers": 10
+  },
+  "qat_from": "checkpoints/s2d_balanced_rgb_720p_v2/best.pt",
+  "qat_steps": 2500,
+  "deploy_fused": true,
+  "base_mode": "catmull_rom_5tap"
+}

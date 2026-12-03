@@ -1,0 +1,117 @@
+{
+  "cpu_count": 16,
+  "cpus": [
+    {
+      "cpu": 0,
+      "cpuinfo_max_freq": 2000000,
+      "amd_pstate_highest_perf": 196,
+      "acpi_cppc_highest_perf": 196,
+      "core_id": "0"
+    },
+    {
+      "cpu": 1,
+      "cpuinfo_max_freq": 2000000,
+      "amd_pstate_highest_perf": 196,
+      "acpi_cppc_highest_perf": 202,
+      "core_id": "1"
+    },
+    {
+      "cpu": 2,
+      "cpuinfo_max_freq": 2000000,
+      "amd_pstate_highest_perf": 196,
+      "acpi_cppc_highest_perf": 202,
+      "core_id": "2"
+    },
+    {
+      "cpu": 3,
+      "cpuinfo_max_freq": 2000000,
+      "amd_pstate_highest_perf": 128,
+      "acpi_cppc_highest_perf": 128,
+      "core_id": "8"
+    },
+    {
+      "cpu": 4,
+      "cpuinfo_max_freq": 2000000,
+      "amd_pstate_highest_perf": 128,
+      "acpi_cppc_highest_perf": 128,
+      "core_id": "9"
+    },
+    {
+      "cpu": 5,
+      "cpuinfo_max_freq": 2000000,
+      "amd_pstate_highest_perf": 128,
+      "acpi_cppc_highest_perf": 128,
+      "core_id": "10"
+    },
+    {
+      "cpu": 6,
+      "cpuinfo_max_freq": 2000000,
+      "amd_pstate_highest_perf": 128,
+      "acpi_cppc_highest_perf": 128,
+      "core_id": "11"
+    },
+    {
+      "cpu": 7,
+      "cpuinfo_max_freq": 2000000,
+      "amd_pstate_highest_perf": 128,
+      "acpi_cppc_highest_perf": 128,
+      "core_id": "12"
+    },
+    {
+      "cpu": 8,
+      "cpuinfo_max_freq": 2000000,
+      "amd_pstate_highest_perf": 196,
+      "acpi_cppc_highest_perf": 196,
+      "core_id": "0"
+    },
+    {
+      "cpu": 9,
+      "cpuinfo_max_freq": 2000000,
+      "amd_pstate_highest_perf": 196,
+      "acpi_cppc_highest_perf": 202,
+      "core_id": "1"
+    },
+    {
+      "cpu": 10,
+      "cpuinfo_max_freq": 2000000,
+      "amd_pstate_highest_perf": 196,
+      "acpi_cppc_highest_perf": 202,
+      "core_id": "2"
+    },
+    {
+      "cpu": 11,
+      "cpuinfo_max_freq": 2000000,
+      "amd_pstate_highest_perf": 128,
+      "acpi_cppc_highest_perf": 128,
+      "core_id": "8"
+    },
+    {
+      "cpu": 12,
+      "cpuinfo_max_freq": 2000000,
+      "amd_pstate_highest_perf": 128,
+      "acpi_cppc_highest_perf": 128,
+      "core_id": "9"
+    },
+    {
+      "cpu": 13,
+      "cpuinfo_max_freq": 2000000,
+      "amd_pstate_highest_perf": 128,
+      "acpi_cppc_highest_perf": 128,
+      "core_id": "10"
+    },
+    {
+      "cpu": 14,
+      "cpuinfo_max_freq": 2000000,
+      "amd_pstate_highest_perf": 128,
+      "acpi_cppc_highest_perf": 128,
+      "core_id": "11"
+    },
+    {
+      "cpu": 15,
+      "cpuinfo_max_freq": 2000000,
+      "amd_pstate_highest_perf": 128,
+      "acpi_cppc_highest_perf": 128,
+      "core_id": "12"
+    }
+  ]
+}

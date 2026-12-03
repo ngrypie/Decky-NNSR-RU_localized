@@ -1,0 +1,16 @@
+{
+  "model": "unet_perf_m4_pureconv_xint8_u8io.onnx",
+  "vitisai_ep_active": true,
+  "compile_load_sec": 2.79796,
+  "iters": 100,
+  "mean_ms": 4.49577,
+  "p50_ms": 4.44855,
+  "p95_ms": 4.80644,
+  "p99_ms": 5.01645,
+  "sustained_fps": 222.431,
+  "dpu_subgraph_count": 1,
+  "dpu_subgraphs": [
+    "VitisAIExecutionProvider_vitis_ai_ep_1_0_kernel_time"
+  ],
+  "cpu_fallback_ops": 0
+}

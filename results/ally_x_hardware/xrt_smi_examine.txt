@@ -1,0 +1,28 @@
+System Configuration
+  OS Name              : Linux
+  Release              : 7.3.5-ogc3.1.fc45.x86_64
+  Machine              : x86_64
+  CPU Cores            : 16
+  Memory               : 15581 MB
+  Distribution         : Bazzite
+  GLIBC                : 2.44
+  Model                : ROG Xbox Ally X RC73XA_RC73XA
+  BIOS Vendor          : American Megatrends International, LLC.
+  BIOS Version         : RC73XA.319
+  Processor            : AMD Ryzen AI Z2 Extreme
+
+XRT
+  Version              : 2.26.89
+  Branch               : HEAD
+  Hash                 : e9db9ab15f10173f8d2fc93ff92ab4c7eb09d2e6
+  Hash Date            : Thu, 13 Aug 2026 13:49:05 -0700
+  amdxdna Version      : 7.3.5-ogc3.1.fc45.x86_64
+  virtio-pci Version   : 7.3.5-ogc3.1.fc45.x86_64
+  NPU Firmware Version : 1.1.2.64
+
+Device(s) Present
+|BDF             |Name       |Architecture  |Topology  |
+|----------------|-----------|--------------|----------|
+|[0000:65:00.1]  |NPU Strix  |aie2p         |6x8       |
+
+

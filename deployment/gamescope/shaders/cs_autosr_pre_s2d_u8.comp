@@ -1,0 +1,121 @@
+#version 450
+// Linux Auto SR - Native UINT8 NHWC SpaceToDepth Pre-Pass (Coalesced 32-bit Stores)
+// Directly writes quantized UINT8 NHWC [1, H_lr, W_lr, C*r*r] matching NHWC Quark XINT8 u8io models
+// into VK_EXT_external_memory_host / DMA-BUF zero-copy NPU input ring buffer.
+//
+// Each invocation processes 4 horizontal S2D pixels (x_lr = gx*4 .. gx*4+3) so every
+// global memory write is a 100% coalesced 32-bit aligned store (W_lr is always divisible by 4:
+// 640 for 720p, 480 for 540p, 320 for 900p-direct, 800 for 900p-hybrid).
+
+layout(local_size_x = 16, local_size_y = 16, local_size_z = 1) in;
+
+layout(set = 0, binding = 0) uniform sampler2D u_src_lr;
+layout(std430, set = 0, binding = 1) writeonly buffer NpuInputU32 {
+    uint data[];
+} u_npu_in;
+
+layout(push_constant) uniform PushConsts {
+    uint lr_w;         // S2D width (src_w / r_down), divisible by 4
+    uint lr_h;         // S2D height (src_h / r_down)
+    uint r_down;       // 2 (720p/540p/900p-hybrid) or 5 (900p-direct)
+    uint luma_only;    // 0 = RGB (3*r^2 ch), 1 = BT.709 Y (1*r^2 ch)
+    float inv_scale;   // 1.0 / input_scale (e.g. 128.0 or 255.0)
+    float zero_point;  // input_zero_point (e.g. 128.0 or 0.0)
+} pc;
+
+uint quant_u8(float v) {
+    float q = round(fma(v, pc.inv_scale, pc.zero_point));
+    return uint(clamp(q, 0.0, 255.0));
+}
+
+void main() {
+    uint gx = gl_GlobalInvocationID.x;
+    uint y_lr = gl_GlobalInvocationID.y;
+    uint w_u32 = pc.lr_w >> 2;
+    if (gx >= w_u32 || y_lr >= pc.lr_h) return;
+
+    uint x_lr0 = gx << 2;
+    uint r = pc.r_down;
+
+    if (r == 2u && pc.luma_only == 0u) {
+        // Fast path: 12 bytes/pixel = 3 uint32/pixel -> 12 contiguous uint32 (48B) per thread
+        int src_y0 = int(y_lr * 2u);
+        uint base_u32 = (y_lr * pc.lr_w + x_lr0) * 3u;
+        for (uint k = 0u; k < 4u; ++k) {
+            int src_x0 = int((x_lr0 + k) * 2u);
+            vec3 p00 = texelFetch(u_src_lr, ivec2(src_x0,      src_y0),      0).rgb;
+            vec3 p01 = texelFetch(u_src_lr, ivec2(src_x0 + 1,  src_y0),      0).rgb;
+            vec3 p10 = texelFetch(u_src_lr, ivec2(src_x0,      src_y0 + 1),  0).rgb;
+            vec3 p11 = texelFetch(u_src_lr, ivec2(src_x0 + 1,  src_y0 + 1),  0).rgb;
+
+            uint w0 = quant_u8(p00.r) | (quant_u8(p01.r) << 8) | (quant_u8(p10.r) << 16) | (quant_u8(p11.r) << 24);
+            uint w1 = quant_u8(p00.g) | (quant_u8(p01.g) << 8) | (quant_u8(p10.g) << 16) | (quant_u8(p11.g) << 24);
+            uint w2 = quant_u8(p00.b) | (quant_u8(p01.b) << 8) | (quant_u8(p10.b) << 16) | (quant_u8(p11.b) << 24);
+
+            uint off = base_u32 + k * 3u;
+            u_npu_in.data[off + 0u] = w0;
+            u_npu_in.data[off + 1u] = w1;
+            u_npu_in.data[off + 2u] = w2;
+        }
+    } else if (r == 2u) {
+        // Luma-only NHWC [1, H_lr, W_lr, 4]: 4 bytes/pixel = 1 uint32/pixel -> 4 contiguous uint32
+        const vec3 bt709 = vec3(0.2126, 0.7152, 0.0722);
+        int src_y0 = int(y_lr * 2u);
+        uint base_u32 = y_lr * pc.lr_w + x_lr0;
+        for (uint k = 0u; k < 4u; ++k) {
+            int src_x0 = int((x_lr0 + k) * 2u);
+            float y00 = dot(texelFetch(u_src_lr, ivec2(src_x0,     src_y0),     0).rgb, bt709);
+            float y01 = dot(texelFetch(u_src_lr, ivec2(src_x0 + 1, src_y0),     0).rgb, bt709);
+            float y10 = dot(texelFetch(u_src_lr, ivec2(src_x0,     src_y0 + 1), 0).rgb, bt709);
+            float y11 = dot(texelFetch(u_src_lr, ivec2(src_x0 + 1, src_y0 + 1), 0).rgb, bt709);
+
+            u_npu_in.data[base_u32 + k] =
+                quant_u8(y00) | (quant_u8(y01) << 8) | (quant_u8(y10) << 16) | (quant_u8(y11) << 24);
+        }
+    } else {
+        // Generic NHWC fallback (e.g. r=5, 75 ch RGB or 25 ch Y): pack 4-byte groups across 4 pixels -> uint32 stores
+        const vec3 bt709 = vec3(0.2126, 0.7152, 0.0722);
+        uint r2 = r * r;
+        uint c_ch = (pc.luma_only == 0u) ? (3u * r2) : r2;
+        uint out_idx = (y_lr * w_u32 + gx) * c_ch;
+        uint word = 0u;
+        uint shift = 0u;
+        int src_y0 = int(y_lr * r);
+
+        for (uint k = 0u; k < 4u; ++k) {
+            int src_x0 = int((x_lr0 + k) * r);
+            if (pc.luma_only == 0u) {
+                for (uint ch = 0u; ch < 3u; ++ch) {
+                    for (uint sy = 0u; sy < r; ++sy) {
+                        int sy_i = src_y0 + int(sy);
+                        for (uint sx = 0u; sx < r; ++sx) {
+                            vec3 rgb = texelFetch(u_src_lr, ivec2(src_x0 + int(sx), sy_i), 0).rgb;
+                            float v = (ch == 0u) ? rgb.r : ((ch == 1u) ? rgb.g : rgb.b);
+                            word |= (quant_u8(v) << shift);
+                            shift += 8u;
+                            if (shift == 32u) {
+                                u_npu_in.data[out_idx++] = word;
+                                word = 0u;
+                                shift = 0u;
+                            }
+                        }
+                    }
+                }
+            } else {
+                for (uint sy = 0u; sy < r; ++sy) {
+                    int sy_i = src_y0 + int(sy);
+                    for (uint sx = 0u; sx < r; ++sx) {
+                        float yv = dot(texelFetch(u_src_lr, ivec2(src_x0 + int(sx), sy_i), 0).rgb, bt709);
+                        word |= (quant_u8(yv) << shift);
+                        shift += 8u;
+                        if (shift == 32u) {
+                            u_npu_in.data[out_idx++] = word;
+                            word = 0u;
+                            shift = 0u;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

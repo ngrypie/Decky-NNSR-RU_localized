@@ -1,0 +1,11 @@
+{
+  "model": "early_s2d_nano_720p_d2s_xint8.onnx",
+  "vitisai_ep_active": true,
+  "compile_load_sec": 2.92029,
+  "iters": 80,
+  "mean_ms": 37.635,
+  "p50_ms": 37.5924,
+  "p95_ms": 38.5152,
+  "p99_ms": 38.61,
+  "sustained_fps": 26.571
+}

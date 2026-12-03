@@ -1,0 +1,3269 @@
+{
+  "timestamp_utc": "2026-12-01T08:21:35Z",
+  "mode": "live_xax_hil",
+  "pre_hygiene": {
+    "podman_empty": true,
+    "gpu_dpm": "auto",
+    "npu_power_mode": "default"
+  },
+  "post_hygiene": {
+    "daemon_active": true,
+    "podman_empty": true,
+    "gpu_dpm": "auto",
+    "npu_power_mode": "default",
+    "pruned_runtime_vaip_entries": []
+  },
+  "part_a_op_probes": [
+    {
+      "name": "hil_unet_op_conv_d2s_cat",
+      "part": "part_a_ops",
+      "tier_target": "op_probe",
+      "params": 897019,
+      "params_k": 897.02,
+      "gmacs": 28.068,
+      "rf_core_px": 49,
+      "rf_720p_px": 98,
+      "size_kb": 899.66,
+      "tile_8x8_pingpong_kb_int8": 514.5,
+      "fits_single_512kb_memtile": false,
+      "peak_act_mb_int8": 14.062,
+      "dpu_subgraph_count": 1,
+      "dpu_subgraphs": [
+        "VitisAIExecutionProvider_vitis_ai_ep_1_0_kernel_time"
+      ],
+      "cpu_fallback_ops": 0,
+      "cpu_fallback_sample": [],
+      "gate_passed": true,
+      "idle_mean_ms": 7.996,
+      "idle_p50_ms": 7.973,
+      "idle_p95_ms": 8.253,
+      "idle_p99_ms": 8.499,
+      "npu_frames": 179,
+      "concurrent_mean_ms": 15.97,
+      "concurrent_p50_ms": 15.79,
+      "concurrent_p95_ms": 17.35,
+      "concurrent_p99_ms": 23.11,
+      "params_per_ms": 56.169,
+      "concurrent_fps": 60.0,
+      "p99_jitter_ms": 0.696,
+      "gpu_busy_mean": 98.4
+    },
+    {
+      "name": "hil_unet_op_s2d_d2s_cat",
+      "part": "part_a_ops",
+      "tier_target": "op_probe",
+      "params": 845819,
+      "params_k": 845.82,
+      "gmacs": 26.889,
+      "rf_core_px": 46,
+      "rf_720p_px": 92,
+      "size_kb": 854.14,
+      "tile_8x8_pingpong_kb_int8": 514.5,
+      "fits_single_512kb_memtile": false,
+      "peak_act_mb_int8": 14.062,
+      "dpu_subgraph_count": 3,
+      "dpu_subgraphs": [
+        "VitisAIExecutionProvider_vitis_ai_ep_1_0_kernel_time",
+        "VitisAIExecutionProvider_vitis_ai_ep_2_1_kernel_time",
+        "VitisAIExecutionProvider_vitis_ai_ep_3_2_kernel_time"
+      ],
+      "cpu_fallback_ops": 450,
+      "cpu_fallback_sample": [
+        "Reshape:/downs.0/Reshape_kernel_time",
+        "Transpose:/downs.0/Transpose_kernel_time",
+        "Reshape:/downs.0/Reshape_1_kernel_time",
+        "Reshape:/downs.1/Reshape_kernel_time",
+        "Transpose:/downs.1/Transpose_kernel_time",
+        "Reshape:/downs.1/Reshape_1_kernel_time",
+        "Reshape:/downs.0/Reshape_kernel_time",
+        "Transpose:/downs.0/Transpose_kernel_time",
+        "Reshape:/downs.0/Reshape_1_kernel_time",
+        "Reshape:/downs.1/Reshape_kernel_time",
+        "Transpose:/downs.1/Transpose_kernel_time",
+        "Reshape:/downs.1/Reshape_1_kernel_time"
+      ],
+      "gate_passed": false,
+      "idle_mean_ms": 38.007,
+      "idle_p50_ms": 37.937,
+      "idle_p95_ms": 38.692,
+      "idle_p99_ms": 38.831
+    },
+    {
+      "name": "hil_unet_op_conv_deconvk2_cat",
+      "part": "part_a_ops",
+      "tier_target": "op_probe",
+      "params": 569051,
+      "params_k": 569.05,
+      "gmacs": 20.519,
+      "rf_core_px": 37,
+      "rf_720p_px": 74,
+      "size_kb": 577.71,
+      "tile_8x8_pingpong_kb_int8": 514.5,
+      "fits_single_512kb_memtile": false,
+      "peak_act_mb_int8": 14.062,
+      "dpu_subgraph_count": 1,
+      "dpu_subgraphs": [
+        "VitisAIExecutionProvider_vitis_ai_ep_1_0_kernel_time"
+      ],
+      "cpu_fallback_ops": 0,
+      "cpu_fallback_sample": [],
+      "gate_passed": true,
+      "idle_mean_ms": 8.0,
+      "idle_p50_ms": 8.022,
+      "idle_p95_ms": 8.312,
+      "idle_p99_ms": 8.465,
+      "npu_frames": 179,
+      "concurrent_mean_ms": 15.39,
+      "concurrent_p50_ms": 15.17,
+      "concurrent_p95_ms": 15.92,
+      "concurrent_p99_ms": 23.43,
+      "params_per_ms": 36.975,
+      "concurrent_fps": 60.0,
+      "p99_jitter_ms": 1.878,
+      "gpu_busy_mean": 95.7
+    },
+    {
+      "name": "hil_unet_op_conv_deconvk4_cat",
+      "part": "part_a_ops",
+      "tier_target": "op_probe",
+      "params": 691931,
+      "params_k": 691.93,
+      "gmacs": 23.35,
+      "rf_core_px": 43,
+      "rf_720p_px": 86,
+      "size_kb": 697.71,
+      "tile_8x8_pingpong_kb_int8": 514.5,
+      "fits_single_512kb_memtile": false,
+      "peak_act_mb_int8": 14.062,
+      "dpu_subgraph_count": 1,
+      "dpu_subgraphs": [
+        "VitisAIExecutionProvider_vitis_ai_ep_1_0_kernel_time"
+      ],
+      "cpu_fallback_ops": 0,
+      "cpu_fallback_sample": [],
+      "gate_passed": true,
+      "idle_mean_ms": 8.265,
+      "idle_p50_ms": 8.257,
+      "idle_p95_ms": 8.516,
+      "idle_p99_ms": 8.626,
+      "npu_frames": 179,
+      "concurrent_mean_ms": 16.13,
+      "concurrent_p50_ms": 15.87,
+      "concurrent_p95_ms": 17.24,
+      "concurrent_p99_ms": 24.57,
+      "params_per_ms": 42.897,
+      "concurrent_fps": 60.0,
+      "p99_jitter_ms": 1.773,
+      "gpu_busy_mean": 96.9
+    },
+    {
+      "name": "hil_unet_op_conv_nearest_cat",
+      "part": "part_a_ops",
+      "tier_target": "op_probe",
+      "params": 620251,
+      "params_k": 620.25,
+      "gmacs": 28.068,
+      "rf_core_px": 43,
+      "rf_720p_px": 86,
+      "size_kb": 629.45,
+      "tile_8x8_pingpong_kb_int8": 514.5,
+      "fits_single_512kb_memtile": false,
+      "peak_act_mb_int8": 14.062,
+      "dpu_subgraph_count": 1,
+      "dpu_subgraphs": [
+        "VitisAIExecutionProvider_vitis_ai_ep_1_0_kernel_time"
+      ],
+      "cpu_fallback_ops": 0,
+      "cpu_fallback_sample": [],
+      "gate_passed": true,
+      "idle_mean_ms": 5.43,
+      "idle_p50_ms": 5.412,
+      "idle_p95_ms": 5.735,
+      "idle_p99_ms": 5.781,
+      "npu_frames": 180,
+      "concurrent_mean_ms": 10.85,
+      "concurrent_p50_ms": 10.32,
+      "concurrent_p95_ms": 13.09,
+      "concurrent_p99_ms": 17.74,
+      "params_per_ms": 57.166,
+      "concurrent_fps": 60.0,
+      "p99_jitter_ms": 0.399,
+      "gpu_busy_mean": 99.5
+    },
+    {
+      "name": "hil_unet_op_conv_d2s_cat1x1L0",
+      "part": "part_a_ops",
+      "tier_target": "op_probe",
+      "params": 880635,
+      "params_k": 880.63,
+      "gmacs": 24.293,
+      "rf_core_px": 47,
+      "rf_720p_px": 94,
+      "size_kb": 883.67,
+      "tile_8x8_pingpong_kb_int8": 514.5,
+      "fits_single_512kb_memtile": false,
+      "peak_act_mb_int8": 14.062,
+      "dpu_subgraph_count": 1,
+      "dpu_subgraphs": [
+        "VitisAIExecutionProvider_vitis_ai_ep_1_0_kernel_time"
+      ],
+      "cpu_fallback_ops": 0,
+      "cpu_fallback_sample": [],
+      "gate_passed": true,
+      "idle_mean_ms": 7.696,
+      "idle_p50_ms": 7.748,
+      "idle_p95_ms": 8.032,
+      "idle_p99_ms": 8.071,
+      "npu_frames": 179,
+      "concurrent_mean_ms": 13.44,
+      "concurrent_p50_ms": 13.23,
+      "concurrent_p95_ms": 14.21,
+      "concurrent_p99_ms": 19.49,
+      "params_per_ms": 65.523,
+      "concurrent_fps": 60.0,
+      "p99_jitter_ms": 1.364,
+      "gpu_busy_mean": 99.8
+    },
+    {
+      "name": "hil_unet_op_conv_d2s_add",
+      "part": "part_a_ops",
+      "tier_target": "op_probe",
+      "params": 850939,
+      "params_k": 850.94,
+      "gmacs": 23.822,
+      "rf_core_px": 49,
+      "rf_720p_px": 98,
+      "size_kb": 854.54,
+      "tile_8x8_pingpong_kb_int8": 257.2,
+      "fits_single_512kb_memtile": true,
+      "peak_act_mb_int8": 7.031,
+      "dpu_subgraph_count": 1,
+      "dpu_subgraphs": [
+        "VitisAIExecutionProvider_vitis_ai_ep_1_0_kernel_time"
+      ],
+      "cpu_fallback_ops": 0,
+      "cpu_fallback_sample": [],
+      "gate_passed": true,
+      "idle_mean_ms": 6.516,
+      "idle_p50_ms": 6.479,
+      "idle_p95_ms": 6.849,
+      "idle_p99_ms": 6.922,
+      "npu_frames": 180,
+      "concurrent_mean_ms": 11.71,
+      "concurrent_p50_ms": 11.49,
+      "concurrent_p95_ms": 12.71,
+      "concurrent_p99_ms": 17.13,
+      "params_per_ms": 72.668,
+      "concurrent_fps": 59.99,
+      "p99_jitter_ms": 0.986,
+      "gpu_busy_mean": 99.6
+    },
+    {
+      "name": "hil_unet_op_conv5x5_bot",
+      "part": "part_a_highval",
+      "tier_target": "op_probe",
+      "params": 1375227,
+      "params_k": 1375.23,
+      "gmacs": 31.371,
+      "rf_core_px": 65,
+      "rf_720p_px": 130,
+      "size_kb": 1366.57,
+      "tile_8x8_pingpong_kb_int8": 257.2,
+      "fits_single_512kb_memtile": true,
+      "peak_act_mb_int8": 7.031,
+      "dpu_subgraph_count": 1,
+      "dpu_subgraphs": [
+        "VitisAIExecutionProvider_vitis_ai_ep_1_0_kernel_time"
+      ],
+      "cpu_fallback_ops": 0,
+      "cpu_fallback_sample": [],
+      "gate_passed": true,
+      "idle_mean_ms": 6.92,
+      "idle_p50_ms": 6.888,
+      "idle_p95_ms": 7.227,
+      "idle_p99_ms": 7.377,
+      "npu_frames": 180,
+      "concurrent_mean_ms": 12.53,
+      "concurrent_p50_ms": 12.04,
+      "concurrent_p95_ms": 15.4,
+      "concurrent_p99_ms": 19.18,
+      "params_per_ms": 109.755,
+      "concurrent_fps": 60.0,
+      "p99_jitter_ms": 0.506,
+      "gpu_busy_mean": 99.0
+    },
+    {
+      "name": "hil_unet_op_dilated2_bot",
+      "part": "part_a_highval",
+      "tier_target": "op_probe",
+      "params": 850939,
+      "params_k": 850.94,
+      "gmacs": 23.822,
+      "rf_core_px": 65,
+      "rf_720p_px": 130,
+      "size_kb": 854.57,
+      "tile_8x8_pingpong_kb_int8": 257.2,
+      "fits_single_512kb_memtile": true,
+      "peak_act_mb_int8": 7.031,
+      "dpu_subgraph_count": 1,
+      "dpu_subgraphs": [
+        "VitisAIExecutionProvider_vitis_ai_ep_1_0_kernel_time"
+      ],
+      "cpu_fallback_ops": 0,
+      "cpu_fallback_sample": [],
+      "gate_passed": true,
+      "idle_mean_ms": 7.047,
+      "idle_p50_ms": 7.061,
+      "idle_p95_ms": 7.383,
+      "idle_p99_ms": 7.444,
+      "npu_frames": 180,
+      "concurrent_mean_ms": 11.58,
+      "concurrent_p50_ms": 11.44,
+      "concurrent_p95_ms": 12.01,
+      "concurrent_p99_ms": 17.35,
+      "params_per_ms": 73.484,
+      "concurrent_fps": 60.0,
+      "p99_jitter_ms": 0.282,
+      "gpu_busy_mean": 99.7
+    },
+    {
+      "name": "hil_unet_op_hardsigmoid_gate",
+      "part": "part_a_highval",
+      "tier_target": "op_probe",
+      "params": 867451,
+      "params_k": 867.45,
+      "gmacs": 24.057,
+      "rf_core_px": 49,
+      "rf_720p_px": 98,
+      "size_kb": 873.77,
+      "tile_8x8_pingpong_kb_int8": 257.2,
+      "fits_single_512kb_memtile": true,
+      "peak_act_mb_int8": 7.031,
+      "dpu_subgraph_count": 1,
+      "dpu_subgraphs": [
+        "VitisAIExecutionProvider_vitis_ai_ep_1_0_kernel_time"
+      ],
+      "cpu_fallback_ops": 0,
+      "cpu_fallback_sample": [],
+      "gate_passed": true,
+      "idle_mean_ms": 7.062,
+      "idle_p50_ms": 7.02,
+      "idle_p95_ms": 7.46,
+      "idle_p99_ms": 7.538,
+      "npu_frames": 179,
+      "concurrent_mean_ms": 12.7,
+      "concurrent_p50_ms": 12.51,
+      "concurrent_p95_ms": 14.2,
+      "concurrent_p99_ms": 19.87,
+      "params_per_ms": 68.303,
+      "concurrent_fps": 60.0,
+      "p99_jitter_ms": 0.362,
+      "gpu_busy_mean": 99.8
+    },
+    {
+      "name": "hil_unet_op_clip01_gate",
+      "part": "part_a_highval",
+      "tier_target": "op_probe",
+      "params": 867451,
+      "params_k": 867.45,
+      "gmacs": 24.057,
+      "rf_core_px": 49,
+      "rf_720p_px": 98,
+      "size_kb": 873.72,
+      "tile_8x8_pingpong_kb_int8": 257.2,
+      "fits_single_512kb_memtile": true,
+      "peak_act_mb_int8": 7.031,
+      "dpu_subgraph_count": 5,
+      "dpu_subgraphs": [
+        "/Clip_output_0_QuantizeLinear_kernel_time",
+        "/Constant_output_0_DequantizeLinear_kernel_time",
+        "/bot_gate_conv/Conv_output_0_DequantizeLinear_kernel_time",
+        "VitisAIExecutionProvider_vitis_ai_ep_1_0_kernel_time",
+        "VitisAIExecutionProvider_vitis_ai_ep_2_1_kernel_time"
+      ],
+      "cpu_fallback_ops": 150,
+      "cpu_fallback_sample": [
+        "Add:/Add_kernel_time",
+        "Clip:/Clip_kernel_time",
+        "Add:/Add_kernel_time",
+        "Clip:/Clip_kernel_time",
+        "Add:/Add_kernel_time",
+        "Clip:/Clip_kernel_time",
+        "Add:/Add_kernel_time",
+        "Clip:/Clip_kernel_time",
+        "Add:/Add_kernel_time",
+        "Clip:/Clip_kernel_time",
+        "Add:/Add_kernel_time",
+        "Clip:/Clip_kernel_time"
+      ],
+      "gate_passed": false,
+      "idle_mean_ms": 30.97,
+      "idle_p50_ms": 30.321,
+      "idle_p95_ms": 34.634,
+      "idle_p99_ms": 39.371
+    },
+    {
+      "name": "hil_unet_op_se_channel_gate",
+      "part": "part_a_highval",
+      "tier_target": "op_probe",
+      "params": 859291,
+      "params_k": 859.29,
+      "gmacs": 23.822,
+      "rf_core_px": 49,
+      "rf_720p_px": 98,
+      "size_kb": 868.42,
+      "tile_8x8_pingpong_kb_int8": 257.2,
+      "fits_single_512kb_memtile": true,
+      "peak_act_mb_int8": 7.031,
+      "dpu_subgraph_count": 1,
+      "dpu_subgraphs": [
+        "VitisAIExecutionProvider_vitis_ai_ep_1_0_kernel_time"
+      ],
+      "cpu_fallback_ops": 0,
+      "cpu_fallback_sample": [],
+      "gate_passed": true,
+      "idle_mean_ms": 6.903,
+      "idle_p50_ms": 6.923,
+      "idle_p95_ms": 7.144,
+      "idle_p99_ms": 7.188,
+      "npu_frames": 180,
+      "concurrent_mean_ms": 12.48,
+      "concurrent_p50_ms": 11.79,
+      "concurrent_p95_ms": 15.96,
+      "concurrent_p99_ms": 19.35,
+      "params_per_ms": 68.853,
+      "concurrent_fps": 59.99,
+      "p99_jitter_ms": 0.524,
+      "gpu_busy_mean": 99.4
+    }
+  ],
+  "part_b_tier_candidates": [
+    {
+      "name": "hil_unet_perf_3lvl_near1x1_add",
+      "part": "part_b_tiers",
+      "tier_target": "UNet-Perf",
+      "params": 344667,
+      "params_k": 344.67,
+      "gmacs": 14.148,
+      "rf_core_px": 29,
+      "rf_720p_px": 58,
+      "size_kb": 358.09,
+      "tile_8x8_pingpong_kb_int8": 514.5,
+      "fits_single_512kb_memtile": false,
+      "peak_act_mb_int8": 14.062,
+      "dpu_subgraph_count": 1,
+      "dpu_subgraphs": [
+        "VitisAIExecutionProvider_vitis_ai_ep_1_0_kernel_time"
+      ],
+      "cpu_fallback_ops": 0,
+      "cpu_fallback_sample": [],
+      "gate_passed": true,
+      "idle_mean_ms": 6.245,
+      "idle_p50_ms": 6.189,
+      "idle_p95_ms": 6.475,
+      "idle_p99_ms": 6.526,
+      "npu_frames": 180,
+      "concurrent_mean_ms": 12.03,
+      "concurrent_p50_ms": 11.73,
+      "concurrent_p95_ms": 13.48,
+      "concurrent_p99_ms": 18.56,
+      "params_per_ms": 28.651,
+      "concurrent_fps": 60.0,
+      "p99_jitter_ms": 0.265,
+      "gpu_busy_mean": 98.3
+    },
+    {
+      "name": "hil_unet_perf_3lvl_near1x1_b2_add",
+      "part": "part_b_tiers",
+      "tier_target": "UNet-Perf",
+      "params": 492251,
+      "params_k": 492.25,
+      "gmacs": 16.272,
+      "rf_core_px": 37,
+      "rf_720p_px": 74,
+      "size_kb": 504.32,
+      "tile_8x8_pingpong_kb_int8": 514.5,
+      "fits_single_512kb_memtile": false,
+      "peak_act_mb_int8": 14.062,
+      "dpu_subgraph_count": 1,
+      "dpu_subgraphs": [
+        "VitisAIExecutionProvider_vitis_ai_ep_1_0_kernel_time"
+      ],
+      "cpu_fallback_ops": 0,
+      "cpu_fallback_sample": [],
+      "gate_passed": true,
+      "idle_mean_ms": 6.402,
+      "idle_p50_ms": 6.344,
+      "idle_p95_ms": 6.657,
+      "idle_p99_ms": 6.749,
+      "npu_frames": 180,
+      "concurrent_mean_ms": 11.3,
+      "concurrent_p50_ms": 11.03,
+      "concurrent_p95_ms": 12.17,
+      "concurrent_p99_ms": 17.23,
+      "params_per_ms": 43.562,
+      "concurrent_fps": 60.0,
+      "p99_jitter_ms": 0.746,
+      "gpu_busy_mean": 96.6
+    },
+    {
+      "name": "hil_unet_perf_3lvl_near1x1_cat_addL0",
+      "part": "part_b_tiers",
+      "tier_target": "UNet-Perf",
+      "params": 529115,
+      "params_k": 529.12,
+      "gmacs": 18.395,
+      "rf_core_px": 37,
+      "rf_720p_px": 74,
+      "size_kb": 540.35,
+      "tile_8x8_pingpong_kb_int8": 514.5,
+      "fits_single_512kb_memtile": false,
+      "peak_act_mb_int8": 14.062,
+      "dpu_subgraph_count": 1,
+      "dpu_subgraphs": [
+        "VitisAIExecutionProvider_vitis_ai_ep_1_0_kernel_time"
+      ],
+      "cpu_fallback_ops": 0,
+      "cpu_fallback_sample": [],
+      "gate_passed": true,
+      "idle_mean_ms": 6.042,
+      "idle_p50_ms": 6.016,
+      "idle_p95_ms": 6.257,
+      "idle_p99_ms": 6.477,
+      "npu_frames": 180,
+      "concurrent_mean_ms": 11.7,
+      "concurrent_p50_ms": 11.28,
+      "concurrent_p95_ms": 14.39,
+      "concurrent_p99_ms": 17.34,
+      "params_per_ms": 45.224,
+      "concurrent_fps": 59.97,
+      "p99_jitter_ms": 2.251,
+      "gpu_busy_mean": 95.2
+    },
+    {
+      "name": "hil_unet_perf_3lvl_near_addL0",
+      "part": "part_b_tiers",
+      "tier_target": "UNet-Perf",
+      "params": 463451,
+      "params_k": 463.45,
+      "gmacs": 23.822,
+      "rf_core_px": 35,
+      "rf_720p_px": 70,
+      "size_kb": 474.13,
+      "tile_8x8_pingpong_kb_int8": 514.5,
+      "fits_single_512kb_memtile": false,
+      "peak_act_mb_int8": 14.062,
+      "dpu_subgraph_count": 1,
+      "dpu_subgraphs": [
+        "VitisAIExecutionProvider_vitis_ai_ep_1_0_kernel_time"
+      ],
+      "cpu_fallback_ops": 0,
+      "cpu_fallback_sample": [],
+      "gate_passed": true,
+      "idle_mean_ms": 5.747,
+      "idle_p50_ms": 5.732,
+      "idle_p95_ms": 5.996,
+      "idle_p99_ms": 6.047,
+      "npu_frames": 179,
+      "concurrent_mean_ms": 12.53,
+      "concurrent_p50_ms": 12.51,
+      "concurrent_p95_ms": 16.17,
+      "concurrent_p99_ms": 19.55,
+      "params_per_ms": 36.987,
+      "concurrent_fps": 60.0,
+      "p99_jitter_ms": 0.806,
+      "gpu_busy_mean": 99.5
+    },
+    {
+      "name": "hil_unet_perf_3lvl_near_add",
+      "part": "part_b_tiers",
+      "tier_target": "UNet-Perf",
+      "params": 574171,
+      "params_k": 574.17,
+      "gmacs": 23.822,
+      "rf_core_px": 43,
+      "rf_720p_px": 86,
+      "size_kb": 584.33,
+      "tile_8x8_pingpong_kb_int8": 514.5,
+      "fits_single_512kb_memtile": false,
+      "peak_act_mb_int8": 14.062,
+      "dpu_subgraph_count": 1,
+      "dpu_subgraphs": [
+        "VitisAIExecutionProvider_vitis_ai_ep_1_0_kernel_time"
+      ],
+      "cpu_fallback_ops": 0,
+      "cpu_fallback_sample": [],
+      "gate_passed": true,
+      "idle_mean_ms": 6.215,
+      "idle_p50_ms": 6.18,
+      "idle_p95_ms": 6.474,
+      "idle_p99_ms": 6.526,
+      "npu_frames": 180,
+      "concurrent_mean_ms": 10.39,
+      "concurrent_p50_ms": 10.21,
+      "concurrent_p95_ms": 10.76,
+      "concurrent_p99_ms": 16.63,
+      "params_per_ms": 55.262,
+      "concurrent_fps": 60.0,
+      "p99_jitter_ms": 0.729,
+      "gpu_busy_mean": 99.7
+    },
+    {
+      "name": "hil_unet_perf_4lvl_near1x1_add",
+      "part": "part_b_tiers",
+      "tier_target": "UNet-Perf",
+      "params": 613339,
+      "params_k": 613.34,
+      "gmacs": 15.136,
+      "rf_core_px": 61,
+      "rf_720p_px": 122,
+      "size_kb": 629.29,
+      "tile_8x8_pingpong_kb_int8": 514.5,
+      "fits_single_512kb_memtile": false,
+      "peak_act_mb_int8": 14.062,
+      "dpu_subgraph_count": 1,
+      "dpu_subgraphs": [
+        "VitisAIExecutionProvider_vitis_ai_ep_1_0_kernel_time"
+      ],
+      "cpu_fallback_ops": 0,
+      "cpu_fallback_sample": [],
+      "gate_passed": true,
+      "idle_mean_ms": 6.548,
+      "idle_p50_ms": 6.492,
+      "idle_p95_ms": 6.808,
+      "idle_p99_ms": 6.976,
+      "npu_frames": 180,
+      "concurrent_mean_ms": 11.91,
+      "concurrent_p50_ms": 11.61,
+      "concurrent_p95_ms": 13.93,
+      "concurrent_p99_ms": 17.41,
+      "params_per_ms": 51.498,
+      "concurrent_fps": 60.0,
+      "p99_jitter_ms": 0.713,
+      "gpu_busy_mean": 100.0
+    },
+    {
+      "name": "hil_unet_perf_4lvl_near1x1_catL0opt",
+      "part": "part_b_tiers",
+      "tier_target": "UNet-Perf",
+      "params": 1254619,
+      "params_k": 1254.62,
+      "gmacs": 22.863,
+      "rf_core_px": 61,
+      "rf_720p_px": 122,
+      "size_kb": 1255.65,
+      "tile_8x8_pingpong_kb_int8": 514.5,
+      "fits_single_512kb_memtile": false,
+      "peak_act_mb_int8": 14.062,
+      "dpu_subgraph_count": 1,
+      "dpu_subgraphs": [
+        "VitisAIExecutionProvider_vitis_ai_ep_1_0_kernel_time"
+      ],
+      "cpu_fallback_ops": 0,
+      "cpu_fallback_sample": [],
+      "gate_passed": true,
+      "idle_mean_ms": 6.62,
+      "idle_p50_ms": 6.578,
+      "idle_p95_ms": 6.9,
+      "idle_p99_ms": 7.02,
+      "npu_frames": 180,
+      "concurrent_mean_ms": 11.3,
+      "concurrent_p50_ms": 11.1,
+      "concurrent_p95_ms": 12.12,
+      "concurrent_p99_ms": 18.25,
+      "params_per_ms": 111.028,
+      "concurrent_fps": 60.0,
+      "p99_jitter_ms": 0.863,
+      "gpu_busy_mean": 100
+    },
+    {
+      "name": "hil_unet_qual_3lvl_near_cat1x1L0",
+      "part": "part_b_tiers",
+      "tier_target": "UNet-Quality",
+      "params": 603867,
+      "params_k": 603.87,
+      "gmacs": 24.293,
+      "rf_core_px": 41,
+      "rf_720p_px": 82,
+      "size_kb": 613.46,
+      "tile_8x8_pingpong_kb_int8": 514.5,
+      "fits_single_512kb_memtile": false,
+      "peak_act_mb_int8": 14.062,
+      "dpu_subgraph_count": 1,
+      "dpu_subgraphs": [
+        "VitisAIExecutionProvider_vitis_ai_ep_1_0_kernel_time"
+      ],
+      "cpu_fallback_ops": 0,
+      "cpu_fallback_sample": [],
+      "gate_passed": true,
+      "idle_mean_ms": 5.685,
+      "idle_p50_ms": 5.655,
+      "idle_p95_ms": 6.011,
+      "idle_p99_ms": 6.146,
+      "npu_frames": 180,
+      "concurrent_mean_ms": 9.65,
+      "concurrent_p50_ms": 9.51,
+      "concurrent_p95_ms": 10.02,
+      "concurrent_p99_ms": 15.14,
+      "params_per_ms": 62.577,
+      "concurrent_fps": 59.99,
+      "p99_jitter_ms": 0.356,
+      "gpu_busy_mean": 99.7
+    },
+    {
+      "name": "hil_unet_qual_4lvl_256_near1x1_addL0",
+      "part": "part_b_tiers",
+      "tier_target": "UNet-Quality",
+      "params": 2332379,
+      "params_k": 2332.38,
+      "gmacs": 28.422,
+      "rf_core_px": 85,
+      "rf_720p_px": 170,
+      "size_kb": 2312.36,
+      "tile_8x8_pingpong_kb_int8": 514.5,
+      "fits_single_512kb_memtile": false,
+      "peak_act_mb_int8": 14.062,
+      "dpu_subgraph_count": 1,
+      "dpu_subgraphs": [
+        "VitisAIExecutionProvider_vitis_ai_ep_1_0_kernel_time"
+      ],
+      "cpu_fallback_ops": 0,
+      "cpu_fallback_sample": [],
+      "gate_passed": true,
+      "idle_mean_ms": 7.054,
+      "idle_p50_ms": 7.007,
+      "idle_p95_ms": 7.269,
+      "idle_p99_ms": 7.605,
+      "npu_frames": 180,
+      "concurrent_mean_ms": 12.51,
+      "concurrent_p50_ms": 12.33,
+      "concurrent_p95_ms": 13.58,
+      "concurrent_p99_ms": 18.5,
+      "params_per_ms": 186.441,
+      "concurrent_fps": 60.0,
+      "p99_jitter_ms": 0.847,
+      "gpu_busy_mean": 100
+    },
+    {
+      "name": "hil_unet_qual_4lvl_256_near1x1_cat1x1L0",
+      "part": "part_b_tiers",
+      "tier_target": "UNet-Quality",
+      "params": 2325211,
+      "params_k": 2325.21,
+      "gmacs": 26.771,
+      "rf_core_px": 83,
+      "rf_720p_px": 166,
+      "size_kb": 2305.46,
+      "tile_8x8_pingpong_kb_int8": 514.5,
+      "fits_single_512kb_memtile": false,
+      "peak_act_mb_int8": 14.062,
+      "dpu_subgraph_count": 1,
+      "dpu_subgraphs": [
+        "VitisAIExecutionProvider_vitis_ai_ep_1_0_kernel_time"
+      ],
+      "cpu_fallback_ops": 0,
+      "cpu_fallback_sample": [],
+      "gate_passed": true,
+      "idle_mean_ms": 6.953,
+      "idle_p50_ms": 6.882,
+      "idle_p95_ms": 7.262,
+      "idle_p99_ms": 7.482,
+      "npu_frames": 179,
+      "concurrent_mean_ms": 12.3,
+      "concurrent_p50_ms": 11.69,
+      "concurrent_p95_ms": 15.88,
+      "concurrent_p99_ms": 19.6,
+      "params_per_ms": 189.041,
+      "concurrent_fps": 60.0,
+      "p99_jitter_ms": 0.785,
+      "gpu_busy_mean": 99.3
+    },
+    {
+      "name": "hil_unet_qual_4lvl_near_catL0opt",
+      "part": "part_b_tiers",
+      "tier_target": "UNet-Quality",
+      "params": 2012699,
+      "params_k": 2012.7,
+      "gmacs": 36.562,
+      "rf_core_px": 99,
+      "rf_720p_px": 198,
+      "size_kb": 2000.17,
+      "tile_8x8_pingpong_kb_int8": 514.5,
+      "fits_single_512kb_memtile": false,
+      "peak_act_mb_int8": 14.062,
+      "dpu_subgraph_count": 1,
+      "dpu_subgraphs": [
+        "VitisAIExecutionProvider_vitis_ai_ep_1_0_kernel_time"
+      ],
+      "cpu_fallback_ops": 0,
+      "cpu_fallback_sample": [],
+      "gate_passed": true,
+      "idle_mean_ms": 6.577,
+      "idle_p50_ms": 6.582,
+      "idle_p95_ms": 6.755,
+      "idle_p99_ms": 7.043,
+      "npu_frames": 180,
+      "concurrent_mean_ms": 11.24,
+      "concurrent_p50_ms": 11.09,
+      "concurrent_p95_ms": 11.62,
+      "concurrent_p99_ms": 16.89,
+      "params_per_ms": 179.066,
+      "concurrent_fps": 60.0,
+      "p99_jitter_ms": 1.01,
+      "gpu_busy_mean": 99.5
+    },
+    {
+      "name": "hil_unet_qual_4lvl_d2s_catL0opt",
+      "part": "part_b_tiers",
+      "tier_target": "UNet-Quality",
+      "params": 1681147,
+      "params_k": 1681.15,
+      "gmacs": 28.201,
+      "rf_core_px": 113,
+      "rf_720p_px": 226,
+      "size_kb": 1676.29,
+      "tile_8x8_pingpong_kb_int8": 257.2,
+      "fits_single_512kb_memtile": true,
+      "peak_act_mb_int8": 7.031,
+      "dpu_subgraph_count": 1,
+      "dpu_subgraphs": [
+        "VitisAIExecutionProvider_vitis_ai_ep_1_0_kernel_time"
+      ],
+      "cpu_fallback_ops": 0,
+      "cpu_fallback_sample": [],
+      "gate_passed": true,
+      "idle_mean_ms": 7.882,
+      "idle_p50_ms": 7.866,
+      "idle_p95_ms": 8.177,
+      "idle_p99_ms": 8.212,
+      "npu_frames": 179,
+      "concurrent_mean_ms": 14.84,
+      "concurrent_p50_ms": 14.61,
+      "concurrent_p95_ms": 16.18,
+      "concurrent_p99_ms": 19.78,
+      "params_per_ms": 113.285,
+      "concurrent_fps": 60.0,
+      "p99_jitter_ms": 1.097,
+      "gpu_busy_mean": 100
+    }
+  ],
+  "winners": {
+    "UNet-Perf": {
+      "name": "hil_unet_qual_3lvl_near_cat1x1L0",
+      "part": "part_b_tiers",
+      "tier_target": "UNet-Quality",
+      "params": 603867,
+      "params_k": 603.87,
+      "gmacs": 24.293,
+      "rf_core_px": 41,
+      "rf_720p_px": 82,
+      "size_kb": 613.46,
+      "tile_8x8_pingpong_kb_int8": 514.5,
+      "fits_single_512kb_memtile": false,
+      "peak_act_mb_int8": 14.062,
+      "dpu_subgraph_count": 1,
+      "dpu_subgraphs": [
+        "VitisAIExecutionProvider_vitis_ai_ep_1_0_kernel_time"
+      ],
+      "cpu_fallback_ops": 0,
+      "cpu_fallback_sample": [],
+      "gate_passed": true,
+      "idle_mean_ms": 5.685,
+      "idle_p50_ms": 5.655,
+      "idle_p95_ms": 6.011,
+      "idle_p99_ms": 6.146,
+      "npu_frames": 180,
+      "concurrent_mean_ms": 9.65,
+      "concurrent_p50_ms": 9.51,
+      "concurrent_p95_ms": 10.02,
+      "concurrent_p99_ms": 15.14,
+      "params_per_ms": 62.577,
+      "concurrent_fps": 59.99,
+      "p99_jitter_ms": 0.356,
+      "gpu_busy_mean": 99.7
+    },
+    "UNet-Quality": {
+      "name": "hil_unet_qual_4lvl_256_near1x1_addL0",
+      "part": "part_b_tiers",
+      "tier_target": "UNet-Quality",
+      "params": 2332379,
+      "params_k": 2332.38,
+      "gmacs": 28.422,
+      "rf_core_px": 85,
+      "rf_720p_px": 170,
+      "size_kb": 2312.36,
+      "tile_8x8_pingpong_kb_int8": 514.5,
+      "fits_single_512kb_memtile": false,
+      "peak_act_mb_int8": 14.062,
+      "dpu_subgraph_count": 1,
+      "dpu_subgraphs": [
+        "VitisAIExecutionProvider_vitis_ai_ep_1_0_kernel_time"
+      ],
+      "cpu_fallback_ops": 0,
+      "cpu_fallback_sample": [],
+      "gate_passed": true,
+      "idle_mean_ms": 7.054,
+      "idle_p50_ms": 7.007,
+      "idle_p95_ms": 7.269,
+      "idle_p99_ms": 7.605,
+      "npu_frames": 180,
+      "concurrent_mean_ms": 12.51,
+      "concurrent_p50_ms": 12.33,
+      "concurrent_p95_ms": 13.58,
+      "concurrent_p99_ms": 18.5,
+      "params_per_ms": 186.441,
+      "concurrent_fps": 60.0,
+      "p99_jitter_ms": 0.847,
+      "gpu_busy_mean": 100
+    }
+  },
+  "winner_f8_full_stress": {
+    "UNet-Perf": {
+      "model": "hil_unet_qual_3lvl_near_cat1x1L0_nhwc_u8io.onnx",
+      "pre_hygiene": {
+        "podman_empty": true,
+        "gpu_dpm": "auto",
+        "npu_power_state": "D0"
+      },
+      "post_hygiene": {
+        "podman_empty": true,
+        "gpu_dpm": "auto",
+        "npu_power_state": "D0"
+      },
+      "stress_config": {
+        "gpu_iters": 32,
+        "gpu_batch": 2,
+        "gpu_sleep_us": 1500,
+        "stress_cpus": 12,
+        "skip_stress": false
+      },
+      "cases": [
+        {
+          "target_fps": 60,
+          "present_mode_req": "fifo",
+          "autosr_on": true,
+          "stress_active": true,
+          "app_fps": 60.0,
+          "app_elapsed_s": 4.0,
+          "present_mode_actual": "fifo",
+          "layer_fps": 59.5,
+          "total_frames": 240,
+          "npu_frames": 240,
+          "telemetry": {
+            "active": false,
+            "upscaling_enabled": true,
+            "daemon_online": false,
+            "show_overlay": true,
+            "app_res": "1280x720",
+            "out_res": "1920x1080",
+            "fps": 60.1,
+            "last_npu_ms": 12.05,
+            "p50_ms": 16.66,
+            "p95_ms": 16.85,
+            "p99_ms": 16.97,
+            "p99_jitter_ms": 0.31,
+            "npu_frames": 240,
+            "total_frames": 240,
+            "skipped_pre_frames": 0,
+            "layer_queue_submits": 240,
+            "motion_gated_frames": 14,
+            "coherent_1f_frames": 224,
+            "reused_slot_frames": 9,
+            "pacing_mode": "auto",
+            "over_fps_motion_gate": false,
+            "res_gain": 1.0,
+            "sharpness": 0.0,
+            "mem_mode": "DMA-BUF_ZERO_COPY",
+            "app_id": "",
+            "exe_name": "vk_swapchain_te",
+            "timestamp": 1796113234
+          },
+          "trace": {
+            "trace_frames": 240,
+            "trace_p50_ms": 16.654,
+            "trace_p95_ms": 16.868,
+            "trace_p99_ms": 17.082,
+            "trace_p99_jitter_ms": 0.428,
+            "trace_reused_slot_frames": 9,
+            "trace_reused_without_motion_gate": 0,
+            "trace_motion_gated_frames": 16,
+            "trace_skipped_pre_frames": 0
+          },
+          "daemon_npu": {
+            "daemon_frames": 240,
+            "npu_mean_ms": 11.67,
+            "npu_p50_ms": 11.76,
+            "npu_p95_ms": 12.57,
+            "npu_p99_ms": 14.01
+          },
+          "gpu_busy_mean": 87.9,
+          "gpu_busy_min": 51,
+          "gpu_busy_max": 99,
+          "temps_c": {
+            "mt7921_phy0": 54.0,
+            "acpitz": 56.0,
+            "nvme": 48.85,
+            "amdgpu": 64.0,
+            "k10temp": 67.25
+          },
+          "submits_per_frame": 1.0
+        },
+        {
+          "target_fps": 120,
+          "present_mode_req": "fifo",
+          "autosr_on": true,
+          "stress_active": true,
+          "app_fps": 120.0,
+          "app_elapsed_s": 4.0,
+          "present_mode_actual": "fifo",
+          "layer_fps": 118.9,
+          "total_frames": 480,
+          "npu_frames": 354,
+          "telemetry": {
+            "active": false,
+            "upscaling_enabled": true,
+            "daemon_online": false,
+            "show_overlay": true,
+            "app_res": "1280x720",
+            "out_res": "1920x1080",
+            "fps": 120.1,
+            "last_npu_ms": 12.09,
+            "p50_ms": 8.34,
+            "p95_ms": 8.68,
+            "p99_ms": 8.81,
+            "p99_jitter_ms": 0.47,
+            "npu_frames": 354,
+            "total_frames": 480,
+            "skipped_pre_frames": 126,
+            "layer_queue_submits": 480,
+            "motion_gated_frames": 476,
+            "coherent_1f_frames": 0,
+            "reused_slot_frames": 124,
+            "pacing_mode": "auto",
+            "over_fps_motion_gate": true,
+            "res_gain": 1.0,
+            "sharpness": 0.0,
+            "mem_mode": "DMA-BUF_ZERO_COPY",
+            "app_id": "",
+            "exe_name": "vk_swapchain_te",
+            "timestamp": 1796113243
+          },
+          "trace": {
+            "trace_frames": 480,
+            "trace_p50_ms": 8.333,
+            "trace_p95_ms": 8.646,
+            "trace_p99_ms": 8.915,
+            "trace_p99_jitter_ms": 0.583,
+            "trace_reused_slot_frames": 124,
+            "trace_reused_without_motion_gate": 0,
+            "trace_motion_gated_frames": 480,
+            "trace_skipped_pre_frames": 126
+          },
+          "daemon_npu": {
+            "daemon_frames": 354,
+            "npu_mean_ms": 11.05,
+            "npu_p50_ms": 10.98,
+            "npu_p95_ms": 12.19,
+            "npu_p99_ms": 13.03
+          },
+          "gpu_busy_mean": 87.9,
+          "gpu_busy_min": 52,
+          "gpu_busy_max": 99,
+          "temps_c": {
+            "mt7921_phy0": 52.0,
+            "acpitz": 55.0,
+            "nvme": 49.85,
+            "amdgpu": 64.0,
+            "k10temp": 67.75
+          },
+          "submits_per_frame": 1.0
+        },
+        {
+          "target_fps": 0,
+          "present_mode_req": "mailbox",
+          "autosr_on": true,
+          "stress_active": true,
+          "app_fps": 324.13,
+          "app_elapsed_s": 1.481,
+          "present_mode_actual": "mailbox",
+          "layer_fps": 315.7,
+          "total_frames": 480,
+          "npu_frames": 133,
+          "telemetry": {
+            "active": false,
+            "upscaling_enabled": true,
+            "daemon_online": false,
+            "show_overlay": true,
+            "app_res": "1280x720",
+            "out_res": "1920x1080",
+            "fps": 323.0,
+            "last_npu_ms": 11.62,
+            "p50_ms": 2.98,
+            "p95_ms": 6.57,
+            "p99_ms": 6.79,
+            "p99_jitter_ms": 3.81,
+            "npu_frames": 133,
+            "total_frames": 480,
+            "skipped_pre_frames": 347,
+            "layer_queue_submits": 480,
+            "motion_gated_frames": 464,
+            "coherent_1f_frames": 0,
+            "reused_slot_frames": 333,
+            "pacing_mode": "auto",
+            "over_fps_motion_gate": false,
+            "res_gain": 1.0,
+            "sharpness": 0.0,
+            "mem_mode": "DMA-BUF_ZERO_COPY",
+            "app_id": "",
+            "exe_name": "vk_swapchain_te",
+            "timestamp": 1796113249
+          },
+          "trace": {
+            "trace_frames": 480,
+            "trace_p50_ms": 2.908,
+            "trace_p95_ms": 5.824,
+            "trace_p99_ms": 6.823,
+            "trace_p99_jitter_ms": 3.916,
+            "trace_reused_slot_frames": 333,
+            "trace_reused_without_motion_gate": 0,
+            "trace_motion_gated_frames": 480,
+            "trace_skipped_pre_frames": 347
+          },
+          "daemon_npu": {
+            "daemon_frames": 133,
+            "npu_mean_ms": 11.0,
+            "npu_p50_ms": 10.77,
+            "npu_p95_ms": 11.81,
+            "npu_p99_ms": 16.89
+          },
+          "gpu_busy_mean": 77.2,
+          "gpu_busy_min": 52,
+          "gpu_busy_max": 92,
+          "temps_c": {
+            "mt7921_phy0": 52.0,
+            "acpitz": 55.0,
+            "nvme": 49.85,
+            "amdgpu": 62.0,
+            "k10temp": 65.125
+          },
+          "submits_per_frame": 1.0
+        }
+      ]
+    },
+    "UNet-Quality": {
+      "model": "hil_unet_qual_4lvl_256_near1x1_addL0_nhwc_u8io.onnx",
+      "pre_hygiene": {
+        "podman_empty": true,
+        "gpu_dpm": "auto",
+        "npu_power_state": "D0"
+      },
+      "post_hygiene": {
+        "podman_empty": true,
+        "gpu_dpm": "auto",
+        "npu_power_state": "D0"
+      },
+      "stress_config": {
+        "gpu_iters": 32,
+        "gpu_batch": 2,
+        "gpu_sleep_us": 1500,
+        "stress_cpus": 12,
+        "skip_stress": false
+      },
+      "cases": [
+        {
+          "target_fps": 60,
+          "present_mode_req": "fifo",
+          "autosr_on": true,
+          "stress_active": true,
+          "app_fps": 60.0,
+          "app_elapsed_s": 4.0,
+          "present_mode_actual": "fifo",
+          "layer_fps": 59.5,
+          "total_frames": 240,
+          "npu_frames": 239,
+          "telemetry": {
+            "active": false,
+            "upscaling_enabled": true,
+            "daemon_online": false,
+            "show_overlay": true,
+            "app_res": "1280x720",
+            "out_res": "1920x1080",
+            "fps": 60.0,
+            "last_npu_ms": 16.03,
+            "p50_ms": 16.66,
+            "p95_ms": 17.08,
+            "p99_ms": 17.65,
+            "p99_jitter_ms": 0.99,
+            "npu_frames": 239,
+            "total_frames": 240,
+            "skipped_pre_frames": 1,
+            "layer_queue_submits": 240,
+            "motion_gated_frames": 108,
+            "coherent_1f_frames": 130,
+            "reused_slot_frames": 17,
+            "pacing_mode": "auto",
+            "over_fps_motion_gate": false,
+            "res_gain": 1.0,
+            "sharpness": 0.0,
+            "mem_mode": "DMA-BUF_ZERO_COPY",
+            "app_id": "",
+            "exe_name": "vk_swapchain_te",
+            "timestamp": 1796113268
+          },
+          "trace": {
+            "trace_frames": 240,
+            "trace_p50_ms": 16.664,
+            "trace_p95_ms": 17.032,
+            "trace_p99_ms": 17.93,
+            "trace_p99_jitter_ms": 1.267,
+            "trace_reused_slot_frames": 17,
+            "trace_reused_without_motion_gate": 0,
+            "trace_motion_gated_frames": 110,
+            "trace_skipped_pre_frames": 1
+          },
+          "daemon_npu": {
+            "daemon_frames": 239,
+            "npu_mean_ms": 13.94,
+            "npu_p50_ms": 13.36,
+            "npu_p95_ms": 16.76,
+            "npu_p99_ms": 18.03
+          },
+          "gpu_busy_mean": 87.5,
+          "gpu_busy_min": 49,
+          "gpu_busy_max": 99,
+          "temps_c": {
+            "mt7921_phy0": 52.0,
+            "acpitz": 52.0,
+            "nvme": 48.85,
+            "amdgpu": 59.0,
+            "k10temp": 63.125
+          },
+          "submits_per_frame": 1.0
+        },
+        {
+          "target_fps": 120,
+          "present_mode_req": "fifo",
+          "autosr_on": true,
+          "stress_active": true,
+          "app_fps": 119.99,
+          "app_elapsed_s": 4.0,
+          "present_mode_actual": "fifo",
+          "layer_fps": 118.5,
+          "total_frames": 480,
+          "npu_frames": 283,
+          "telemetry": {
+            "active": false,
+            "upscaling_enabled": true,
+            "daemon_online": false,
+            "show_overlay": true,
+            "app_res": "1280x720",
+            "out_res": "1920x1080",
+            "fps": 120.1,
+            "last_npu_ms": 16.42,
+            "p50_ms": 8.33,
+            "p95_ms": 8.72,
+            "p99_ms": 9.52,
+            "p99_jitter_ms": 1.19,
+            "npu_frames": 283,
+            "total_frames": 480,
+            "skipped_pre_frames": 197,
+            "layer_queue_submits": 480,
+            "motion_gated_frames": 475,
+            "coherent_1f_frames": 0,
+            "reused_slot_frames": 194,
+            "pacing_mode": "auto",
+            "over_fps_motion_gate": true,
+            "res_gain": 1.0,
+            "sharpness": 0.0,
+            "mem_mode": "DMA-BUF_ZERO_COPY",
+            "app_id": "",
+            "exe_name": "vk_swapchain_te",
+            "timestamp": 1796113278
+          },
+          "trace": {
+            "trace_frames": 480,
+            "trace_p50_ms": 8.33,
+            "trace_p95_ms": 8.926,
+            "trace_p99_ms": 10.22,
+            "trace_p99_jitter_ms": 1.889,
+            "trace_reused_slot_frames": 194,
+            "trace_reused_without_motion_gate": 0,
+            "trace_motion_gated_frames": 480,
+            "trace_skipped_pre_frames": 197
+          },
+          "daemon_npu": {
+            "daemon_frames": 283,
+            "npu_mean_ms": 13.93,
+            "npu_p50_ms": 13.79,
+            "npu_p95_ms": 15.7,
+            "npu_p99_ms": 19.45
+          },
+          "gpu_busy_mean": 87.3,
+          "gpu_busy_min": 51,
+          "gpu_busy_max": 98,
+          "temps_c": {
+            "mt7921_phy0": 52.0,
+            "acpitz": 52.0,
+            "nvme": 48.85,
+            "amdgpu": 62.0,
+            "k10temp": 66.0
+          },
+          "submits_per_frame": 1.0
+        },
+        {
+          "target_fps": 0,
+          "present_mode_req": "mailbox",
+          "autosr_on": true,
+          "stress_active": true,
+          "app_fps": 321.63,
+          "app_elapsed_s": 1.492,
+          "present_mode_actual": "mailbox",
+          "layer_fps": 312.9,
+          "total_frames": 480,
+          "npu_frames": 111,
+          "telemetry": {
+            "active": false,
+            "upscaling_enabled": true,
+            "daemon_online": false,
+            "show_overlay": true,
+            "app_res": "1280x720",
+            "out_res": "1920x1080",
+            "fps": 322.0,
+            "last_npu_ms": 13.06,
+            "p50_ms": 3.17,
+            "p95_ms": 4.23,
+            "p99_ms": 6.43,
+            "p99_jitter_ms": 3.26,
+            "npu_frames": 111,
+            "total_frames": 480,
+            "skipped_pre_frames": 368,
+            "layer_queue_submits": 480,
+            "motion_gated_frames": 469,
+            "coherent_1f_frames": 0,
+            "reused_slot_frames": 359,
+            "pacing_mode": "auto",
+            "over_fps_motion_gate": false,
+            "res_gain": 1.0,
+            "sharpness": 0.0,
+            "mem_mode": "DMA-BUF_ZERO_COPY",
+            "app_id": "",
+            "exe_name": "vk_swapchain_te",
+            "timestamp": 1796113284
+          },
+          "trace": {
+            "trace_frames": 480,
+            "trace_p50_ms": 3.241,
+            "trace_p95_ms": 6.497,
+            "trace_p99_ms": 7.326,
+            "trace_p99_jitter_ms": 4.085,
+            "trace_reused_slot_frames": 359,
+            "trace_reused_without_motion_gate": 0,
+            "trace_motion_gated_frames": 480,
+            "trace_skipped_pre_frames": 368
+          },
+          "daemon_npu": {
+            "daemon_frames": 111,
+            "npu_mean_ms": 13.25,
+            "npu_p50_ms": 12.79,
+            "npu_p95_ms": 15.08,
+            "npu_p99_ms": 19.24
+          },
+          "gpu_busy_mean": 75.5,
+          "gpu_busy_min": 50,
+          "gpu_busy_max": 91,
+          "temps_c": {
+            "mt7921_phy0": 52.0,
+            "acpitz": 52.0,
+            "nvme": 48.85,
+            "amdgpu": 61.0,
+            "k10temp": 64.0
+          },
+          "submits_per_frame": 1.0
+        }
+      ]
+    }
+  },
+  "winner_unified_live_e2e": {
+    "UNet-Perf": {
+      "model": "hil_unet_qual_3lvl_near_cat1x1L0_nhwc_u8io.onnx",
+      "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+      "vitisai_ep_active": true,
+      "zero_copy_mechanism": "VK_EXT_external_memory_host (posix_memalign 4KB UINT8 ring)",
+      "src_resolution": [
+        1280,
+        720
+      ],
+      "dst_resolution": [
+        1920,
+        1080
+      ],
+      "r_down": 2,
+      "r_up": 3,
+      "in_inv_scale": 128,
+      "in_zp": 128,
+      "out_scale": 0.001953125,
+      "out_zp": 128,
+      "res_gain": 1.0,
+      "rcas_sharpness": 0.0,
+      "motion_gate_mode": 0,
+      "wg_size": 16,
+      "npu_in_bytes": 2764800,
+      "npu_out_bytes": 6220800,
+      "compile_load_sec": 2.8452,
+      "iters": 60,
+      "sync_0delay": {
+        "gpu_pre_u8_us": {
+          "mean": 203.6202,
+          "p50": 212.2433,
+          "p95": 220.8997,
+          "p99": 230.8787
+        },
+        "xdna2_npu_ms": {
+          "mean": 5.373,
+          "p50": 5.3668,
+          "p95": 5.432,
+          "p99": 5.4913
+        },
+        "gpu_comp_u8_d2s_us": {
+          "mean": 509.7405,
+          "p50": 509.8086,
+          "p95": 512.1731,
+          "p99": 513.5357
+        },
+        "gpu_total_ms_p50": 0.7221,
+        "e2e_ms": {
+          "mean": 6.8097,
+          "p50": 6.5835,
+          "p95": 6.7617,
+          "p99": 20.3125
+        },
+        "sustained_fps": 146.8497
+      },
+      "async_3slot": {
+        "gpu_combined_us": {
+          "mean": 738.751,
+          "p50": 743.8934,
+          "p95": 757.9601,
+          "p99": 764.6929
+        },
+        "gpu_budget_pct_at_60fps": 4.4634,
+        "xdna2_npu_ms": {
+          "mean": 5.5339,
+          "p50": 5.5303,
+          "p95": 5.584,
+          "p99": 5.6077
+        },
+        "frame_ms": {
+          "mean": 5.5489,
+          "p50": 5.5465,
+          "p95": 5.5979,
+          "p99": 5.6247
+        },
+        "sustained_fps": 180.2169
+      },
+      "verify_lines": [
+        "[QUANT] loaded /home/user/Linux-Auto-SR/tmp_hil/models/hil_unet_qual_3lvl_near_cat1x1L0_nhwc_u8io.io_quant.json | in_inv_scale=128 in_zp=128 out_scale=0.001953125 out_zp=128",
+        "[VERIFY slot=1] in_u8(min=128 max=255 mean=168.65 non128=2758128/2764800) | out_u8(min=0 max=255 mean=122.28 non128=6091176/6220800)"
+      ],
+      "verify_non128": 2758128
+    },
+    "UNet-Quality": {
+      "model": "hil_unet_qual_4lvl_256_near1x1_addL0_nhwc_u8io.onnx",
+      "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+      "vitisai_ep_active": true,
+      "zero_copy_mechanism": "VK_EXT_external_memory_host (posix_memalign 4KB UINT8 ring)",
+      "src_resolution": [
+        1280,
+        720
+      ],
+      "dst_resolution": [
+        1920,
+        1080
+      ],
+      "r_down": 2,
+      "r_up": 3,
+      "in_inv_scale": 128,
+      "in_zp": 128,
+      "out_scale": 0.001953125,
+      "out_zp": 128,
+      "res_gain": 1.0,
+      "rcas_sharpness": 0.0,
+      "motion_gate_mode": 0,
+      "wg_size": 16,
+      "npu_in_bytes": 2764800,
+      "npu_out_bytes": 6220800,
+      "compile_load_sec": 3.4472,
+      "iters": 60,
+      "sync_0delay": {
+        "gpu_pre_u8_us": {
+          "mean": 206.0649,
+          "p50": 211.0009,
+          "p95": 219.7375,
+          "p99": 236.7298
+        },
+        "xdna2_npu_ms": {
+          "mean": 6.8235,
+          "p50": 6.7933,
+          "p95": 7.2417,
+          "p99": 7.2767
+        },
+        "gpu_comp_u8_d2s_us": {
+          "mean": 509.1354,
+          "p50": 509.0873,
+          "p95": 511.8926,
+          "p99": 512.6941
+        },
+        "gpu_total_ms_p50": 0.7201,
+        "e2e_ms": {
+          "mean": 8.2916,
+          "p50": 8.0125,
+          "p95": 8.669,
+          "p99": 22.5689
+        },
+        "sustained_fps": 120.6041
+      },
+      "async_3slot": {
+        "gpu_combined_us": {
+          "mean": 739.9292,
+          "p50": 745.0957,
+          "p95": 755.5556,
+          "p99": 764.6528
+        },
+        "gpu_budget_pct_at_60fps": 4.4706,
+        "xdna2_npu_ms": {
+          "mean": 6.9518,
+          "p50": 6.9491,
+          "p95": 7.0182,
+          "p99": 7.0236
+        },
+        "frame_ms": {
+          "mean": 6.9689,
+          "p50": 6.9651,
+          "p95": 7.0435,
+          "p99": 7.0495
+        },
+        "sustained_fps": 143.4951
+      },
+      "verify_lines": [
+        "[QUANT] loaded /home/user/Linux-Auto-SR/tmp_hil/models/hil_unet_qual_4lvl_256_near1x1_addL0_nhwc_u8io.io_quant.json | in_inv_scale=128 in_zp=128 out_scale=0.001953125 out_zp=128",
+        "[VERIFY slot=1] in_u8(min=128 max=255 mean=168.65 non128=2758128/2764800) | out_u8(min=0 max=255 mean=134.67 non128=6109535/6220800)"
+      ],
+      "verify_non128": 2758128
+    }
+  },
+  "memtile_l2_sram_table": [
+    {
+      "stage": "L0_core",
+      "core_hw": "640x360",
+      "channels": 32,
+      "full_frame_int8_mb": 7.031,
+      "fits_4mb_full": false,
+      "tile_8x8_pingpong_kb": 257.2,
+      "fits_512kb_col": true
+    },
+    {
+      "stage": "L0_core",
+      "core_hw": "640x360",
+      "channels": 64,
+      "full_frame_int8_mb": 14.062,
+      "fits_4mb_full": false,
+      "tile_8x8_pingpong_kb": 514.5,
+      "fits_512kb_col": false
+    },
+    {
+      "stage": "L1",
+      "core_hw": "320x180",
+      "channels": 32,
+      "full_frame_int8_mb": 1.758,
+      "fits_4mb_full": true,
+      "tile_8x8_pingpong_kb": 71.5,
+      "fits_512kb_col": true
+    },
+    {
+      "stage": "L1",
+      "core_hw": "320x180",
+      "channels": 64,
+      "full_frame_int8_mb": 3.516,
+      "fits_4mb_full": true,
+      "tile_8x8_pingpong_kb": 143.0,
+      "fits_512kb_col": true
+    },
+    {
+      "stage": "L1",
+      "core_hw": "320x180",
+      "channels": 128,
+      "full_frame_int8_mb": 7.031,
+      "fits_4mb_full": false,
+      "tile_8x8_pingpong_kb": 286.0,
+      "fits_512kb_col": true
+    },
+    {
+      "stage": "L1",
+      "core_hw": "320x180",
+      "channels": 192,
+      "full_frame_int8_mb": 10.547,
+      "fits_4mb_full": false,
+      "tile_8x8_pingpong_kb": 429.0,
+      "fits_512kb_col": true
+    },
+    {
+      "stage": "L2",
+      "core_hw": "160x90",
+      "channels": 64,
+      "full_frame_int8_mb": 0.879,
+      "fits_4mb_full": true,
+      "tile_8x8_pingpong_kb": 45.0,
+      "fits_512kb_col": true
+    },
+    {
+      "stage": "L2",
+      "core_hw": "160x90",
+      "channels": 128,
+      "full_frame_int8_mb": 1.758,
+      "fits_4mb_full": true,
+      "tile_8x8_pingpong_kb": 90.0,
+      "fits_512kb_col": true
+    },
+    {
+      "stage": "L2",
+      "core_hw": "160x90",
+      "channels": 192,
+      "full_frame_int8_mb": 2.637,
+      "fits_4mb_full": true,
+      "tile_8x8_pingpong_kb": 135.0,
+      "fits_512kb_col": true
+    },
+    {
+      "stage": "L2",
+      "core_hw": "160x90",
+      "channels": 256,
+      "full_frame_int8_mb": 3.516,
+      "fits_4mb_full": true,
+      "tile_8x8_pingpong_kb": 180.0,
+      "fits_512kb_col": true
+    },
+    {
+      "stage": "L3",
+      "core_hw": "80x45",
+      "channels": 128,
+      "full_frame_int8_mb": 0.439,
+      "fits_4mb_full": true,
+      "tile_8x8_pingpong_kb": 31.5,
+      "fits_512kb_col": true
+    },
+    {
+      "stage": "L3",
+      "core_hw": "80x45",
+      "channels": 192,
+      "full_frame_int8_mb": 0.659,
+      "fits_4mb_full": true,
+      "tile_8x8_pingpong_kb": 47.2,
+      "fits_512kb_col": true
+    },
+    {
+      "stage": "L3",
+      "core_hw": "80x45",
+      "channels": 256,
+      "full_frame_int8_mb": 0.879,
+      "fits_4mb_full": true,
+      "tile_8x8_pingpong_kb": 63.0,
+      "fits_512kb_col": true
+    }
+  ],
+  "export_metadata": {
+    "part_a": [
+      {
+        "name": "hil_unet_op_conv_d2s_cat",
+        "part": "part_a_ops",
+        "tier_target": "op_probe",
+        "config": {
+          "scale_key": "720p",
+          "channel_schedule": [
+            32,
+            64,
+            128
+          ],
+          "enc_blocks": [
+            1,
+            1,
+            2
+          ],
+          "dec_blocks": [
+            1,
+            1
+          ],
+          "residual_limit": 0.25,
+          "base_mode": "catmull_rom_5tap",
+          "down_mode": "conv_s2",
+          "up_mode": "d2s",
+          "skip_mode": "concat"
+        },
+        "params": 897019,
+        "params_k": 897.02,
+        "gmacs": 28.068,
+        "rf_core_px": 49,
+        "rf_720p_px": 98,
+        "peak_act_mb_int8": 14.062,
+        "peak_out_act_mb_int8": 7.031,
+        "tile_8x8_pingpong_kb_int8": 514.5,
+        "fits_single_512kb_memtile": false,
+        "size_kb": 899.66,
+        "raw_head_q999_pre_cal": 0.10381,
+        "ort_cpu_out_std": 65.2,
+        "onnx_ops": [
+          "Concat",
+          "Conv",
+          "DepthToSpace",
+          "DequantizeLinear",
+          "QuantizeLinear",
+          "Relu",
+          "Transpose"
+        ],
+        "clip_count": 0,
+        "unused_initializers": 0,
+        "input_quant": {
+          "scale": 0.0078125,
+          "inv_scale": 128.0,
+          "zero_point": 128,
+          "dtype": "uint8"
+        },
+        "output_quant": {
+          "scale": 0.001953125,
+          "zero_point": 128,
+          "dtype": "uint8",
+          "vaip_neg_clip_stripped": true
+        },
+        "u8io_filename": "hil_unet_op_conv_d2s_cat_nhwc_u8io.onnx",
+        "io_quant_filename": "hil_unet_op_conv_d2s_cat_nhwc_u8io.io_quant.json"
+      },
+      {
+        "name": "hil_unet_op_s2d_d2s_cat",
+        "part": "part_a_ops",
+        "tier_target": "op_probe",
+        "config": {
+          "scale_key": "720p",
+          "channel_schedule": [
+            32,
+            64,
+            128
+          ],
+          "enc_blocks": [
+            1,
+            1,
+            2
+          ],
+          "dec_blocks": [
+            1,
+            1
+          ],
+          "residual_limit": 0.25,
+          "base_mode": "catmull_rom_5tap",
+          "down_mode": "s2d_conv",
+          "up_mode": "d2s",
+          "skip_mode": "concat"
+        },
+        "params": 845819,
+        "params_k": 845.82,
+        "gmacs": 26.889,
+        "rf_core_px": 46,
+        "rf_720p_px": 92,
+        "peak_act_mb_int8": 14.062,
+        "peak_out_act_mb_int8": 7.031,
+        "tile_8x8_pingpong_kb_int8": 514.5,
+        "fits_single_512kb_memtile": false,
+        "size_kb": 854.14,
+        "raw_head_q999_pre_cal": 0.12992,
+        "ort_cpu_out_std": 51.69,
+        "onnx_ops": [
+          "Concat",
+          "Conv",
+          "DepthToSpace",
+          "DequantizeLinear",
+          "QuantizeLinear",
+          "Relu",
+          "Reshape",
+          "Transpose"
+        ],
+        "clip_count": 0,
+        "unused_initializers": 0,
+        "input_quant": {
+          "scale": 0.0078125,
+          "inv_scale": 128.0,
+          "zero_point": 128,
+          "dtype": "uint8"
+        },
+        "output_quant": {
+          "scale": 0.001953125,
+          "zero_point": 128,
+          "dtype": "uint8",
+          "vaip_neg_clip_stripped": true
+        },
+        "u8io_filename": "hil_unet_op_s2d_d2s_cat_nhwc_u8io.onnx",
+        "io_quant_filename": "hil_unet_op_s2d_d2s_cat_nhwc_u8io.io_quant.json"
+      },
+      {
+        "name": "hil_unet_op_conv_deconvk2_cat",
+        "part": "part_a_ops",
+        "tier_target": "op_probe",
+        "config": {
+          "scale_key": "720p",
+          "channel_schedule": [
+            32,
+            64,
+            128
+          ],
+          "enc_blocks": [
+            1,
+            1,
+            2
+          ],
+          "dec_blocks": [
+            1,
+            1
+          ],
+          "residual_limit": 0.25,
+          "base_mode": "catmull_rom_5tap",
+          "down_mode": "conv_s2",
+          "up_mode": "deconv_k2",
+          "skip_mode": "concat"
+        },
+        "params": 569051,
+        "params_k": 569.05,
+        "gmacs": 20.519,
+        "rf_core_px": 37,
+        "rf_720p_px": 74,
+        "peak_act_mb_int8": 14.062,
+        "peak_out_act_mb_int8": 7.031,
+        "tile_8x8_pingpong_kb_int8": 514.5,
+        "fits_single_512kb_memtile": false,
+        "size_kb": 577.71,
+        "raw_head_q999_pre_cal": 0.16143,
+        "ort_cpu_out_std": 42.22,
+        "onnx_ops": [
+          "Concat",
+          "Conv",
+          "ConvTranspose",
+          "DequantizeLinear",
+          "QuantizeLinear",
+          "Relu",
+          "Transpose"
+        ],
+        "clip_count": 0,
+        "unused_initializers": 0,
+        "input_quant": {
+          "scale": 0.0078125,
+          "inv_scale": 128.0,
+          "zero_point": 128,
+          "dtype": "uint8"
+        },
+        "output_quant": {
+          "scale": 0.001953125,
+          "zero_point": 128,
+          "dtype": "uint8",
+          "vaip_neg_clip_stripped": true
+        },
+        "u8io_filename": "hil_unet_op_conv_deconvk2_cat_nhwc_u8io.onnx",
+        "io_quant_filename": "hil_unet_op_conv_deconvk2_cat_nhwc_u8io.io_quant.json"
+      },
+      {
+        "name": "hil_unet_op_conv_deconvk4_cat",
+        "part": "part_a_ops",
+        "tier_target": "op_probe",
+        "config": {
+          "scale_key": "720p",
+          "channel_schedule": [
+            32,
+            64,
+            128
+          ],
+          "enc_blocks": [
+            1,
+            1,
+            2
+          ],
+          "dec_blocks": [
+            1,
+            1
+          ],
+          "residual_limit": 0.25,
+          "base_mode": "catmull_rom_5tap",
+          "down_mode": "conv_s2",
+          "up_mode": "deconv_k4",
+          "skip_mode": "concat"
+        },
+        "params": 691931,
+        "params_k": 691.93,
+        "gmacs": 23.35,
+        "rf_core_px": 43,
+        "rf_720p_px": 86,
+        "peak_act_mb_int8": 14.062,
+        "peak_out_act_mb_int8": 7.031,
+        "tile_8x8_pingpong_kb_int8": 514.5,
+        "fits_single_512kb_memtile": false,
+        "size_kb": 697.71,
+        "raw_head_q999_pre_cal": 0.16671,
+        "ort_cpu_out_std": 37.81,
+        "onnx_ops": [
+          "Concat",
+          "Conv",
+          "ConvTranspose",
+          "DequantizeLinear",
+          "QuantizeLinear",
+          "Relu",
+          "Transpose"
+        ],
+        "clip_count": 0,
+        "unused_initializers": 0,
+        "input_quant": {
+          "scale": 0.0078125,
+          "inv_scale": 128.0,
+          "zero_point": 128,
+          "dtype": "uint8"
+        },
+        "output_quant": {
+          "scale": 0.001953125,
+          "zero_point": 128,
+          "dtype": "uint8",
+          "vaip_neg_clip_stripped": true
+        },
+        "u8io_filename": "hil_unet_op_conv_deconvk4_cat_nhwc_u8io.onnx",
+        "io_quant_filename": "hil_unet_op_conv_deconvk4_cat_nhwc_u8io.io_quant.json"
+      },
+      {
+        "name": "hil_unet_op_conv_nearest_cat",
+        "part": "part_a_ops",
+        "tier_target": "op_probe",
+        "config": {
+          "scale_key": "720p",
+          "channel_schedule": [
+            32,
+            64,
+            128
+          ],
+          "enc_blocks": [
+            1,
+            1,
+            2
+          ],
+          "dec_blocks": [
+            1,
+            1
+          ],
+          "residual_limit": 0.25,
+          "base_mode": "catmull_rom_5tap",
+          "down_mode": "conv_s2",
+          "up_mode": "nearest",
+          "skip_mode": "concat"
+        },
+        "params": 620251,
+        "params_k": 620.25,
+        "gmacs": 28.068,
+        "rf_core_px": 43,
+        "rf_720p_px": 86,
+        "peak_act_mb_int8": 14.062,
+        "peak_out_act_mb_int8": 7.031,
+        "tile_8x8_pingpong_kb_int8": 514.5,
+        "fits_single_512kb_memtile": false,
+        "size_kb": 629.45,
+        "raw_head_q999_pre_cal": 0.10626,
+        "ort_cpu_out_std": 63.21,
+        "onnx_ops": [
+          "Concat",
+          "Conv",
+          "DequantizeLinear",
+          "QuantizeLinear",
+          "Relu",
+          "Resize",
+          "Transpose"
+        ],
+        "clip_count": 0,
+        "unused_initializers": 0,
+        "input_quant": {
+          "scale": 0.0078125,
+          "inv_scale": 128.0,
+          "zero_point": 128,
+          "dtype": "uint8"
+        },
+        "output_quant": {
+          "scale": 0.001953125,
+          "zero_point": 128,
+          "dtype": "uint8",
+          "vaip_neg_clip_stripped": true
+        },
+        "u8io_filename": "hil_unet_op_conv_nearest_cat_nhwc_u8io.onnx",
+        "io_quant_filename": "hil_unet_op_conv_nearest_cat_nhwc_u8io.io_quant.json"
+      },
+      {
+        "name": "hil_unet_op_conv_d2s_cat1x1L0",
+        "part": "part_a_ops",
+        "tier_target": "op_probe",
+        "config": {
+          "scale_key": "720p",
+          "channel_schedule": [
+            32,
+            64,
+            128
+          ],
+          "enc_blocks": [
+            1,
+            1,
+            2
+          ],
+          "dec_blocks": [
+            1,
+            1
+          ],
+          "residual_limit": 0.25,
+          "base_mode": "catmull_rom_5tap",
+          "down_mode": "conv_s2",
+          "up_mode": "d2s",
+          "skip_mode": "concat",
+          "l0_skip_mode": "concat_1x1"
+        },
+        "params": 880635,
+        "params_k": 880.63,
+        "gmacs": 24.293,
+        "rf_core_px": 47,
+        "rf_720p_px": 94,
+        "peak_act_mb_int8": 14.062,
+        "peak_out_act_mb_int8": 7.031,
+        "tile_8x8_pingpong_kb_int8": 514.5,
+        "fits_single_512kb_memtile": false,
+        "size_kb": 883.67,
+        "raw_head_q999_pre_cal": 0.02848,
+        "ort_cpu_out_std": 76.34,
+        "onnx_ops": [
+          "Concat",
+          "Conv",
+          "DepthToSpace",
+          "DequantizeLinear",
+          "QuantizeLinear",
+          "Relu",
+          "Transpose"
+        ],
+        "clip_count": 0,
+        "unused_initializers": 0,
+        "input_quant": {
+          "scale": 0.0078125,
+          "inv_scale": 128.0,
+          "zero_point": 128,
+          "dtype": "uint8"
+        },
+        "output_quant": {
+          "scale": 0.001953125,
+          "zero_point": 128,
+          "dtype": "uint8",
+          "vaip_neg_clip_stripped": true
+        },
+        "u8io_filename": "hil_unet_op_conv_d2s_cat1x1L0_nhwc_u8io.onnx",
+        "io_quant_filename": "hil_unet_op_conv_d2s_cat1x1L0_nhwc_u8io.io_quant.json"
+      },
+      {
+        "name": "hil_unet_op_conv_d2s_add",
+        "part": "part_a_ops",
+        "tier_target": "op_probe",
+        "config": {
+          "scale_key": "720p",
+          "channel_schedule": [
+            32,
+            64,
+            128
+          ],
+          "enc_blocks": [
+            1,
+            1,
+            2
+          ],
+          "dec_blocks": [
+            1,
+            1
+          ],
+          "residual_limit": 0.25,
+          "base_mode": "catmull_rom_5tap",
+          "down_mode": "conv_s2",
+          "up_mode": "d2s",
+          "skip_mode": "add"
+        },
+        "params": 850939,
+        "params_k": 850.94,
+        "gmacs": 23.822,
+        "rf_core_px": 49,
+        "rf_720p_px": 98,
+        "peak_act_mb_int8": 7.031,
+        "peak_out_act_mb_int8": 7.031,
+        "tile_8x8_pingpong_kb_int8": 257.2,
+        "fits_single_512kb_memtile": true,
+        "size_kb": 854.54,
+        "raw_head_q999_pre_cal": 0.09712,
+        "ort_cpu_out_std": 78.1,
+        "onnx_ops": [
+          "Add",
+          "Conv",
+          "DepthToSpace",
+          "DequantizeLinear",
+          "QuantizeLinear",
+          "Relu",
+          "Transpose"
+        ],
+        "clip_count": 0,
+        "unused_initializers": 0,
+        "input_quant": {
+          "scale": 0.0078125,
+          "inv_scale": 128.0,
+          "zero_point": 128,
+          "dtype": "uint8"
+        },
+        "output_quant": {
+          "scale": 0.001953125,
+          "zero_point": 128,
+          "dtype": "uint8",
+          "vaip_neg_clip_stripped": true
+        },
+        "u8io_filename": "hil_unet_op_conv_d2s_add_nhwc_u8io.onnx",
+        "io_quant_filename": "hil_unet_op_conv_d2s_add_nhwc_u8io.io_quant.json"
+      },
+      {
+        "name": "hil_unet_op_conv5x5_bot",
+        "part": "part_a_highval",
+        "tier_target": "op_probe",
+        "config": {
+          "scale_key": "720p",
+          "channel_schedule": [
+            32,
+            64,
+            128
+          ],
+          "enc_blocks": [
+            1,
+            1,
+            2
+          ],
+          "dec_blocks": [
+            1,
+            1
+          ],
+          "residual_limit": 0.25,
+          "base_mode": "catmull_rom_5tap",
+          "down_mode": "conv_s2",
+          "up_mode": "d2s",
+          "skip_mode": "add",
+          "bot_block_type": "conv5x5"
+        },
+        "params": 1375227,
+        "params_k": 1375.23,
+        "gmacs": 31.371,
+        "rf_core_px": 65,
+        "rf_720p_px": 130,
+        "peak_act_mb_int8": 7.031,
+        "peak_out_act_mb_int8": 7.031,
+        "tile_8x8_pingpong_kb_int8": 257.2,
+        "fits_single_512kb_memtile": true,
+        "size_kb": 1366.57,
+        "raw_head_q999_pre_cal": 0.12699,
+        "ort_cpu_out_std": 57.38,
+        "onnx_ops": [
+          "Add",
+          "Conv",
+          "DepthToSpace",
+          "DequantizeLinear",
+          "QuantizeLinear",
+          "Relu",
+          "Transpose"
+        ],
+        "clip_count": 0,
+        "unused_initializers": 0,
+        "input_quant": {
+          "scale": 0.0078125,
+          "inv_scale": 128.0,
+          "zero_point": 128,
+          "dtype": "uint8"
+        },
+        "output_quant": {
+          "scale": 0.001953125,
+          "zero_point": 128,
+          "dtype": "uint8",
+          "vaip_neg_clip_stripped": true
+        },
+        "u8io_filename": "hil_unet_op_conv5x5_bot_nhwc_u8io.onnx",
+        "io_quant_filename": "hil_unet_op_conv5x5_bot_nhwc_u8io.io_quant.json"
+      },
+      {
+        "name": "hil_unet_op_dilated2_bot",
+        "part": "part_a_highval",
+        "tier_target": "op_probe",
+        "config": {
+          "scale_key": "720p",
+          "channel_schedule": [
+            32,
+            64,
+            128
+          ],
+          "enc_blocks": [
+            1,
+            1,
+            2
+          ],
+          "dec_blocks": [
+            1,
+            1
+          ],
+          "residual_limit": 0.25,
+          "base_mode": "catmull_rom_5tap",
+          "down_mode": "conv_s2",
+          "up_mode": "d2s",
+          "skip_mode": "add",
+          "bot_block_type": "dilated2"
+        },
+        "params": 850939,
+        "params_k": 850.94,
+        "gmacs": 23.822,
+        "rf_core_px": 65,
+        "rf_720p_px": 130,
+        "peak_act_mb_int8": 7.031,
+        "peak_out_act_mb_int8": 7.031,
+        "tile_8x8_pingpong_kb_int8": 257.2,
+        "fits_single_512kb_memtile": true,
+        "size_kb": 854.57,
+        "raw_head_q999_pre_cal": 0.18093,
+        "ort_cpu_out_std": 57.94,
+        "onnx_ops": [
+          "Add",
+          "Conv",
+          "DepthToSpace",
+          "DequantizeLinear",
+          "QuantizeLinear",
+          "Relu",
+          "Transpose"
+        ],
+        "clip_count": 0,
+        "unused_initializers": 0,
+        "input_quant": {
+          "scale": 0.0078125,
+          "inv_scale": 128.0,
+          "zero_point": 128,
+          "dtype": "uint8"
+        },
+        "output_quant": {
+          "scale": 0.001953125,
+          "zero_point": 128,
+          "dtype": "uint8",
+          "vaip_neg_clip_stripped": true
+        },
+        "u8io_filename": "hil_unet_op_dilated2_bot_nhwc_u8io.onnx",
+        "io_quant_filename": "hil_unet_op_dilated2_bot_nhwc_u8io.io_quant.json"
+      },
+      {
+        "name": "hil_unet_op_hardsigmoid_gate",
+        "part": "part_a_highval",
+        "tier_target": "op_probe",
+        "config": {
+          "scale_key": "720p",
+          "channel_schedule": [
+            32,
+            64,
+            128
+          ],
+          "enc_blocks": [
+            1,
+            1,
+            2
+          ],
+          "dec_blocks": [
+            1,
+            1
+          ],
+          "residual_limit": 0.25,
+          "base_mode": "catmull_rom_5tap",
+          "down_mode": "conv_s2",
+          "up_mode": "d2s",
+          "skip_mode": "add",
+          "gate_mode": "hardsigmoid_spatial"
+        },
+        "params": 867451,
+        "params_k": 867.45,
+        "gmacs": 24.057,
+        "rf_core_px": 49,
+        "rf_720p_px": 98,
+        "peak_act_mb_int8": 7.031,
+        "peak_out_act_mb_int8": 7.031,
+        "tile_8x8_pingpong_kb_int8": 257.2,
+        "fits_single_512kb_memtile": true,
+        "size_kb": 873.77,
+        "raw_head_q999_pre_cal": 0.13936,
+        "ort_cpu_out_std": 61.15,
+        "onnx_ops": [
+          "Add",
+          "Constant",
+          "Conv",
+          "DepthToSpace",
+          "DequantizeLinear",
+          "HardSigmoid",
+          "Mul",
+          "QuantizeLinear",
+          "Relu",
+          "Transpose"
+        ],
+        "clip_count": 0,
+        "unused_initializers": 0,
+        "input_quant": {
+          "scale": 0.0078125,
+          "inv_scale": 128.0,
+          "zero_point": 128,
+          "dtype": "uint8"
+        },
+        "output_quant": {
+          "scale": 0.001953125,
+          "zero_point": 128,
+          "dtype": "uint8",
+          "vaip_neg_clip_stripped": true
+        },
+        "u8io_filename": "hil_unet_op_hardsigmoid_gate_nhwc_u8io.onnx",
+        "io_quant_filename": "hil_unet_op_hardsigmoid_gate_nhwc_u8io.io_quant.json"
+      },
+      {
+        "name": "hil_unet_op_clip01_gate",
+        "part": "part_a_highval",
+        "tier_target": "op_probe",
+        "config": {
+          "scale_key": "720p",
+          "channel_schedule": [
+            32,
+            64,
+            128
+          ],
+          "enc_blocks": [
+            1,
+            1,
+            2
+          ],
+          "dec_blocks": [
+            1,
+            1
+          ],
+          "residual_limit": 0.25,
+          "base_mode": "catmull_rom_5tap",
+          "down_mode": "conv_s2",
+          "up_mode": "d2s",
+          "skip_mode": "add",
+          "gate_mode": "clip01_spatial"
+        },
+        "params": 867451,
+        "params_k": 867.45,
+        "gmacs": 24.057,
+        "rf_core_px": 49,
+        "rf_720p_px": 98,
+        "peak_act_mb_int8": 7.031,
+        "peak_out_act_mb_int8": 7.031,
+        "tile_8x8_pingpong_kb_int8": 257.2,
+        "fits_single_512kb_memtile": true,
+        "size_kb": 873.72,
+        "raw_head_q999_pre_cal": 0.24831,
+        "ort_cpu_out_std": 40.37,
+        "onnx_ops": [
+          "Add",
+          "Clip",
+          "Conv",
+          "DepthToSpace",
+          "DequantizeLinear",
+          "Mul",
+          "QuantizeLinear",
+          "Relu",
+          "Transpose"
+        ],
+        "clip_count": 1,
+        "unused_initializers": 0,
+        "input_quant": {
+          "scale": 0.0078125,
+          "inv_scale": 128.0,
+          "zero_point": 128,
+          "dtype": "uint8"
+        },
+        "output_quant": {
+          "scale": 0.001953125,
+          "zero_point": 128,
+          "dtype": "uint8",
+          "vaip_neg_clip_stripped": true
+        },
+        "u8io_filename": "hil_unet_op_clip01_gate_nhwc_u8io.onnx",
+        "io_quant_filename": "hil_unet_op_clip01_gate_nhwc_u8io.io_quant.json"
+      },
+      {
+        "name": "hil_unet_op_se_channel_gate",
+        "part": "part_a_highval",
+        "tier_target": "op_probe",
+        "config": {
+          "scale_key": "720p",
+          "channel_schedule": [
+            32,
+            64,
+            128
+          ],
+          "enc_blocks": [
+            1,
+            1,
+            2
+          ],
+          "dec_blocks": [
+            1,
+            1
+          ],
+          "residual_limit": 0.25,
+          "base_mode": "catmull_rom_5tap",
+          "down_mode": "conv_s2",
+          "up_mode": "d2s",
+          "skip_mode": "add",
+          "gate_mode": "se_channel"
+        },
+        "params": 859291,
+        "params_k": 859.29,
+        "gmacs": 23.822,
+        "rf_core_px": 49,
+        "rf_720p_px": 98,
+        "peak_act_mb_int8": 7.031,
+        "peak_out_act_mb_int8": 7.031,
+        "tile_8x8_pingpong_kb_int8": 257.2,
+        "fits_single_512kb_memtile": true,
+        "size_kb": 868.42,
+        "raw_head_q999_pre_cal": 0.17049,
+        "ort_cpu_out_std": 53.47,
+        "onnx_ops": [
+          "Add",
+          "AveragePool",
+          "Constant",
+          "Conv",
+          "DepthToSpace",
+          "DequantizeLinear",
+          "GlobalAveragePool",
+          "HardSigmoid",
+          "Mul",
+          "QuantizeLinear",
+          "Relu",
+          "Transpose"
+        ],
+        "clip_count": 0,
+        "unused_initializers": 0,
+        "input_quant": {
+          "scale": 0.0078125,
+          "inv_scale": 128.0,
+          "zero_point": 128,
+          "dtype": "uint8"
+        },
+        "output_quant": {
+          "scale": 0.001953125,
+          "zero_point": 128,
+          "dtype": "uint8",
+          "vaip_neg_clip_stripped": true
+        },
+        "u8io_filename": "hil_unet_op_se_channel_gate_nhwc_u8io.onnx",
+        "io_quant_filename": "hil_unet_op_se_channel_gate_nhwc_u8io.io_quant.json"
+      }
+    ],
+    "part_b": [
+      {
+        "name": "hil_unet_perf_3lvl_near1x1_add",
+        "part": "part_b_tiers",
+        "tier_target": "UNet-Perf",
+        "config": {
+          "scale_key": "720p",
+          "down_mode": "conv_s2",
+          "residual_limit": 0.25,
+          "base_mode": "catmull_rom_5tap",
+          "channel_schedule": [
+            32,
+            64,
+            128
+          ],
+          "enc_blocks": [
+            1,
+            1,
+            1
+          ],
+          "dec_blocks": [
+            1,
+            1
+          ],
+          "up_mode": "nearest_1x1",
+          "skip_mode": "add"
+        },
+        "params": 344667,
+        "params_k": 344.67,
+        "gmacs": 14.148,
+        "rf_core_px": 29,
+        "rf_720p_px": 58,
+        "peak_act_mb_int8": 14.062,
+        "peak_out_act_mb_int8": 7.031,
+        "tile_8x8_pingpong_kb_int8": 514.5,
+        "fits_single_512kb_memtile": false,
+        "size_kb": 358.09,
+        "raw_head_q999_pre_cal": 0.29147,
+        "ort_cpu_out_std": 36.22,
+        "onnx_ops": [
+          "Add",
+          "Conv",
+          "DequantizeLinear",
+          "QuantizeLinear",
+          "Relu",
+          "Resize",
+          "Transpose"
+        ],
+        "clip_count": 0,
+        "unused_initializers": 0,
+        "input_quant": {
+          "scale": 0.0078125,
+          "inv_scale": 128.0,
+          "zero_point": 128,
+          "dtype": "uint8"
+        },
+        "output_quant": {
+          "scale": 0.001953125,
+          "zero_point": 128,
+          "dtype": "uint8",
+          "vaip_neg_clip_stripped": true
+        },
+        "u8io_filename": "hil_unet_perf_3lvl_near1x1_add_nhwc_u8io.onnx",
+        "io_quant_filename": "hil_unet_perf_3lvl_near1x1_add_nhwc_u8io.io_quant.json"
+      },
+      {
+        "name": "hil_unet_perf_3lvl_near1x1_b2_add",
+        "part": "part_b_tiers",
+        "tier_target": "UNet-Perf",
+        "config": {
+          "scale_key": "720p",
+          "down_mode": "conv_s2",
+          "residual_limit": 0.25,
+          "base_mode": "catmull_rom_5tap",
+          "channel_schedule": [
+            32,
+            64,
+            128
+          ],
+          "enc_blocks": [
+            1,
+            1,
+            2
+          ],
+          "dec_blocks": [
+            1,
+            1
+          ],
+          "up_mode": "nearest_1x1",
+          "skip_mode": "add"
+        },
+        "params": 492251,
+        "params_k": 492.25,
+        "gmacs": 16.272,
+        "rf_core_px": 37,
+        "rf_720p_px": 74,
+        "peak_act_mb_int8": 14.062,
+        "peak_out_act_mb_int8": 7.031,
+        "tile_8x8_pingpong_kb_int8": 514.5,
+        "fits_single_512kb_memtile": false,
+        "size_kb": 504.32,
+        "raw_head_q999_pre_cal": 0.14384,
+        "ort_cpu_out_std": 53.67,
+        "onnx_ops": [
+          "Add",
+          "Conv",
+          "DequantizeLinear",
+          "QuantizeLinear",
+          "Relu",
+          "Resize",
+          "Transpose"
+        ],
+        "clip_count": 0,
+        "unused_initializers": 0,
+        "input_quant": {
+          "scale": 0.0078125,
+          "inv_scale": 128.0,
+          "zero_point": 128,
+          "dtype": "uint8"
+        },
+        "output_quant": {
+          "scale": 0.001953125,
+          "zero_point": 128,
+          "dtype": "uint8",
+          "vaip_neg_clip_stripped": true
+        },
+        "u8io_filename": "hil_unet_perf_3lvl_near1x1_b2_add_nhwc_u8io.onnx",
+        "io_quant_filename": "hil_unet_perf_3lvl_near1x1_b2_add_nhwc_u8io.io_quant.json"
+      },
+      {
+        "name": "hil_unet_perf_3lvl_near1x1_cat_addL0",
+        "part": "part_b_tiers",
+        "tier_target": "UNet-Perf",
+        "config": {
+          "scale_key": "720p",
+          "down_mode": "conv_s2",
+          "residual_limit": 0.25,
+          "base_mode": "catmull_rom_5tap",
+          "channel_schedule": [
+            32,
+            64,
+            128
+          ],
+          "enc_blocks": [
+            1,
+            1,
+            2
+          ],
+          "dec_blocks": [
+            1,
+            1
+          ],
+          "up_mode": "nearest_1x1",
+          "skip_mode": "concat",
+          "l0_skip_mode": "add"
+        },
+        "params": 529115,
+        "params_k": 529.12,
+        "gmacs": 18.395,
+        "rf_core_px": 37,
+        "rf_720p_px": 74,
+        "peak_act_mb_int8": 14.062,
+        "peak_out_act_mb_int8": 7.031,
+        "tile_8x8_pingpong_kb_int8": 514.5,
+        "fits_single_512kb_memtile": false,
+        "size_kb": 540.35,
+        "raw_head_q999_pre_cal": 0.18591,
+        "ort_cpu_out_std": 49.84,
+        "onnx_ops": [
+          "Add",
+          "Concat",
+          "Conv",
+          "DequantizeLinear",
+          "QuantizeLinear",
+          "Relu",
+          "Resize",
+          "Transpose"
+        ],
+        "clip_count": 0,
+        "unused_initializers": 0,
+        "input_quant": {
+          "scale": 0.0078125,
+          "inv_scale": 128.0,
+          "zero_point": 128,
+          "dtype": "uint8"
+        },
+        "output_quant": {
+          "scale": 0.001953125,
+          "zero_point": 128,
+          "dtype": "uint8",
+          "vaip_neg_clip_stripped": true
+        },
+        "u8io_filename": "hil_unet_perf_3lvl_near1x1_cat_addL0_nhwc_u8io.onnx",
+        "io_quant_filename": "hil_unet_perf_3lvl_near1x1_cat_addL0_nhwc_u8io.io_quant.json"
+      },
+      {
+        "name": "hil_unet_perf_3lvl_near_addL0",
+        "part": "part_b_tiers",
+        "tier_target": "UNet-Perf",
+        "config": {
+          "scale_key": "720p",
+          "down_mode": "conv_s2",
+          "residual_limit": 0.25,
+          "base_mode": "catmull_rom_5tap",
+          "channel_schedule": [
+            32,
+            64,
+            128
+          ],
+          "enc_blocks": [
+            1,
+            1,
+            1
+          ],
+          "dec_blocks": [
+            1,
+            1
+          ],
+          "up_mode": "nearest",
+          "skip_mode": "concat",
+          "l0_skip_mode": "add"
+        },
+        "params": 463451,
+        "params_k": 463.45,
+        "gmacs": 23.822,
+        "rf_core_px": 35,
+        "rf_720p_px": 70,
+        "peak_act_mb_int8": 14.062,
+        "peak_out_act_mb_int8": 7.031,
+        "tile_8x8_pingpong_kb_int8": 514.5,
+        "fits_single_512kb_memtile": false,
+        "size_kb": 474.13,
+        "raw_head_q999_pre_cal": 0.08232,
+        "ort_cpu_out_std": 82.86,
+        "onnx_ops": [
+          "Add",
+          "Concat",
+          "Conv",
+          "DequantizeLinear",
+          "QuantizeLinear",
+          "Relu",
+          "Resize",
+          "Transpose"
+        ],
+        "clip_count": 0,
+        "unused_initializers": 0,
+        "input_quant": {
+          "scale": 0.0078125,
+          "inv_scale": 128.0,
+          "zero_point": 128,
+          "dtype": "uint8"
+        },
+        "output_quant": {
+          "scale": 0.001953125,
+          "zero_point": 128,
+          "dtype": "uint8",
+          "vaip_neg_clip_stripped": true
+        },
+        "u8io_filename": "hil_unet_perf_3lvl_near_addL0_nhwc_u8io.onnx",
+        "io_quant_filename": "hil_unet_perf_3lvl_near_addL0_nhwc_u8io.io_quant.json"
+      },
+      {
+        "name": "hil_unet_perf_3lvl_near_add",
+        "part": "part_b_tiers",
+        "tier_target": "UNet-Perf",
+        "config": {
+          "scale_key": "720p",
+          "down_mode": "conv_s2",
+          "residual_limit": 0.25,
+          "base_mode": "catmull_rom_5tap",
+          "channel_schedule": [
+            32,
+            64,
+            128
+          ],
+          "enc_blocks": [
+            1,
+            1,
+            2
+          ],
+          "dec_blocks": [
+            1,
+            1
+          ],
+          "up_mode": "nearest",
+          "skip_mode": "add"
+        },
+        "params": 574171,
+        "params_k": 574.17,
+        "gmacs": 23.822,
+        "rf_core_px": 43,
+        "rf_720p_px": 86,
+        "peak_act_mb_int8": 14.062,
+        "peak_out_act_mb_int8": 7.031,
+        "tile_8x8_pingpong_kb_int8": 514.5,
+        "fits_single_512kb_memtile": false,
+        "size_kb": 584.33,
+        "raw_head_q999_pre_cal": 0.13644,
+        "ort_cpu_out_std": 68.27,
+        "onnx_ops": [
+          "Add",
+          "Conv",
+          "DequantizeLinear",
+          "QuantizeLinear",
+          "Relu",
+          "Resize",
+          "Transpose"
+        ],
+        "clip_count": 0,
+        "unused_initializers": 0,
+        "input_quant": {
+          "scale": 0.0078125,
+          "inv_scale": 128.0,
+          "zero_point": 128,
+          "dtype": "uint8"
+        },
+        "output_quant": {
+          "scale": 0.001953125,
+          "zero_point": 128,
+          "dtype": "uint8",
+          "vaip_neg_clip_stripped": true
+        },
+        "u8io_filename": "hil_unet_perf_3lvl_near_add_nhwc_u8io.onnx",
+        "io_quant_filename": "hil_unet_perf_3lvl_near_add_nhwc_u8io.io_quant.json"
+      },
+      {
+        "name": "hil_unet_perf_4lvl_near1x1_add",
+        "part": "part_b_tiers",
+        "tier_target": "UNet-Perf",
+        "config": {
+          "scale_key": "720p",
+          "down_mode": "conv_s2",
+          "residual_limit": 0.25,
+          "base_mode": "catmull_rom_5tap",
+          "channel_schedule": [
+            32,
+            64,
+            96,
+            128
+          ],
+          "enc_blocks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "dec_blocks": [
+            1,
+            1,
+            1
+          ],
+          "up_mode": "nearest_1x1",
+          "skip_mode": "add"
+        },
+        "params": 613339,
+        "params_k": 613.34,
+        "gmacs": 15.136,
+        "rf_core_px": 61,
+        "rf_720p_px": 122,
+        "peak_act_mb_int8": 14.062,
+        "peak_out_act_mb_int8": 7.031,
+        "tile_8x8_pingpong_kb_int8": 514.5,
+        "fits_single_512kb_memtile": false,
+        "size_kb": 629.29,
+        "raw_head_q999_pre_cal": 0.15673,
+        "ort_cpu_out_std": 52.98,
+        "onnx_ops": [
+          "Add",
+          "Conv",
+          "DequantizeLinear",
+          "QuantizeLinear",
+          "Relu",
+          "Resize",
+          "Transpose"
+        ],
+        "clip_count": 0,
+        "unused_initializers": 0,
+        "input_quant": {
+          "scale": 0.0078125,
+          "inv_scale": 128.0,
+          "zero_point": 128,
+          "dtype": "uint8"
+        },
+        "output_quant": {
+          "scale": 0.001953125,
+          "zero_point": 128,
+          "dtype": "uint8",
+          "vaip_neg_clip_stripped": true
+        },
+        "u8io_filename": "hil_unet_perf_4lvl_near1x1_add_nhwc_u8io.onnx",
+        "io_quant_filename": "hil_unet_perf_4lvl_near1x1_add_nhwc_u8io.io_quant.json"
+      },
+      {
+        "name": "hil_unet_perf_4lvl_near1x1_catL0opt",
+        "part": "part_b_tiers",
+        "tier_target": "UNet-Perf",
+        "config": {
+          "scale_key": "720p",
+          "down_mode": "conv_s2",
+          "residual_limit": 0.25,
+          "base_mode": "catmull_rom_5tap",
+          "channel_schedule": [
+            32,
+            64,
+            128,
+            192
+          ],
+          "enc_blocks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "dec_blocks": [
+            1,
+            1,
+            1
+          ],
+          "up_mode": "nearest_1x1",
+          "skip_mode": "concat",
+          "l0_skip_mode": "add"
+        },
+        "params": 1254619,
+        "params_k": 1254.62,
+        "gmacs": 22.863,
+        "rf_core_px": 61,
+        "rf_720p_px": 122,
+        "peak_act_mb_int8": 14.062,
+        "peak_out_act_mb_int8": 7.031,
+        "tile_8x8_pingpong_kb_int8": 514.5,
+        "fits_single_512kb_memtile": false,
+        "size_kb": 1255.65,
+        "raw_head_q999_pre_cal": 0.21773,
+        "ort_cpu_out_std": 42.25,
+        "onnx_ops": [
+          "Add",
+          "Concat",
+          "Conv",
+          "DequantizeLinear",
+          "QuantizeLinear",
+          "Relu",
+          "Resize",
+          "Transpose"
+        ],
+        "clip_count": 0,
+        "unused_initializers": 0,
+        "input_quant": {
+          "scale": 0.0078125,
+          "inv_scale": 128.0,
+          "zero_point": 128,
+          "dtype": "uint8"
+        },
+        "output_quant": {
+          "scale": 0.001953125,
+          "zero_point": 128,
+          "dtype": "uint8",
+          "vaip_neg_clip_stripped": true
+        },
+        "u8io_filename": "hil_unet_perf_4lvl_near1x1_catL0opt_nhwc_u8io.onnx",
+        "io_quant_filename": "hil_unet_perf_4lvl_near1x1_catL0opt_nhwc_u8io.io_quant.json"
+      },
+      {
+        "name": "hil_unet_qual_3lvl_near_cat1x1L0",
+        "part": "part_b_tiers",
+        "tier_target": "UNet-Quality",
+        "config": {
+          "scale_key": "720p",
+          "down_mode": "conv_s2",
+          "residual_limit": 0.25,
+          "base_mode": "catmull_rom_5tap",
+          "channel_schedule": [
+            32,
+            64,
+            128
+          ],
+          "enc_blocks": [
+            1,
+            1,
+            2
+          ],
+          "dec_blocks": [
+            1,
+            1
+          ],
+          "up_mode": "nearest",
+          "skip_mode": "concat",
+          "l0_skip_mode": "concat_1x1"
+        },
+        "params": 603867,
+        "params_k": 603.87,
+        "gmacs": 24.293,
+        "rf_core_px": 41,
+        "rf_720p_px": 82,
+        "peak_act_mb_int8": 14.062,
+        "peak_out_act_mb_int8": 7.031,
+        "tile_8x8_pingpong_kb_int8": 514.5,
+        "fits_single_512kb_memtile": false,
+        "size_kb": 613.46,
+        "raw_head_q999_pre_cal": 0.06651,
+        "ort_cpu_out_std": 34.99,
+        "onnx_ops": [
+          "Concat",
+          "Conv",
+          "DequantizeLinear",
+          "QuantizeLinear",
+          "Relu",
+          "Resize",
+          "Transpose"
+        ],
+        "clip_count": 0,
+        "unused_initializers": 0,
+        "input_quant": {
+          "scale": 0.0078125,
+          "inv_scale": 128.0,
+          "zero_point": 128,
+          "dtype": "uint8"
+        },
+        "output_quant": {
+          "scale": 0.001953125,
+          "zero_point": 128,
+          "dtype": "uint8",
+          "vaip_neg_clip_stripped": true
+        },
+        "u8io_filename": "hil_unet_qual_3lvl_near_cat1x1L0_nhwc_u8io.onnx",
+        "io_quant_filename": "hil_unet_qual_3lvl_near_cat1x1L0_nhwc_u8io.io_quant.json"
+      },
+      {
+        "name": "hil_unet_qual_4lvl_256_near1x1_addL0",
+        "part": "part_b_tiers",
+        "tier_target": "UNet-Quality",
+        "config": {
+          "scale_key": "720p",
+          "down_mode": "conv_s2",
+          "residual_limit": 0.25,
+          "base_mode": "catmull_rom_5tap",
+          "channel_schedule": [
+            32,
+            64,
+            128,
+            256
+          ],
+          "enc_blocks": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "dec_blocks": [
+            1,
+            1,
+            1
+          ],
+          "up_mode": "nearest_1x1",
+          "skip_mode": "concat",
+          "l0_skip_mode": "add"
+        },
+        "params": 2332379,
+        "params_k": 2332.38,
+        "gmacs": 28.422,
+        "rf_core_px": 85,
+        "rf_720p_px": 170,
+        "peak_act_mb_int8": 14.062,
+        "peak_out_act_mb_int8": 7.031,
+        "tile_8x8_pingpong_kb_int8": 514.5,
+        "fits_single_512kb_memtile": false,
+        "size_kb": 2312.36,
+        "raw_head_q999_pre_cal": 0.17489,
+        "ort_cpu_out_std": 43.55,
+        "onnx_ops": [
+          "Add",
+          "Concat",
+          "Conv",
+          "DequantizeLinear",
+          "QuantizeLinear",
+          "Relu",
+          "Resize",
+          "Transpose"
+        ],
+        "clip_count": 0,
+        "unused_initializers": 0,
+        "input_quant": {
+          "scale": 0.0078125,
+          "inv_scale": 128.0,
+          "zero_point": 128,
+          "dtype": "uint8"
+        },
+        "output_quant": {
+          "scale": 0.001953125,
+          "zero_point": 128,
+          "dtype": "uint8",
+          "vaip_neg_clip_stripped": true
+        },
+        "u8io_filename": "hil_unet_qual_4lvl_256_near1x1_addL0_nhwc_u8io.onnx",
+        "io_quant_filename": "hil_unet_qual_4lvl_256_near1x1_addL0_nhwc_u8io.io_quant.json"
+      },
+      {
+        "name": "hil_unet_qual_4lvl_256_near1x1_cat1x1L0",
+        "part": "part_b_tiers",
+        "tier_target": "UNet-Quality",
+        "config": {
+          "scale_key": "720p",
+          "down_mode": "conv_s2",
+          "residual_limit": 0.25,
+          "base_mode": "catmull_rom_5tap",
+          "channel_schedule": [
+            32,
+            64,
+            128,
+            256
+          ],
+          "enc_blocks": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "dec_blocks": [
+            1,
+            1,
+            1
+          ],
+          "up_mode": "nearest_1x1",
+          "skip_mode": "concat",
+          "l0_skip_mode": "concat_1x1"
+        },
+        "params": 2325211,
+        "params_k": 2325.21,
+        "gmacs": 26.771,
+        "rf_core_px": 83,
+        "rf_720p_px": 166,
+        "peak_act_mb_int8": 14.062,
+        "peak_out_act_mb_int8": 7.031,
+        "tile_8x8_pingpong_kb_int8": 514.5,
+        "fits_single_512kb_memtile": false,
+        "size_kb": 2305.46,
+        "raw_head_q999_pre_cal": 0.07556,
+        "ort_cpu_out_std": 39.49,
+        "onnx_ops": [
+          "Concat",
+          "Conv",
+          "DequantizeLinear",
+          "QuantizeLinear",
+          "Relu",
+          "Resize",
+          "Transpose"
+        ],
+        "clip_count": 0,
+        "unused_initializers": 0,
+        "input_quant": {
+          "scale": 0.0078125,
+          "inv_scale": 128.0,
+          "zero_point": 128,
+          "dtype": "uint8"
+        },
+        "output_quant": {
+          "scale": 0.001953125,
+          "zero_point": 128,
+          "dtype": "uint8",
+          "vaip_neg_clip_stripped": true
+        },
+        "u8io_filename": "hil_unet_qual_4lvl_256_near1x1_cat1x1L0_nhwc_u8io.onnx",
+        "io_quant_filename": "hil_unet_qual_4lvl_256_near1x1_cat1x1L0_nhwc_u8io.io_quant.json"
+      },
+      {
+        "name": "hil_unet_qual_4lvl_near_catL0opt",
+        "part": "part_b_tiers",
+        "tier_target": "UNet-Quality",
+        "config": {
+          "scale_key": "720p",
+          "down_mode": "conv_s2",
+          "residual_limit": 0.25,
+          "base_mode": "catmull_rom_5tap",
+          "channel_schedule": [
+            32,
+            64,
+            128,
+            192
+          ],
+          "enc_blocks": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "dec_blocks": [
+            1,
+            1,
+            1
+          ],
+          "up_mode": "nearest",
+          "skip_mode": "concat",
+          "l0_skip_mode": "add"
+        },
+        "params": 2012699,
+        "params_k": 2012.7,
+        "gmacs": 36.562,
+        "rf_core_px": 99,
+        "rf_720p_px": 198,
+        "peak_act_mb_int8": 14.062,
+        "peak_out_act_mb_int8": 7.031,
+        "tile_8x8_pingpong_kb_int8": 514.5,
+        "fits_single_512kb_memtile": false,
+        "size_kb": 2000.17,
+        "raw_head_q999_pre_cal": 0.22868,
+        "ort_cpu_out_std": 38.3,
+        "onnx_ops": [
+          "Add",
+          "Concat",
+          "Conv",
+          "DequantizeLinear",
+          "QuantizeLinear",
+          "Relu",
+          "Resize",
+          "Transpose"
+        ],
+        "clip_count": 0,
+        "unused_initializers": 0,
+        "input_quant": {
+          "scale": 0.0078125,
+          "inv_scale": 128.0,
+          "zero_point": 128,
+          "dtype": "uint8"
+        },
+        "output_quant": {
+          "scale": 0.001953125,
+          "zero_point": 128,
+          "dtype": "uint8",
+          "vaip_neg_clip_stripped": true
+        },
+        "u8io_filename": "hil_unet_qual_4lvl_near_catL0opt_nhwc_u8io.onnx",
+        "io_quant_filename": "hil_unet_qual_4lvl_near_catL0opt_nhwc_u8io.io_quant.json"
+      },
+      {
+        "name": "hil_unet_qual_4lvl_d2s_catL0opt",
+        "part": "part_b_tiers",
+        "tier_target": "UNet-Quality",
+        "config": {
+          "scale_key": "720p",
+          "down_mode": "conv_s2",
+          "residual_limit": 0.25,
+          "base_mode": "catmull_rom_5tap",
+          "channel_schedule": [
+            32,
+            64,
+            96,
+            128
+          ],
+          "enc_blocks": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "dec_blocks": [
+            1,
+            1,
+            1
+          ],
+          "up_mode": "d2s",
+          "skip_mode": "concat",
+          "l0_skip_mode": "add"
+        },
+        "params": 1681147,
+        "params_k": 1681.15,
+        "gmacs": 28.201,
+        "rf_core_px": 113,
+        "rf_720p_px": 226,
+        "peak_act_mb_int8": 7.031,
+        "peak_out_act_mb_int8": 7.031,
+        "tile_8x8_pingpong_kb_int8": 257.2,
+        "fits_single_512kb_memtile": true,
+        "size_kb": 1676.29,
+        "raw_head_q999_pre_cal": 0.13567,
+        "ort_cpu_out_std": 68.02,
+        "onnx_ops": [
+          "Add",
+          "Concat",
+          "Conv",
+          "DepthToSpace",
+          "DequantizeLinear",
+          "QuantizeLinear",
+          "Relu",
+          "Transpose"
+        ],
+        "clip_count": 0,
+        "unused_initializers": 0,
+        "input_quant": {
+          "scale": 0.0078125,
+          "inv_scale": 128.0,
+          "zero_point": 128,
+          "dtype": "uint8"
+        },
+        "output_quant": {
+          "scale": 0.001953125,
+          "zero_point": 128,
+          "dtype": "uint8",
+          "vaip_neg_clip_stripped": true
+        },
+        "u8io_filename": "hil_unet_qual_4lvl_d2s_catL0opt_nhwc_u8io.onnx",
+        "io_quant_filename": "hil_unet_qual_4lvl_d2s_catL0opt_nhwc_u8io.io_quant.json"
+      }
+    ]
+  },
+  "codesign_insights_890m_xdna2": [
+    "Radeon 890M pre/composite shaders offload SpaceToDepth(2) and DepthToSpace(3) + Catmull-Rom 5-tap base at <0.4 ms GPU time, leaving XDNA 2 dedicated to bounded 2^-9 INT8 residual synthesis.",
+    "Keeping L0 (640x360) thin at 32ch with L0 concat_1x1 or add avoids the 64ch 514.5 KB 8x8 tile spill cliff, while pushing capacity to L2 (160x90) and L3 (80x45) keeps tensors inside XDNA 2's 4 MB MemTile L2 SRAM.",
+    "Channels aligned to multiples of 32 (32/64/96/128/192/256) maximize AIE2P 6x8 array vector utilization and deliver multi-hundred-K to >1M parameter budgets with 60-226px 720p receptive field inside 60Hz concurrency budgets."
+  ]
+}

@@ -1,0 +1,39 @@
+#version 450
+layout(local_size_x = 256, local_size_y = 1, local_size_z = 1) in;
+
+layout(std430, binding = 0) readonly buffer BufIn {
+    vec4 data_in[];
+};
+
+layout(std430, binding = 1) writeonly buffer BufOut {
+    vec4 data_out[];
+};
+
+layout(push_constant) uniform PushConsts {
+    uint num_elems;
+    uint iters;
+    uint seed;
+} pc;
+
+void main() {
+    uint gid = gl_GlobalInvocationID.x;
+    if (gid >= pc.num_elems) return;
+
+    uint mask = pc.num_elems - 1u;
+    vec4 v = data_in[gid];
+    vec4 k = vec4(1.000123f, 0.999877f, 1.000051f, 0.999949f);
+    vec4 b = vec4(0.00031f, -0.00027f, 0.00019f, -0.00013f);
+
+    for (uint i = 0u; i < pc.iters; ++i) {
+        v = fma(v, k, b);
+        v = fma(v, vec4(0.99991f, 1.00009f, 0.99997f, 1.00003f), vec4(-0.00011f, 0.00017f, -0.00007f, 0.00013f));
+        if ((i & 7u) == 3u) {
+            uint tap = (gid + (i * 1021u) + pc.seed) & mask;
+            v = mix(v, data_in[tap], 0.0625f);
+        }
+    }
+
+    // Keep bounded so FP32 values stay finite and non-denormal
+    v = clamp(v, vec4(-4.0f), vec4(4.0f));
+    data_out[gid] = v;
+}

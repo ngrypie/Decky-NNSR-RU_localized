@@ -1,0 +1,27 @@
+{
+  "model": "s2d_balanced_direct_900p_pureconv_xint8_u8io.onnx",
+  "gpu": "AMD Ryzen AI Z2 Extreme (RADV GFX1150)",
+  "vitisai_ep_active": true,
+  "zero_copy_mechanism": "VK_EXT_external_memory_host (posix_memalign 4KB UINT8 ring)",
+  "src_resolution": [1600, 900],
+  "dst_resolution": [1920, 1080],
+  "r_down": 5, "r_up": 6,
+  "npu_in_bytes": 4320000, "npu_out_bytes": 6220800,
+  "compile_load_sec": 2.3631,
+  "iters": 5,
+  "sync_0delay": {
+    "gpu_pre_u8_us": {"mean": 1306.5865, "p50": 1307.2839, "p95": 1358.9821, "p99": 1358.9821},
+    "xdna2_npu_ms": {"mean": 4.5677, "p50": 4.5212, "p95": 4.7505, "p99": 4.7505},
+    "gpu_comp_u8_d2s_us": {"mean": 621.3325, "p50": 622.3024, "p95": 635.6878, "p99": 635.6878},
+    "gpu_total_ms_p50": 1.9296,
+    "e2e_ms": {"mean": 10.4975, "p50": 7.2524, "p95": 23.6807, "p99": 23.6807},
+    "sustained_fps": 95.2606
+  },
+  "async_3slot": {
+    "gpu_combined_us": {"mean": 2550.2655, "p50": 2573.6500, "p95": 2612.3435, "p99": 2612.3435},
+    "gpu_budget_pct_at_60fps": 15.4419,
+    "xdna2_npu_ms": {"mean": 4.8644, "p50": 4.9342, "p95": 5.0037, "p99": 5.0037},
+    "frame_ms": {"mean": 4.9089, "p50": 4.9843, "p95": 5.0597, "p99": 5.0597},
+    "sustained_fps": 203.7101
+  }
+}
