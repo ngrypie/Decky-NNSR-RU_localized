@@ -155,7 +155,7 @@ const Content: FC = () => {
       : {
           badge: "🟡 Обход с нулевым потреблением (0% NPU)",
           color: "#f5c542",
-          detail: `${tel.app_res} → ${tel.out_res} • ${(tel.fps ?? 0).toFixed(1)} FPS • сквозной проход без NPU`,
+          detail: `${tel.app_res} → ${tel.out_res} • ${(tel.fps ?? 0).toFixed(1)} FPS • прямой проход без NPU`,
         }
     : {
         badge: st.daemon_running
@@ -215,7 +215,7 @@ const Content: FC = () => {
         </PanelSection>
       )}
 
-      <PanelSection title="Живой статус">
+      <PanelSection title="Статус в реальном времени">
         <PanelSectionRow>
           <div
             style={{
@@ -278,7 +278,7 @@ const Content: FC = () => {
         <PanelSectionRow>
           <ToggleField
             label="Глобальный режим без аргументов запуска (Steam и Faugus)"
-            description="Не нужно прописывать %command%! Все 720p-игры масштабируются автоматически; интерфейс Steam и фоновые процессы исключаются"
+            description="Не нужно прописывать %command%! Все 720p-игры автоматически получают супер-разрешение; интерфейс Steam и фоновые процессы исключаются"
             checked={st.global_inject}
             onChange={(val: boolean) => {
               setGlobalInject(val).then(setSt).catch(console.error);
@@ -381,7 +381,7 @@ const Content: FC = () => {
             description="Нулевая дополнительная задержка кадров + маска движения по размытой яркости (только для соревновательных FPS)"
             onClick={() => setPacingMode("zero_lag", activeAppId).then(setSt).catch(console.error)}
           >
-            {st.pacing_mode === "zero_lag" ? "● Маска движения без задержки (киберспорт)" : "Маска движения без задержки (киберспорт)"}
+            {st.pacing_mode === "zero_lag" ? "● Маска движения без задержки (соревновательный FPS)" : "Маска движения без задержки (соревновательный FPS)"}
           </ButtonItem>
         </PanelSectionRow>
       </PanelSection>
@@ -389,7 +389,7 @@ const Content: FC = () => {
       <PanelSection title="Отладка и захват кадров">
         <PanelSectionRow>
           <ToggleField
-            label="Включить отладочный захват кадров и телеметрию"
+            label="Включить отладочный захват кадров и телеметрию времени кадров"
             description="Позволяет прямо в игре одним нажатием сохранять для сравнения оригинал 720p и супер-разрешение 1080p, а также смотреть P99-джиттер"
             checked={st.debug_mode}
             onChange={(val: boolean) => {
@@ -450,7 +450,7 @@ const Content: FC = () => {
         <PanelSectionRow>
           <ButtonItem
             layout="below"
-            description={resetMsg || `Сбросить глобальные параметры и удалить все индивидуальные настройки (сохранено для ${st.per_game_count ?? 0} игр)`}
+            description={resetMsg || `Сбросить глобальные параметры и удалить все индивидуальные настройки (настроено игр: ${st.per_game_count ?? 0})`}
             onClick={() => {
               const { appId, appName } = readGamingModeRunningApp();
               resetPluginDefaults(appId, appName)
@@ -482,7 +482,7 @@ const Content: FC = () => {
         </PanelSectionRow>
         <PanelSectionRow>
           <div style={{ fontSize: "11px", opacity: 0.65, wordBreak: "break-all" }}>
-            Глобальный режим без аргументов запуска включён; если выключите его, можно использовать ручной аргумент: <code>{st.launch_option}</code>
+            Глобальный режим без аргументов запуска включён; если выключите его, можно использовать ручной аргумент запуска: <code>{st.launch_option}</code>
           </div>
         </PanelSectionRow>
       </PanelSection>
