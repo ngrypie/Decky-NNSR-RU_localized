@@ -48,6 +48,8 @@ PREBUILT_SO="${REPO_DST}/prebuilt/linux-x86_64/libVkLayer_linux_autosr.so"
 if [ -s "${PREBUILT_SO}" ]; then
   cp -f "${PREBUILT_SO}" "${BASE_DIR}/vulkan_layer/libVkLayer_linux_autosr.so"
   chmod 755 "${BASE_DIR}/vulkan_layer/libVkLayer_linux_autosr.so"
+  # Drop stale warning file that may hold text written by a previous layer version
+  rm -f "${BASE_DIR}/run/last_warning.txt"
 else
   echo "[ERROR] Missing ${PREBUILT_SO}" >&2
   exit 1
