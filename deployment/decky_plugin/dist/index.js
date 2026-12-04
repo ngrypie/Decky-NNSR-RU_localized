@@ -138,42 +138,42 @@ const Content = () => {
     }, []);
     if (!st) {
         return (window.SP_REACT.createElement(DFL.PanelSection, { title: "Linux Auto SR (720p \u2192 1080p)" },
-            window.SP_REACT.createElement(DFL.PanelSectionRow, null, "\u6B63\u5728\u8BFB\u53D6 XDNA 2 NPU \u72B6\u6001...")));
+            window.SP_REACT.createElement(DFL.PanelSectionRow, null, "\u0427\u0442\u0435\u043D\u0438\u0435 \u0441\u0442\u0430\u0442\u0443\u0441\u0430 XDNA 2 NPU...")));
     }
     const curApp = st.current_app;
     const activeAppId = curApp && curApp.use_per_game ? curApp.app_id : "";
     const isQualityActive = st.profile !== "perf";
     const scopeTag = activeAppId
-        ? `当前作用范围：本游戏专属 (${curApp?.app_name || activeAppId})`
-        : "当前作用范围：全局默认配置";
+        ? `Область действия: только эта игра (${curApp?.app_name || activeAppId})`
+        : "Область действия: глобальные настройки по умолчанию";
     const tel = st.telemetry;
     const statusPill = tel && tel.active && !tel.stale
         ? tel.upscaling_enabled
             ? {
-                badge: "🟢 超分运行中 (ACTIVE)",
+                badge: "🟢 Супер-разрешение активно (ACTIVE)",
                 color: "#2ee59d",
                 detail: `${tel.app_res} → ${tel.out_res} • ${(tel.fps ?? 0).toFixed(1)} FPS • NPU ${(tel.last_npu_ms ?? 0).toFixed(1)} ms (${tel.mem_mode ?? "DMA-BUF"})`,
             }
             : {
-                badge: "🟡 零功耗旁路 (0% NPU)",
+                badge: "🟡 Обход с нулевым потреблением (0% NPU)",
                 color: "#f5c542",
-                detail: `${tel.app_res} → ${tel.out_res} • ${(tel.fps ?? 0).toFixed(1)} FPS • 真零 NPU 直通`,
+                detail: `${tel.app_res} → ${tel.out_res} • ${(tel.fps ?? 0).toFixed(1)} FPS • сквозной проход без NPU`,
             }
         : {
             badge: st.daemon_running
-                ? (st.global_inject ? "⚪ 待机就绪 (免启动项已开启)" : "⚪ 待机就绪 (仅手动启动项)")
-                : "⚪ 已关闭 (0% NPU)",
+                ? (st.global_inject ? "⚪ Готов к работе (без аргументов запуска)" : "⚪ Готов к работе (только с аргументом запуска)")
+                : "⚪ Выключено (0% NPU)",
             color: "#a0a8b8",
             detail: st.daemon_running
-                ? "游戏内分辨率设为 1280×720（窗口或独占全屏，支持 8-bit & UE5 10-bit SDR）自动接管"
-                : "NPU 守护进程未运行（0% NPU 负载）",
+                ? "Автоматический захват игры при разрешении 1280×720 в окне или эксклюзивном полноэкранном режиме (8-bit и UE5 10-bit SDR)"
+                : "Демон NPU не запущен (нагрузка на NPU 0%)",
         };
     const refreshState = () => {
         const { appId, appName } = readGamingModeRunningApp();
         return getState(appId, appName).then(setSt);
     };
     return (window.SP_REACT.createElement(window.SP_REACT.Fragment, null,
-        (st.lsfg_conflict?.has_conflict || lsfgMsg) && (window.SP_REACT.createElement(DFL.PanelSection, { title: "\u26A0\uFE0F LSFG-VK Gamescope WSI \u517C\u5BB9\u6027" },
+        (st.lsfg_conflict?.has_conflict || lsfgMsg) && (window.SP_REACT.createElement(DFL.PanelSection, { title: "\u26A0\uFE0F \u0421\u043E\u0432\u043C\u0435\u0441\u0442\u0438\u043C\u043E\u0441\u0442\u044C LSFG-VK Gamescope WSI" },
             window.SP_REACT.createElement(DFL.PanelSectionRow, null,
                 window.SP_REACT.createElement("div", { style: {
                         width: "100%",
@@ -188,15 +188,15 @@ const Content = () => {
                         color: st.lsfg_conflict?.has_conflict ? "#ffd6a5" : "#c7f9e5",
                     } }, lsfgMsg || st.lsfg_conflict?.message)),
             st.lsfg_conflict?.has_conflict && (window.SP_REACT.createElement(DFL.PanelSectionRow, null,
-                window.SP_REACT.createElement(DFL.ButtonItem, { layout: "below", description: "\u540C\u6B65\u4FEE\u6539 workarounds.json \u4E0E ~/.lsfg\uFF08\u91CD\u542F\u4E0D\u518D\u53CD\u5F39\uFF0C\u968F\u65F6\u53EF\u6062\u590D\uFF09", onClick: () => {
+                window.SP_REACT.createElement(DFL.ButtonItem, { layout: "below", description: "\u0421\u0438\u043D\u0445\u0440\u043E\u043D\u043D\u043E \u043C\u0435\u043D\u044F\u0435\u0442 workarounds.json \u0438 ~/.lsfg (\u043D\u0435 \u0441\u043B\u0435\u0442\u0430\u0435\u0442 \u043F\u043E\u0441\u043B\u0435 \u043F\u0435\u0440\u0435\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0438; \u0432\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435 \u0432 \u043B\u044E\u0431\u043E\u0439 \u043C\u043E\u043C\u0435\u043D\u0442)", onClick: () => {
                         fixLsfgGamescopeWsi()
                             .then((res) => {
                             setLsfgMsg(res.message);
                             return refreshState();
                         })
                             .catch(console.error);
-                    } }, "\u4E00\u952E\u89E3\u9664 LSFG \u7684 Gamescope WSI \u9650\u5236"))))),
-        window.SP_REACT.createElement(DFL.PanelSection, { title: "\u5B9E\u65F6\u72B6\u6001 (Live Status)" },
+                    } }, "\u0421\u043D\u044F\u0442\u044C \u043E\u0433\u0440\u0430\u043D\u0438\u0447\u0435\u043D\u0438\u0435 Gamescope WSI \u0434\u043B\u044F LSFG \u043E\u0434\u043D\u0438\u043C \u043D\u0430\u0436\u0430\u0442\u0438\u0435\u043C"))))),
+        window.SP_REACT.createElement(DFL.PanelSection, { title: "\u0416\u0438\u0432\u043E\u0439 \u0441\u0442\u0430\u0442\u0443\u0441" },
             window.SP_REACT.createElement(DFL.PanelSectionRow, null,
                 window.SP_REACT.createElement("div", { style: {
                         width: "100%",
@@ -207,72 +207,72 @@ const Content = () => {
                     } },
                     window.SP_REACT.createElement("div", { style: { fontWeight: 700, fontSize: "13px", color: statusPill.color } }, statusPill.badge),
                     window.SP_REACT.createElement("div", { style: { fontSize: "11px", opacity: 0.85, marginTop: "2px" } }, statusPill.detail)))),
-        curApp && curApp.app_id && (window.SP_REACT.createElement(DFL.PanelSection, { title: "\u6309\u6E38\u620F\u72EC\u7ACB\u914D\u7F6E (Gaming Mode Per-Game)" },
+        curApp && curApp.app_id && (window.SP_REACT.createElement(DFL.PanelSection, { title: "\u0418\u043D\u0434\u0438\u0432\u0438\u0434\u0443\u0430\u043B\u044C\u043D\u044B\u0435 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438 \u0434\u043B\u044F \u043A\u0430\u0436\u0434\u043E\u0439 \u0438\u0433\u0440\u044B" },
             window.SP_REACT.createElement(DFL.PanelSectionRow, null,
-                window.SP_REACT.createElement(DFL.ToggleField, { label: `使用按游戏独立配置`, description: `${curApp.app_name || `AppID ${curApp.app_id}`} • ${curApp.use_per_game ? "已启用本游戏专属参数" : "当前跟随全局默认"}`, checked: curApp.use_per_game, onChange: (val) => {
+                window.SP_REACT.createElement(DFL.ToggleField, { label: `Использовать индивидуальные настройки для этой игры`, description: `${curApp.app_name || `AppID ${curApp.app_id}`} • ${curApp.use_per_game ? "включены отдельные параметры для этой игры" : "используются глобальные настройки"}`, checked: curApp.use_per_game, onChange: (val) => {
                         setUsePerGame(curApp.app_id, curApp.app_name, val)
                             .then(setSt)
                             .catch(console.error);
                     } })))),
-        window.SP_REACT.createElement(DFL.PanelSection, { title: "XDNA 2 NPU \u8D85\u5206 (720p \u2192 1080p)" },
+        window.SP_REACT.createElement(DFL.PanelSection, { title: "\u0421\u0443\u043F\u0435\u0440-\u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043D\u0438\u0435 XDNA 2 NPU (720p \u2192 1080p)" },
             window.SP_REACT.createElement(DFL.PanelSectionRow, null,
                 window.SP_REACT.createElement("div", { style: { fontSize: "11px", opacity: 0.78, color: activeAppId ? "#74c0fc" : "#b8c0cc" } }, scopeTag)),
             window.SP_REACT.createElement(DFL.PanelSectionRow, null,
-                window.SP_REACT.createElement(DFL.ToggleField, { label: "\u5F00\u542F Auto SR \u8D85\u5206 (XDNA 2 NPU)", description: st.enabled
-                        ? `当前模型: ${st.active_model}`
-                        : "已切入真零 NPU 旁路（0% NPU 占用，随时秒开恢复）", checked: st.enabled, onChange: (val) => {
+                window.SP_REACT.createElement(DFL.ToggleField, { label: "\u0412\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u0441\u0443\u043F\u0435\u0440-\u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043D\u0438\u0435 Auto SR (XDNA 2 NPU)", description: st.enabled
+                        ? `Текущая модель: ${st.active_model}`
+                        : "Включён обход NPU с нулевым потреблением (0% загрузки; можно вернуть в любой момент)", checked: st.enabled, onChange: (val) => {
                         setEnabled(val, activeAppId).then(setSt).catch(console.error);
                     } })),
             window.SP_REACT.createElement(DFL.PanelSectionRow, null,
-                window.SP_REACT.createElement(DFL.ToggleField, { label: "\u514D\u542F\u52A8\u9879\u5168\u5C40\u751F\u6548 (Steam & Faugus)", description: "\u65E0\u9700\u586B\u4EFB\u4F55 %command%\uFF01\u6240\u6709 720p \u6E38\u620F\u81EA\u52A8\u8D85\u5206\uFF0C\u81EA\u52A8\u6392\u9664 Steam \u754C\u9762\u4E0E\u540E\u53F0\u8FDB\u7A0B", checked: st.global_inject, onChange: (val) => {
+                window.SP_REACT.createElement(DFL.ToggleField, { label: "\u0413\u043B\u043E\u0431\u0430\u043B\u044C\u043D\u044B\u0439 \u0440\u0435\u0436\u0438\u043C \u0431\u0435\u0437 \u0430\u0440\u0433\u0443\u043C\u0435\u043D\u0442\u043E\u0432 \u0437\u0430\u043F\u0443\u0441\u043A\u0430 (Steam \u0438 Faugus)", description: "\u041D\u0435 \u043D\u0443\u0436\u043D\u043E \u043F\u0440\u043E\u043F\u0438\u0441\u044B\u0432\u0430\u0442\u044C %command%! \u0412\u0441\u0435 720p-\u0438\u0433\u0440\u044B \u043C\u0430\u0441\u0448\u0442\u0430\u0431\u0438\u0440\u0443\u044E\u0442\u0441\u044F \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438; \u0438\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441 Steam \u0438 \u0444\u043E\u043D\u043E\u0432\u044B\u0435 \u043F\u0440\u043E\u0446\u0435\u0441\u0441\u044B \u0438\u0441\u043A\u043B\u044E\u0447\u0430\u044E\u0442\u0441\u044F", checked: st.global_inject, onChange: (val) => {
                         setGlobalInject(val).then(setSt).catch(console.error);
                     } })),
             window.SP_REACT.createElement(DFL.PanelSectionRow, null,
-                window.SP_REACT.createElement(DFL.ToggleField, { label: "\u5DE6\u4E0A\u89D2\u6027\u80FD\u60AC\u6D6E\u7A97 (OSD)", description: "\u5728\u753B\u9762\u5DE6\u4E0A\u89D2\u663E\u793A ACTIVE/BYPASS \u72B6\u6001\u3001\u5E27\u7387\u4E0E NPU \u8017\u65F6", checked: st.show_overlay, onChange: (val) => {
+                window.SP_REACT.createElement(DFL.ToggleField, { label: "\u041E\u0432\u0435\u0440\u043B\u0435\u0439 \u043F\u0440\u043E\u0438\u0437\u0432\u043E\u0434\u0438\u0442\u0435\u043B\u044C\u043D\u043E\u0441\u0442\u0438 \u0432 \u043B\u0435\u0432\u043E\u043C \u0432\u0435\u0440\u0445\u043D\u0435\u043C \u0443\u0433\u043B\u0443 (OSD)", description: "\u041F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442 \u0432 \u043B\u0435\u0432\u043E\u043C \u0432\u0435\u0440\u0445\u043D\u0435\u043C \u0443\u0433\u043B\u0443 \u0441\u0442\u0430\u0442\u0443\u0441 ACTIVE/BYPASS, \u0447\u0430\u0441\u0442\u043E\u0442\u0443 \u043A\u0430\u0434\u0440\u043E\u0432 \u0438 \u0432\u0440\u0435\u043C\u044F \u0440\u0430\u0431\u043E\u0442\u044B NPU", checked: st.show_overlay, onChange: (val) => {
                         setShowOverlay(val, activeAppId).then(setSt).catch(console.error);
                     } })),
             window.SP_REACT.createElement(DFL.PanelSectionRow, null,
-                window.SP_REACT.createElement(DFL.SliderField, { label: "AI \u7EC6\u8282\u91CD\u5EFA\u5F3A\u5EA6 (Neural Detail)", description: "XDNA 2 \u795E\u7ECF\u6B8B\u5DEE\u5F3A\u5EA6\uFF080.0 = \u7EAF Catmull-Rom\uFF0C1.0 = \u6807\u51C6\u9ED8\u8BA4\uFF09", value: st.res_gain, min: 0.0, max: 1.5, step: 0.05, showValue: true, onChange: (val) => {
+                window.SP_REACT.createElement(DFL.SliderField, { label: "\u0418\u043D\u0442\u0435\u043D\u0441\u0438\u0432\u043D\u043E\u0441\u0442\u044C AI-\u0434\u0435\u0442\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u0438 (Neural Detail)", description: "\u0418\u043D\u0442\u0435\u043D\u0441\u0438\u0432\u043D\u043E\u0441\u0442\u044C \u043D\u0435\u0439\u0440\u043E\u0441\u0435\u0442\u0435\u0432\u043E\u0433\u043E \u043E\u0441\u0442\u0430\u0442\u043A\u0430 XDNA 2 (0.0 = \u0447\u0438\u0441\u0442\u044B\u0439 Catmull-Rom, 1.0 = \u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442 \u043F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E)", value: st.res_gain, min: 0.0, max: 1.5, step: 0.05, showValue: true, onChange: (val) => {
                         setSt({ ...st, res_gain: val });
                         setResGain(val, activeAppId).then(setSt).catch(console.error);
                     } })),
             window.SP_REACT.createElement(DFL.PanelSectionRow, null,
-                window.SP_REACT.createElement(DFL.SliderField, { label: "\u6297\u632F\u94C3\u9510\u5316 (CAS Sharpness)", description: "\u9ED8\u8BA4 0.00\uFF08\u7EAF\u51C0 AI / \u7701 GPU\uFF09\uFF1BTAA \u504F\u7CCA 3A \u6E38\u620F\u5EFA\u8BAE\u8C03\u81F3 0.15", value: st.sharpness, min: 0.0, max: 1.0, step: 0.05, showValue: true, onChange: (val) => {
+                window.SP_REACT.createElement(DFL.SliderField, { label: "\u0420\u0435\u0437\u043A\u043E\u0441\u0442\u044C \u043F\u0440\u043E\u0442\u0438\u0432 \u0437\u0432\u043E\u043D\u0430 (CAS Sharpness)", description: "\u041F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E 0.00 (\u0447\u0438\u0441\u0442\u044B\u0439 AI / \u044D\u043A\u043E\u043D\u043E\u043C\u0438\u044F GPU); \u0434\u043B\u044F AAA-\u0438\u0433\u0440 \u0441 \u043C\u044B\u043B\u044C\u043D\u043E\u0439 \u043A\u0430\u0440\u0442\u0438\u043D\u043A\u043E\u0439 \u0438\u0437-\u0437\u0430 TAA \u0440\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0443\u0435\u0442\u0441\u044F 0.15", value: st.sharpness, min: 0.0, max: 1.0, step: 0.05, showValue: true, onChange: (val) => {
                         setSt({ ...st, sharpness: val });
                         setSharpness(val, activeAppId).then(setSt).catch(console.error);
                     } }))),
-        window.SP_REACT.createElement(DFL.PanelSection, { title: "NPU \u6A21\u578B\u65B9\u6848 (M4 2^-9 \u7CBE\u51C6\u526A\u679D \u2022 \u652F\u6301\u5C40\u5185\u70ED\u5207\u6362)" },
+        window.SP_REACT.createElement(DFL.PanelSection, { title: "\u041F\u0440\u043E\u0444\u0438\u043B\u0438 \u043C\u043E\u0434\u0435\u043B\u0435\u0439 NPU (M4, \u0442\u043E\u0447\u043D\u043E\u0435 \u0443\u0441\u0435\u0447\u0435\u043D\u0438\u0435 2^-9 \u2022 \u043F\u0435\u0440\u0435\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435 \u043D\u0430 \u043B\u0435\u0442\u0443)" },
             window.SP_REACT.createElement(DFL.PanelSectionRow, null,
-                window.SP_REACT.createElement(DFL.ButtonItem, { layout: "below", description: "s2d_c64b2_m4 (96K C64B2 \u2022 2^-9 \u6B8B\u5DEE) \u2022 9.56ms F8 / 57.4% \u8D1F\u8F7D / 36.50 dB \u753B\u8D28\u6700\u4F18 (\u7A33 60FPS)", onClick: () => setProfile("quality", activeAppId).then(setSt).catch(console.error) }, isQualityActive ? "● Quality: s2d_c64b2_m4 — 当前启用" : "Quality: s2d_c64b2_m4 (默认旗舰 60FPS)")),
+                window.SP_REACT.createElement(DFL.ButtonItem, { layout: "below", description: "s2d_c64b2_m4 (96K C64B2 \u2022 \u043E\u0441\u0442\u0430\u0442\u043E\u043A 2^-9) \u2022 9.56ms F8 / \u043D\u0430\u0433\u0440\u0443\u0437\u043A\u0430 57.4% / 36.50 dB \u2014 \u043B\u0443\u0447\u0448\u0435\u0435 \u043A\u0430\u0447\u0435\u0441\u0442\u0432\u043E (\u0441\u0442\u0430\u0431\u0438\u043B\u044C\u043D\u044B\u0435 60FPS)", onClick: () => setProfile("quality", activeAppId).then(setSt).catch(console.error) }, isQualityActive ? "● Quality: s2d_c64b2_m4 — активна" : "Quality: s2d_c64b2_m4 (флагман по умолчанию, 60FPS)")),
             window.SP_REACT.createElement(DFL.PanelSectionRow, null,
-                window.SP_REACT.createElement(DFL.ButtonItem, { layout: "below", description: "s2d_c64b1_m4 (59K C64B1 \u2022 64.8MB \u6700\u4F4E\u5E26\u5BBD) \u2022 8.35ms F8 / 50.1% \u8D1F\u8F7D / 120Hz \u9AD8\u5237 & 25W \u7701\u7535", onClick: () => setProfile("perf", activeAppId).then(setSt).catch(console.error) }, st.profile === "perf" ? "● Perf: s2d_c64b1_m4 — 当前启用" : "Perf: s2d_c64b1_m4 (8.35ms F8 / 120Hz)")),
+                window.SP_REACT.createElement(DFL.ButtonItem, { layout: "below", description: "s2d_c64b1_m4 (59K C64B1 \u2022 \u043C\u0438\u043D\u0438\u043C\u0430\u043B\u044C\u043D\u0430\u044F \u043F\u0440\u043E\u043F\u0443\u0441\u043A\u043D\u0430\u044F \u0441\u043F\u043E\u0441\u043E\u0431\u043D\u043E\u0441\u0442\u044C 64.8MB) \u2022 8.35ms F8 / \u043D\u0430\u0433\u0440\u0443\u0437\u043A\u0430 50.1% / 120Hz \u0438 25W-\u044D\u043D\u0435\u0440\u0433\u043E\u0441\u0431\u0435\u0440\u0435\u0436\u0435\u043D\u0438\u0435", onClick: () => setProfile("perf", activeAppId).then(setSt).catch(console.error) }, st.profile === "perf" ? "● Perf: s2d_c64b1_m4 — активна" : "Perf: s2d_c64b1_m4 (8.35ms F8 / 120Hz)")),
             window.SP_REACT.createElement(DFL.PanelSectionRow, null,
                 window.SP_REACT.createElement("div", { style: { fontSize: "11px", opacity: 0.75 } },
-                    "\u529F\u8017\u7B56\u7565: ",
+                    "\u041F\u043E\u043B\u0438\u0442\u0438\u043A\u0430 \u044D\u043D\u0435\u0440\u0433\u043E\u043F\u043E\u0442\u0440\u0435\u0431\u043B\u0435\u043D\u0438\u044F: ",
                     st.npu_power_policy))),
-        window.SP_REACT.createElement(DFL.PanelSection, { title: "\u5F02\u6B65\u5E27\u5BF9\u9F50\u6A21\u5F0F (Async Pacing)" },
+        window.SP_REACT.createElement(DFL.PanelSection, { title: "\u0410\u0441\u0438\u043D\u0445\u0440\u043E\u043D\u043D\u043E\u0435 \u0432\u044B\u0440\u0430\u0432\u043D\u0438\u0432\u0430\u043D\u0438\u0435 \u043A\u0430\u0434\u0440\u043E\u0432" },
             window.SP_REACT.createElement(DFL.PanelSectionRow, null,
-                window.SP_REACT.createElement(DFL.ButtonItem, { layout: "below", description: "\u65B0\u69FD\u4F4D\u5230\u8FBE\u65F6\u8D70 1 \u5E27\u4E25\u683C\u5BF9\u9F50\uFF1B\u590D\u7528\u69FD\u4F4D\u5F53\u5E27\u7ACB\u5373\u5207 u_cur_lr \u8FD0\u52A8\u63A9\u7801\u6B8B\u5DEE\u5BF9\u9F50\uFF0C\u6D88\u9664 [1,1,2] \u5361\u987F\uFF08\u9ED8\u8BA4\u63A8\u8350\uFF09", onClick: () => setPacingMode("auto", activeAppId).then(setSt).catch(console.error) }, st.pacing_mode === "auto" ? "● Auto 智能双模 (推荐)" : "Auto 智能双模")),
+                window.SP_REACT.createElement(DFL.ButtonItem, { layout: "below", description: "\u0414\u043B\u044F \u043D\u043E\u0432\u044B\u0445 \u0441\u043B\u043E\u0442\u043E\u0432 \u2014 \u0441\u0442\u0440\u043E\u0433\u043E\u0435 \u0432\u044B\u0440\u0430\u0432\u043D\u0438\u0432\u0430\u043D\u0438\u0435 \u0437\u0430 1 \u043A\u0430\u0434\u0440; \u0434\u043B\u044F \u043F\u0435\u0440\u0435\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0435\u043C\u044B\u0445 \u2014 \u043C\u0433\u043D\u043E\u0432\u0435\u043D\u043D\u044B\u0439 \u043F\u0435\u0440\u0435\u0445\u043E\u0434 \u043D\u0430 u_cur_lr \u0441 \u043E\u0441\u0442\u0430\u0442\u043E\u0447\u043D\u044B\u043C \u0432\u044B\u0440\u0430\u0432\u043D\u0438\u0432\u0430\u043D\u0438\u0435\u043C \u043F\u043E \u043C\u0430\u0441\u043A\u0435 \u0434\u0432\u0438\u0436\u0435\u043D\u0438\u044F, \u0443\u0441\u0442\u0440\u0430\u043D\u044F\u0435\u0442 \u0440\u044B\u0432\u043A\u0438 [1,1,2] (\u0440\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0443\u0435\u0442\u0441\u044F \u043F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E)", onClick: () => setPacingMode("auto", activeAppId).then(setSt).catch(console.error) }, st.pacing_mode === "auto" ? "● Auto: адаптивный режим (рекомендуется)" : "Auto: адаптивный режим")),
             window.SP_REACT.createElement(DFL.PanelSectionRow, null,
-                window.SP_REACT.createElement(DFL.ButtonItem, { layout: "below", description: "\u65B0\u69FD\u4F4D\u4E25\u683C 1 \u5E27\u540C\u6E90\u5BF9\u9F50\uFF0C\u590D\u7528\u69FD\u4F4D\u5F53\u5E27\u5373\u65F6\u5207\u6362\u6700\u65B0 u_cur_lr + \u8FD0\u52A8\u63A9\u7801\u5BF9\u9F50\uFF08\u753B\u8D28\u4F18\u5148\u4E14\u65E0\u5361\u987F\uFF09", onClick: () => setPacingMode("coherent_1f", activeAppId).then(setSt).catch(console.error) }, st.pacing_mode === "coherent_1f" ? "● 1帧严格对齐 (画质优先)" : "1帧严格对齐 (画质优先)")),
+                window.SP_REACT.createElement(DFL.ButtonItem, { layout: "below", description: "\u041D\u043E\u0432\u044B\u0435 \u0441\u043B\u043E\u0442\u044B \u2014 \u0441\u0442\u0440\u043E\u0433\u043E\u0435 \u0432\u044B\u0440\u0430\u0432\u043D\u0438\u0432\u0430\u043D\u0438\u0435 \u0437\u0430 1 \u043A\u0430\u0434\u0440 \u0438\u0437 \u043E\u0434\u043D\u043E\u0433\u043E \u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u0430; \u043F\u0435\u0440\u0435\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0435\u043C\u044B\u0435 \u2014 \u043C\u0433\u043D\u043E\u0432\u0435\u043D\u043D\u043E\u0435 \u043F\u0435\u0440\u0435\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435 \u043D\u0430 \u0441\u0432\u0435\u0436\u0438\u0439 u_cur_lr + \u0432\u044B\u0440\u0430\u0432\u043D\u0438\u0432\u0430\u043D\u0438\u0435 \u043F\u043E \u043C\u0430\u0441\u043A\u0435 \u0434\u0432\u0438\u0436\u0435\u043D\u0438\u044F (\u043F\u0440\u0438\u043E\u0440\u0438\u0442\u0435\u0442 \u043A\u0430\u0447\u0435\u0441\u0442\u0432\u0430, \u0431\u0435\u0437 \u0440\u044B\u0432\u043A\u043E\u0432)", onClick: () => setPacingMode("coherent_1f", activeAppId).then(setSt).catch(console.error) }, st.pacing_mode === "coherent_1f" ? "● Строгое выравнивание за 1 кадр (качество)" : "Строгое выравнивание за 1 кадр (качество)")),
             window.SP_REACT.createElement(DFL.PanelSectionRow, null,
-                window.SP_REACT.createElement(DFL.ButtonItem, { layout: "below", description: "\u96F6\u989D\u5916\u5E27\u5EF6\u8FDF + \u6A21\u7CCA\u4EAE\u5EA6\u8FD0\u52A8\u63A9\u7801\uFF08\u7ADE\u6280 FPS \u4E13\u7528\uFF09", onClick: () => setPacingMode("zero_lag", activeAppId).then(setSt).catch(console.error) }, st.pacing_mode === "zero_lag" ? "● 零延迟运动掩码 (竞技)" : "零延迟运动掩码 (竞技)"))),
-        window.SP_REACT.createElement(DFL.PanelSection, { title: "\u8C03\u8BD5\u4E0E\u6293\u56FE (Debug Mode)" },
+                window.SP_REACT.createElement(DFL.ButtonItem, { layout: "below", description: "\u041D\u0443\u043B\u0435\u0432\u0430\u044F \u0434\u043E\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u0430\u044F \u0437\u0430\u0434\u0435\u0440\u0436\u043A\u0430 \u043A\u0430\u0434\u0440\u043E\u0432 + \u043C\u0430\u0441\u043A\u0430 \u0434\u0432\u0438\u0436\u0435\u043D\u0438\u044F \u043F\u043E \u0440\u0430\u0437\u043C\u044B\u0442\u043E\u0439 \u044F\u0440\u043A\u043E\u0441\u0442\u0438 (\u0442\u043E\u043B\u044C\u043A\u043E \u0434\u043B\u044F \u0441\u043E\u0440\u0435\u0432\u043D\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u043D\u044B\u0445 FPS)", onClick: () => setPacingMode("zero_lag", activeAppId).then(setSt).catch(console.error) }, st.pacing_mode === "zero_lag" ? "● Маска движения без задержки (киберспорт)" : "Маска движения без задержки (киберспорт)"))),
+        window.SP_REACT.createElement(DFL.PanelSection, { title: "\u041E\u0442\u043B\u0430\u0434\u043A\u0430 \u0438 \u0437\u0430\u0445\u0432\u0430\u0442 \u043A\u0430\u0434\u0440\u043E\u0432" },
             window.SP_REACT.createElement(DFL.PanelSectionRow, null,
-                window.SP_REACT.createElement(DFL.ToggleField, { label: "\u5F00\u542F\u8C03\u8BD5\u6293\u56FE\u4E0E\u5E27\u65F6\u95F4\u9065\u6D4B", description: "\u652F\u6301\u5C40\u5185\u4E00\u952E\u6293\u62CD 720p \u539F\u56FE + 1080p \u8D85\u5206\u56FE\u5BF9\u6BD4\u5E76\u67E5\u770B P99 \u6296\u52A8", checked: st.debug_mode, onChange: (val) => {
+                window.SP_REACT.createElement(DFL.ToggleField, { label: "\u0412\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u043E\u0442\u043B\u0430\u0434\u043E\u0447\u043D\u044B\u0439 \u0437\u0430\u0445\u0432\u0430\u0442 \u043A\u0430\u0434\u0440\u043E\u0432 \u0438 \u0442\u0435\u043B\u0435\u043C\u0435\u0442\u0440\u0438\u044E", description: "\u041F\u043E\u0437\u0432\u043E\u043B\u044F\u0435\u0442 \u043F\u0440\u044F\u043C\u043E \u0432 \u0438\u0433\u0440\u0435 \u043E\u0434\u043D\u0438\u043C \u043D\u0430\u0436\u0430\u0442\u0438\u0435\u043C \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u0442\u044C \u0434\u043B\u044F \u0441\u0440\u0430\u0432\u043D\u0435\u043D\u0438\u044F \u043E\u0440\u0438\u0433\u0438\u043D\u0430\u043B 720p \u0438 \u0441\u0443\u043F\u0435\u0440-\u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043D\u0438\u0435 1080p, \u0430 \u0442\u0430\u043A\u0436\u0435 \u0441\u043C\u043E\u0442\u0440\u0435\u0442\u044C P99-\u0434\u0436\u0438\u0442\u0442\u0435\u0440", checked: st.debug_mode, onChange: (val) => {
                         setDebugMode(val).then(setSt).catch(console.error);
                     } })),
             st.debug_mode && (window.SP_REACT.createElement(window.SP_REACT.Fragment, null,
                 window.SP_REACT.createElement(DFL.PanelSectionRow, null,
                     window.SP_REACT.createElement(DFL.ButtonItem, { layout: "below", description: captureMsg ||
-                            `已保存帧对: ${st.capture_count} • 目录: ${st.capture_dir}`, onClick: () => {
+                            `Сохранённых пар кадров: ${st.capture_count} • Папка: ${st.capture_dir}`, onClick: () => {
                             triggerFrameCapture()
                                 .then((res) => {
                                 setCaptureMsg(res.message);
                                 return refreshState();
                             })
                                 .catch(console.error);
-                        } }, "\u6293\u62CD\u5F53\u524D 720p + 1080p \u5BF9\u6BD4\u5E27\u5BF9")),
+                        } }, "\u0421\u043D\u044F\u0442\u044C \u0441\u0440\u0430\u0432\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u0443\u044E \u043F\u0430\u0440\u0443 \u043A\u0430\u0434\u0440\u043E\u0432 720p + 1080p")),
                 window.SP_REACT.createElement(DFL.PanelSectionRow, null,
                     window.SP_REACT.createElement("div", { style: { fontSize: "11px", opacity: 0.8, fontFamily: "monospace", wordBreak: "break-all" } },
                         "frame=",
@@ -285,36 +285,36 @@ const Content = () => {
                         (tel.p99_jitter_ms ?? 0).toFixed(1),
                         "ms) ",
                         tel.mem_mode ?? "STANDBY"))))),
-        window.SP_REACT.createElement(DFL.PanelSection, { title: "\u6062\u590D\u4E0E\u91CD\u7F6E (Restore & Reset)" },
+        window.SP_REACT.createElement(DFL.PanelSection, { title: "\u0412\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435 \u0438 \u0441\u0431\u0440\u043E\u0441" },
             (st.lsfg_present || st.lsfg_conflict?.can_restore) && (window.SP_REACT.createElement(DFL.PanelSectionRow, null,
-                window.SP_REACT.createElement(DFL.ButtonItem, { layout: "below", description: lsfgMsg || "切回 Decky LSFG-VK 原始设置（还原 workarounds.json 与 ENABLE_GAMESCOPE_WSI=0）", onClick: () => {
+                window.SP_REACT.createElement(DFL.ButtonItem, { layout: "below", description: lsfgMsg || "Вернуть исходные настройки Decky LSFG-VK (восстановит workarounds.json и ENABLE_GAMESCOPE_WSI=0)", onClick: () => {
                         restoreLsfgGamescopeWsi()
                             .then((res) => {
                             setLsfgMsg(res.message);
                             return refreshState();
                         })
                             .catch(console.error);
-                    } }, "\u6062\u590D Decky LSFG-VK \u539F\u59CB\u8BBE\u7F6E"))),
+                    } }, "\u0412\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C \u0438\u0441\u0445\u043E\u0434\u043D\u044B\u0435 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438 Decky LSFG-VK"))),
             window.SP_REACT.createElement(DFL.PanelSectionRow, null,
-                window.SP_REACT.createElement(DFL.ButtonItem, { layout: "below", description: resetMsg || `重置全局参数并清空所有按游戏独立配置（当前已保存 ${st.per_game_count ?? 0} 个游戏）`, onClick: () => {
+                window.SP_REACT.createElement(DFL.ButtonItem, { layout: "below", description: resetMsg || `Сбросить глобальные параметры и удалить все индивидуальные настройки (сохранено для ${st.per_game_count ?? 0} игр)`, onClick: () => {
                         const { appId, appName } = readGamingModeRunningApp();
                         resetPluginDefaults(appId, appName)
                             .then((next) => {
                             setSt(next);
-                            setResetMsg("已恢复 Linux Auto SR 默认设置！");
+                            setResetMsg("Настройки Linux Auto SR восстановлены по умолчанию!");
                         })
                             .catch(console.error);
-                    } }, "\u6062\u590D Auto SR \u9ED8\u8BA4\u8BBE\u7F6E"))),
-        window.SP_REACT.createElement(DFL.PanelSection, { title: "Faugus Flatpak \u6865\u63A5" },
+                    } }, "\u0412\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438 Auto SR \u043F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E"))),
+        window.SP_REACT.createElement(DFL.PanelSection, { title: "\u041C\u043E\u0441\u0442 Faugus Flatpak" },
             window.SP_REACT.createElement(DFL.PanelSectionRow, null,
-                window.SP_REACT.createElement(DFL.ButtonItem, { layout: "below", description: faugusMsg || "刷新 Flatpak 版 Faugus Launcher 权限（插件启动时已自动配置）", onClick: () => {
+                window.SP_REACT.createElement(DFL.ButtonItem, { layout: "below", description: faugusMsg || "Обновить права Flatpak-версии Faugus Launcher (настраивается автоматически при запуске плагина)", onClick: () => {
                         configureFaugusFlatpak()
                             .then((res) => setFaugusMsg(res.ok ? `OK: ${res.message}` : res.message))
                             .catch(console.error);
-                    } }, "\u5237\u65B0 Faugus Flatpak \u96F6\u62F7\u8D1D\u6865\u63A5")),
+                    } }, "\u041E\u0431\u043D\u043E\u0432\u0438\u0442\u044C zero-copy \u043C\u043E\u0441\u0442 Faugus Flatpak")),
             window.SP_REACT.createElement(DFL.PanelSectionRow, null,
                 window.SP_REACT.createElement("div", { style: { fontSize: "11px", opacity: 0.65, wordBreak: "break-all" } },
-                    "\u5168\u5C40\u514D\u542F\u52A8\u9879\u5DF2\u542F\u7528\uFF1B\u82E5\u5173\u95ED\u5168\u5C40\u6A21\u5F0F\uFF0C\u53EF\u9009\u624B\u52A8\u542F\u52A8\u9879\uFF1A",
+                    "\u0413\u043B\u043E\u0431\u0430\u043B\u044C\u043D\u044B\u0439 \u0440\u0435\u0436\u0438\u043C \u0431\u0435\u0437 \u0430\u0440\u0433\u0443\u043C\u0435\u043D\u0442\u043E\u0432 \u0437\u0430\u043F\u0443\u0441\u043A\u0430 \u0432\u043A\u043B\u044E\u0447\u0451\u043D; \u0435\u0441\u043B\u0438 \u0432\u044B\u043A\u043B\u044E\u0447\u0438\u0442\u0435 \u0435\u0433\u043E, \u043C\u043E\u0436\u043D\u043E \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u044C \u0440\u0443\u0447\u043D\u043E\u0439 \u0430\u0440\u0433\u0443\u043C\u0435\u043D\u0442: ",
                     window.SP_REACT.createElement("code", null, st.launch_option))))));
 };
 var index = definePlugin(() => {

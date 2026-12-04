@@ -132,7 +132,7 @@ const Content: FC = () => {
   if (!st) {
     return (
       <PanelSection title="Linux Auto SR (720p → 1080p)">
-        <PanelSectionRow>正在读取 XDNA 2 NPU 状态...</PanelSectionRow>
+        <PanelSectionRow>Чтение статуса XDNA 2 NPU...</PanelSectionRow>
       </PanelSection>
     );
   }
@@ -141,30 +141,30 @@ const Content: FC = () => {
   const activeAppId = curApp && curApp.use_per_game ? curApp.app_id : "";
   const isQualityActive = st.profile !== "perf";
   const scopeTag = activeAppId
-    ? `当前作用范围：本游戏专属 (${curApp?.app_name || activeAppId})`
-    : "当前作用范围：全局默认配置";
+    ? `Область действия: только эта игра (${curApp?.app_name || activeAppId})`
+    : "Область действия: глобальные настройки по умолчанию";
 
   const tel = st.telemetry;
   const statusPill = tel && tel.active && !tel.stale
     ? tel.upscaling_enabled
       ? {
-          badge: "🟢 超分运行中 (ACTIVE)",
+          badge: "🟢 Супер-разрешение активно (ACTIVE)",
           color: "#2ee59d",
           detail: `${tel.app_res} → ${tel.out_res} • ${(tel.fps ?? 0).toFixed(1)} FPS • NPU ${(tel.last_npu_ms ?? 0).toFixed(1)} ms (${tel.mem_mode ?? "DMA-BUF"})`,
         }
       : {
-          badge: "🟡 零功耗旁路 (0% NPU)",
+          badge: "🟡 Обход с нулевым потреблением (0% NPU)",
           color: "#f5c542",
-          detail: `${tel.app_res} → ${tel.out_res} • ${(tel.fps ?? 0).toFixed(1)} FPS • 真零 NPU 直通`,
+          detail: `${tel.app_res} → ${tel.out_res} • ${(tel.fps ?? 0).toFixed(1)} FPS • сквозной проход без NPU`,
         }
     : {
         badge: st.daemon_running
-          ? (st.global_inject ? "⚪ 待机就绪 (免启动项已开启)" : "⚪ 待机就绪 (仅手动启动项)")
-          : "⚪ 已关闭 (0% NPU)",
+          ? (st.global_inject ? "⚪ Готов к работе (без аргументов запуска)" : "⚪ Готов к работе (только с аргументом запуска)")
+          : "⚪ Выключено (0% NPU)",
         color: "#a0a8b8",
         detail: st.daemon_running
-          ? "游戏内分辨率设为 1280×720（窗口或独占全屏，支持 8-bit & UE5 10-bit SDR）自动接管"
-          : "NPU 守护进程未运行（0% NPU 负载）",
+          ? "Автоматический захват игры при разрешении 1280×720 в окне или эксклюзивном полноэкранном режиме (8-bit и UE5 10-bit SDR)"
+          : "Демон NPU не запущен (нагрузка на NPU 0%)",
       };
 
   const refreshState = () => {
@@ -175,7 +175,7 @@ const Content: FC = () => {
   return (
     <>
       {(st.lsfg_conflict?.has_conflict || lsfgMsg) && (
-        <PanelSection title="⚠️ LSFG-VK Gamescope WSI 兼容性">
+        <PanelSection title="⚠️ Совместимость LSFG-VK Gamescope WSI">
           <PanelSectionRow>
             <div
               style={{
@@ -198,7 +198,7 @@ const Content: FC = () => {
             <PanelSectionRow>
               <ButtonItem
                 layout="below"
-                description="同步修改 workarounds.json 与 ~/.lsfg（重启不再反弹，随时可恢复）"
+                description="Синхронно меняет workarounds.json и ~/.lsfg (не слетает после перезагрузки; восстановление в любой момент)"
                 onClick={() => {
                   fixLsfgGamescopeWsi()
                     .then((res) => {
@@ -208,14 +208,14 @@ const Content: FC = () => {
                     .catch(console.error);
                 }}
               >
-                一键解除 LSFG 的 Gamescope WSI 限制
+                Снять ограничение Gamescope WSI для LSFG одним нажатием
               </ButtonItem>
             </PanelSectionRow>
           )}
         </PanelSection>
       )}
 
-      <PanelSection title="实时状态 (Live Status)">
+      <PanelSection title="Живой статус">
         <PanelSectionRow>
           <div
             style={{
@@ -237,11 +237,11 @@ const Content: FC = () => {
       </PanelSection>
 
       {curApp && curApp.app_id && (
-        <PanelSection title="按游戏独立配置 (Gaming Mode Per-Game)">
+        <PanelSection title="Индивидуальные настройки для каждой игры">
           <PanelSectionRow>
             <ToggleField
-              label={`使用按游戏独立配置`}
-              description={`${curApp.app_name || `AppID ${curApp.app_id}`} • ${curApp.use_per_game ? "已启用本游戏专属参数" : "当前跟随全局默认"}`}
+              label={`Использовать индивидуальные настройки для этой игры`}
+              description={`${curApp.app_name || `AppID ${curApp.app_id}`} • ${curApp.use_per_game ? "включены отдельные параметры для этой игры" : "используются глобальные настройки"}`}
               checked={curApp.use_per_game}
               onChange={(val: boolean) => {
                 setUsePerGame(curApp.app_id, curApp.app_name, val)
@@ -253,7 +253,7 @@ const Content: FC = () => {
         </PanelSection>
       )}
 
-      <PanelSection title="XDNA 2 NPU 超分 (720p → 1080p)">
+      <PanelSection title="Супер-разрешение XDNA 2 NPU (720p → 1080p)">
         <PanelSectionRow>
           <div style={{ fontSize: "11px", opacity: 0.78, color: activeAppId ? "#74c0fc" : "#b8c0cc" }}>
             {scopeTag}
@@ -262,11 +262,11 @@ const Content: FC = () => {
 
         <PanelSectionRow>
           <ToggleField
-            label="开启 Auto SR 超分 (XDNA 2 NPU)"
+            label="Включить супер-разрешение Auto SR (XDNA 2 NPU)"
             description={
               st.enabled
-                ? `当前模型: ${st.active_model}`
-                : "已切入真零 NPU 旁路（0% NPU 占用，随时秒开恢复）"
+                ? `Текущая модель: ${st.active_model}`
+                : "Включён обход NPU с нулевым потреблением (0% загрузки; можно вернуть в любой момент)"
             }
             checked={st.enabled}
             onChange={(val: boolean) => {
@@ -277,8 +277,8 @@ const Content: FC = () => {
 
         <PanelSectionRow>
           <ToggleField
-            label="免启动项全局生效 (Steam & Faugus)"
-            description="无需填任何 %command%！所有 720p 游戏自动超分，自动排除 Steam 界面与后台进程"
+            label="Глобальный режим без аргументов запуска (Steam и Faugus)"
+            description="Не нужно прописывать %command%! Все 720p-игры масштабируются автоматически; интерфейс Steam и фоновые процессы исключаются"
             checked={st.global_inject}
             onChange={(val: boolean) => {
               setGlobalInject(val).then(setSt).catch(console.error);
@@ -288,8 +288,8 @@ const Content: FC = () => {
 
         <PanelSectionRow>
           <ToggleField
-            label="左上角性能悬浮窗 (OSD)"
-            description="在画面左上角显示 ACTIVE/BYPASS 状态、帧率与 NPU 耗时"
+            label="Оверлей производительности в левом верхнем углу (OSD)"
+            description="Показывает в левом верхнем углу статус ACTIVE/BYPASS, частоту кадров и время работы NPU"
             checked={st.show_overlay}
             onChange={(val: boolean) => {
               setShowOverlay(val, activeAppId).then(setSt).catch(console.error);
@@ -299,8 +299,8 @@ const Content: FC = () => {
 
         <PanelSectionRow>
           <SliderField
-            label="AI 细节重建强度 (Neural Detail)"
-            description="XDNA 2 神经残差强度（0.0 = 纯 Catmull-Rom，1.0 = 标准默认）"
+            label="Интенсивность AI-детализации (Neural Detail)"
+            description="Интенсивность нейросетевого остатка XDNA 2 (0.0 = чистый Catmull-Rom, 1.0 = стандарт по умолчанию)"
             value={st.res_gain}
             min={0.0}
             max={1.5}
@@ -315,8 +315,8 @@ const Content: FC = () => {
 
         <PanelSectionRow>
           <SliderField
-            label="抗振铃锐化 (CAS Sharpness)"
-            description="默认 0.00（纯净 AI / 省 GPU）；TAA 偏糊 3A 游戏建议调至 0.15"
+            label="Резкость против звона (CAS Sharpness)"
+            description="По умолчанию 0.00 (чистый AI / экономия GPU); для AAA-игр с мыльной картинкой из-за TAA рекомендуется 0.15"
             value={st.sharpness}
             min={0.0}
             max={1.0}
@@ -330,67 +330,67 @@ const Content: FC = () => {
         </PanelSectionRow>
       </PanelSection>
 
-      <PanelSection title="NPU 模型方案 (M4 2^-9 精准剪枝 • 支持局内热切换)">
+      <PanelSection title="Профили моделей NPU (M4, точное усечение 2^-9 • переключение на лету)">
         <PanelSectionRow>
           <ButtonItem
             layout="below"
-            description="s2d_c64b2_m4 (96K C64B2 • 2^-9 残差) • 9.56ms F8 / 57.4% 负载 / 36.50 dB 画质最优 (稳 60FPS)"
+            description="s2d_c64b2_m4 (96K C64B2 • остаток 2^-9) • 9.56ms F8 / нагрузка 57.4% / 36.50 dB — лучшее качество (стабильные 60FPS)"
             onClick={() => setProfile("quality", activeAppId).then(setSt).catch(console.error)}
           >
-            {isQualityActive ? "● Quality: s2d_c64b2_m4 — 当前启用" : "Quality: s2d_c64b2_m4 (默认旗舰 60FPS)"}
+            {isQualityActive ? "● Quality: s2d_c64b2_m4 — активна" : "Quality: s2d_c64b2_m4 (флагман по умолчанию, 60FPS)"}
           </ButtonItem>
         </PanelSectionRow>
         <PanelSectionRow>
           <ButtonItem
             layout="below"
-            description="s2d_c64b1_m4 (59K C64B1 • 64.8MB 最低带宽) • 8.35ms F8 / 50.1% 负载 / 120Hz 高刷 & 25W 省电"
+            description="s2d_c64b1_m4 (59K C64B1 • минимальная пропускная способность 64.8MB) • 8.35ms F8 / нагрузка 50.1% / 120Hz и 25W-энергосбережение"
             onClick={() => setProfile("perf", activeAppId).then(setSt).catch(console.error)}
           >
-            {st.profile === "perf" ? "● Perf: s2d_c64b1_m4 — 当前启用" : "Perf: s2d_c64b1_m4 (8.35ms F8 / 120Hz)"}
+            {st.profile === "perf" ? "● Perf: s2d_c64b1_m4 — активна" : "Perf: s2d_c64b1_m4 (8.35ms F8 / 120Hz)"}
           </ButtonItem>
         </PanelSectionRow>
         <PanelSectionRow>
           <div style={{ fontSize: "11px", opacity: 0.75 }}>
-            功耗策略: {st.npu_power_policy}
+            Политика энергопотребления: {st.npu_power_policy}
           </div>
         </PanelSectionRow>
       </PanelSection>
 
-      <PanelSection title="异步帧对齐模式 (Async Pacing)">
+      <PanelSection title="Асинхронное выравнивание кадров">
         <PanelSectionRow>
           <ButtonItem
             layout="below"
-            description="新槽位到达时走 1 帧严格对齐；复用槽位当帧立即切 u_cur_lr 运动掩码残差对齐，消除 [1,1,2] 卡顿（默认推荐）"
+            description="Для новых слотов — строгое выравнивание за 1 кадр; для переиспользуемых — мгновенный переход на u_cur_lr с остаточным выравниванием по маске движения, устраняет рывки [1,1,2] (рекомендуется по умолчанию)"
             onClick={() => setPacingMode("auto", activeAppId).then(setSt).catch(console.error)}
           >
-            {st.pacing_mode === "auto" ? "● Auto 智能双模 (推荐)" : "Auto 智能双模"}
+            {st.pacing_mode === "auto" ? "● Auto: адаптивный режим (рекомендуется)" : "Auto: адаптивный режим"}
           </ButtonItem>
         </PanelSectionRow>
         <PanelSectionRow>
           <ButtonItem
             layout="below"
-            description="新槽位严格 1 帧同源对齐，复用槽位当帧即时切换最新 u_cur_lr + 运动掩码对齐（画质优先且无卡顿）"
+            description="Новые слоты — строгое выравнивание за 1 кадр из одного источника; переиспользуемые — мгновенное переключение на свежий u_cur_lr + выравнивание по маске движения (приоритет качества, без рывков)"
             onClick={() => setPacingMode("coherent_1f", activeAppId).then(setSt).catch(console.error)}
           >
-            {st.pacing_mode === "coherent_1f" ? "● 1帧严格对齐 (画质优先)" : "1帧严格对齐 (画质优先)"}
+            {st.pacing_mode === "coherent_1f" ? "● Строгое выравнивание за 1 кадр (качество)" : "Строгое выравнивание за 1 кадр (качество)"}
           </ButtonItem>
         </PanelSectionRow>
         <PanelSectionRow>
           <ButtonItem
             layout="below"
-            description="零额外帧延迟 + 模糊亮度运动掩码（竞技 FPS 专用）"
+            description="Нулевая дополнительная задержка кадров + маска движения по размытой яркости (только для соревновательных FPS)"
             onClick={() => setPacingMode("zero_lag", activeAppId).then(setSt).catch(console.error)}
           >
-            {st.pacing_mode === "zero_lag" ? "● 零延迟运动掩码 (竞技)" : "零延迟运动掩码 (竞技)"}
+            {st.pacing_mode === "zero_lag" ? "● Маска движения без задержки (киберспорт)" : "Маска движения без задержки (киберспорт)"}
           </ButtonItem>
         </PanelSectionRow>
       </PanelSection>
 
-      <PanelSection title="调试与抓图 (Debug Mode)">
+      <PanelSection title="Отладка и захват кадров">
         <PanelSectionRow>
           <ToggleField
-            label="开启调试抓图与帧时间遥测"
-            description="支持局内一键抓拍 720p 原图 + 1080p 超分图对比并查看 P99 抖动"
+            label="Включить отладочный захват кадров и телеметрию"
+            description="Позволяет прямо в игре одним нажатием сохранять для сравнения оригинал 720p и супер-разрешение 1080p, а также смотреть P99-джиттер"
             checked={st.debug_mode}
             onChange={(val: boolean) => {
               setDebugMode(val).then(setSt).catch(console.error);
@@ -405,7 +405,7 @@ const Content: FC = () => {
                 layout="below"
                 description={
                   captureMsg ||
-                  `已保存帧对: ${st.capture_count} • 目录: ${st.capture_dir}`
+                  `Сохранённых пар кадров: ${st.capture_count} • Папка: ${st.capture_dir}`
                 }
                 onClick={() => {
                   triggerFrameCapture()
@@ -416,7 +416,7 @@ const Content: FC = () => {
                     .catch(console.error);
                 }}
               >
-                抓拍当前 720p + 1080p 对比帧对
+                Снять сравнительную пару кадров 720p + 1080p
               </ButtonItem>
             </PanelSectionRow>
             <PanelSectionRow>
@@ -428,12 +428,12 @@ const Content: FC = () => {
         )}
       </PanelSection>
 
-      <PanelSection title="恢复与重置 (Restore & Reset)">
+      <PanelSection title="Восстановление и сброс">
         {(st.lsfg_present || st.lsfg_conflict?.can_restore) && (
           <PanelSectionRow>
             <ButtonItem
               layout="below"
-              description={lsfgMsg || "切回 Decky LSFG-VK 原始设置（还原 workarounds.json 与 ENABLE_GAMESCOPE_WSI=0）"}
+              description={lsfgMsg || "Вернуть исходные настройки Decky LSFG-VK (восстановит workarounds.json и ENABLE_GAMESCOPE_WSI=0)"}
               onClick={() => {
                 restoreLsfgGamescopeWsi()
                   .then((res) => {
@@ -443,46 +443,46 @@ const Content: FC = () => {
                   .catch(console.error);
               }}
             >
-              恢复 Decky LSFG-VK 原始设置
+              Восстановить исходные настройки Decky LSFG-VK
             </ButtonItem>
           </PanelSectionRow>
         )}
         <PanelSectionRow>
           <ButtonItem
             layout="below"
-            description={resetMsg || `重置全局参数并清空所有按游戏独立配置（当前已保存 ${st.per_game_count ?? 0} 个游戏）`}
+            description={resetMsg || `Сбросить глобальные параметры и удалить все индивидуальные настройки (сохранено для ${st.per_game_count ?? 0} игр)`}
             onClick={() => {
               const { appId, appName } = readGamingModeRunningApp();
               resetPluginDefaults(appId, appName)
                 .then((next) => {
                   setSt(next);
-                  setResetMsg("已恢复 Linux Auto SR 默认设置！");
+                  setResetMsg("Настройки Linux Auto SR восстановлены по умолчанию!");
                 })
                 .catch(console.error);
             }}
           >
-            恢复 Auto SR 默认设置
+            Восстановить настройки Auto SR по умолчанию
           </ButtonItem>
         </PanelSectionRow>
       </PanelSection>
 
-      <PanelSection title="Faugus Flatpak 桥接">
+      <PanelSection title="Мост Faugus Flatpak">
         <PanelSectionRow>
           <ButtonItem
             layout="below"
-            description={faugusMsg || "刷新 Flatpak 版 Faugus Launcher 权限（插件启动时已自动配置）"}
+            description={faugusMsg || "Обновить права Flatpak-версии Faugus Launcher (настраивается автоматически при запуске плагина)"}
             onClick={() => {
               configureFaugusFlatpak()
                 .then((res) => setFaugusMsg(res.ok ? `OK: ${res.message}` : res.message))
                 .catch(console.error);
             }}
           >
-            刷新 Faugus Flatpak 零拷贝桥接
+            Обновить zero-copy мост Faugus Flatpak
           </ButtonItem>
         </PanelSectionRow>
         <PanelSectionRow>
           <div style={{ fontSize: "11px", opacity: 0.65, wordBreak: "break-all" }}>
-            全局免启动项已启用；若关闭全局模式，可选手动启动项：<code>{st.launch_option}</code>
+            Глобальный режим без аргументов запуска включён; если выключите его, можно использовать ручной аргумент: <code>{st.launch_option}</code>
           </div>
         </PanelSectionRow>
       </PanelSection>

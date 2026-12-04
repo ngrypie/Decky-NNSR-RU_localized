@@ -387,7 +387,7 @@ class Plugin:
                 "has_conflict": True,
                 "can_restore": can_restore,
                 "message": warning_text
-                or "检测到 Decky LSFG-VK（~/.lsfg 或 workarounds.json）会清空/禁用 ENABLE_GAMESCOPE_WSI，阻止 720p 游戏超分到 1080p。点下方按钮可完整备份并永久解除（重启不反弹，随时可一键恢复）！",
+                or "Обнаружен Decky LSFG-VK (~/.lsfg или workarounds.json), который очищает/отключает ENABLE_GAMESCOPE_WSI и мешает супер-разрешению 720p-игр до 1080p. Нажмите кнопку ниже, чтобы создать полную резервную копию и навсегда снять ограничение (не слетает после перезагрузки; восстановление в один клик в любой момент)!",
             }
         return {"has_conflict": False, "can_restore": can_restore, "message": ""}
 
@@ -721,7 +721,7 @@ class Plugin:
 
         return {
             "ok": True,
-            "message": "已完整备份并永久解除 LSFG 的 Gamescope WSI 清空限制（重启不再反弹）！随时可点底部「恢复 Decky LSFG-VK 原始设置」原样还原。",
+            "message": "Полная резервная копия создана, ограничение на очистку Gamescope WSI в LSFG снято навсегда (не слетает после перезагрузки)! В любой момент можно вернуть всё как было кнопкой «Восстановить исходные настройки Decky LSFG-VK» внизу.",
         }
 
     async def restore_lsfg_gamescope_wsi(self) -> Dict[str, Any]:
@@ -751,7 +751,7 @@ class Plugin:
 
         return {
             "ok": True,
-            "message": "已完整还原 Decky LSFG-VK 原始 workarounds.json 与 ~/.lsfg 配置！",
+            "message": "Исходные workarounds.json и ~/.lsfg Decky LSFG-VK полностью восстановлены!",
         }
 
     async def reset_plugin_defaults(self, app_id: str = "", app_name: str = "") -> Dict[str, Any]:
