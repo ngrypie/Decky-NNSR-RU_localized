@@ -198,7 +198,7 @@ const Content: FC = () => {
             <PanelSectionRow>
               <ButtonItem
                 layout="below"
-                description="Синхронно меняет workarounds.json и ~/.lsfg (не слетает после перезагрузки; восстановление в любой момент)"
+                description="Синхронно меняет workarounds.json и ~/.lsfg (настройка сохраняется после перезагрузки; восстановление в любой момент)"
                 onClick={() => {
                   fixLsfgGamescopeWsi()
                     .then((res) => {
@@ -253,7 +253,7 @@ const Content: FC = () => {
         </PanelSection>
       )}
 
-      <PanelSection title="Супер-разрешение XDNA 2 NPU (720p → 1080p)">
+      <PanelSection title="Супер-разрешение на XDNA 2 NPU (720p → 1080p)">
         <PanelSectionRow>
           <div style={{ fontSize: "11px", opacity: 0.78, color: activeAppId ? "#74c0fc" : "#b8c0cc" }}>
             {scopeTag}
@@ -289,7 +289,7 @@ const Content: FC = () => {
         <PanelSectionRow>
           <ToggleField
             label="Оверлей производительности в левом верхнем углу (OSD)"
-            description="Показывает в левом верхнем углу статус ACTIVE/BYPASS, частоту кадров и время работы NPU"
+            description="Показывает в левом верхнем углу статус ACTIVE/BYPASS, частоту кадров и время обработки на NPU"
             checked={st.show_overlay}
             onChange={(val: boolean) => {
               setShowOverlay(val, activeAppId).then(setSt).catch(console.error);
@@ -334,7 +334,7 @@ const Content: FC = () => {
         <PanelSectionRow>
           <ButtonItem
             layout="below"
-            description="s2d_c64b2_m4 (96K C64B2 • остаток 2^-9) • 9.56ms F8 / нагрузка 57.4% / 36.50 dB — лучшее качество (стабильные 60FPS)"
+            description="s2d_c64b2_m4 (96K C64B2 • остаток 2^-9) • 9.56ms F8 / загрузка 57.4% / 36.50 dB — лучшее качество (стабильные 60FPS)"
             onClick={() => setProfile("quality", activeAppId).then(setSt).catch(console.error)}
           >
             {isQualityActive ? "● Quality: s2d_c64b2_m4 — активна" : "Quality: s2d_c64b2_m4 (флагман по умолчанию, 60FPS)"}
@@ -343,7 +343,7 @@ const Content: FC = () => {
         <PanelSectionRow>
           <ButtonItem
             layout="below"
-            description="s2d_c64b1_m4 (59K C64B1 • минимальная пропускная способность 64.8MB) • 8.35ms F8 / нагрузка 50.1% / 120Hz и 25W-энергосбережение"
+            description="s2d_c64b1_m4 (59K C64B1 • минимальная пропускная способность 64.8MB) • 8.35ms F8 / загрузка 50.1% / 120Hz и 25W-энергосбережение"
             onClick={() => setProfile("perf", activeAppId).then(setSt).catch(console.error)}
           >
             {st.profile === "perf" ? "● Perf: s2d_c64b1_m4 — активна" : "Perf: s2d_c64b1_m4 (8.35ms F8 / 120Hz)"}
@@ -381,7 +381,7 @@ const Content: FC = () => {
             description="Нулевая дополнительная задержка кадров + маска движения по размытой яркости (только для соревновательных FPS)"
             onClick={() => setPacingMode("zero_lag", activeAppId).then(setSt).catch(console.error)}
           >
-            {st.pacing_mode === "zero_lag" ? "● Маска движения без задержки (соревновательный FPS)" : "Маска движения без задержки (соревновательный FPS)"}
+            {st.pacing_mode === "zero_lag" ? "● Маска движения с нулевой задержкой (соревновательный FPS)" : "Маска движения с нулевой задержкой (соревновательный FPS)"}
           </ButtonItem>
         </PanelSectionRow>
       </PanelSection>
@@ -389,8 +389,8 @@ const Content: FC = () => {
       <PanelSection title="Отладка и захват кадров">
         <PanelSectionRow>
           <ToggleField
-            label="Включить отладочный захват кадров и телеметрию времени кадров"
-            description="Позволяет прямо в игре одним нажатием сохранять для сравнения оригинал 720p и супер-разрешение 1080p, а также смотреть P99-джиттер"
+            label="Включить отладочный захват кадров и телеметрию времени кадра"
+            description="Позволяет прямо в игре одним нажатием сохранять для сравнения оригинальный кадр 720p и кадр супер-разрешения 1080p, а также отслеживать P99-джиттер"
             checked={st.debug_mode}
             onChange={(val: boolean) => {
               setDebugMode(val).then(setSt).catch(console.error);
@@ -416,7 +416,7 @@ const Content: FC = () => {
                     .catch(console.error);
                 }}
               >
-                Снять сравнительную пару кадров 720p + 1080p
+                Сделать сравнительный снимок 720p + 1080p
               </ButtonItem>
             </PanelSectionRow>
             <PanelSectionRow>
@@ -456,12 +456,12 @@ const Content: FC = () => {
               resetPluginDefaults(appId, appName)
                 .then((next) => {
                   setSt(next);
-                  setResetMsg("Настройки Linux Auto SR восстановлены по умолчанию!");
+                  setResetMsg("Настройки Linux Auto SR сброшены к значениям по умолчанию!");
                 })
                 .catch(console.error);
             }}
           >
-            Восстановить настройки Auto SR по умолчанию
+            Сбросить настройки Auto SR к значениям по умолчанию
           </ButtonItem>
         </PanelSectionRow>
       </PanelSection>
