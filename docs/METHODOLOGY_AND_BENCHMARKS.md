@@ -1,117 +1,119 @@
-# Decky-NNSR Engineering Methodology, Dataset Curation & Benchmark Report
+# Инженерная методология Decky-NNSR, построение датасета и отчёт по бенчмаркам
 
-This document details the end-to-end engineering methodology behind **Decky-NNSR (`Linux Auto SR`)**: dataset construction, strict zero-leakage auditing, teacher-student knowledge distillation, hardware-aware quantization (`2^-9` PoT-QAT), single-scale (`S2D`) vs. multi-scale (`UNet-AutoSR`) architectural exploration, and physical **ROG Xbox Ally X** (`AMD Ryzen AI Z2 Extreme`, `XDNA 2 NPU` + `Radeon 890M`) silicon profiling under handheld **25W TDP** constraints.
+> 🇷🇺 Переведено на русский язык из оригинального репозитория [nobrainmonkey/Decky-NNSR](https://github.com/nobrainmonkey/Decky-NNSR). Числовые данные, формулы, команды, ссылки и техническая терминология сохранены без изменений; при расхождениях приоритет имеет оригинал.
 
----
-
-## 1. Dataset Construction & Zero-Leakage Dual-Benchmark Design
-
-### 1.1 Domain-Balanced High-Entropy Training Corpus (`fastcache_v3`)
-Game spatial super-resolution (`1280×720 → 1920×1080`, `1.5×`) differs fundamentally from photography SR (`DIV2K`/`DF2K`): rendered frames contain ultra-sharp sub-pixel geometry edges, shader specular aliasing, Temporal Anti-Aliasing (TAA) blur/ghosting, crisp vector/bitmap UI/HUD overlays, and stylized 2D art.
-
-To cover these domains without camera sensor noise bias, we curated **21,217 native high-resolution (`1080p` / `4K` / `8K` / `12K`) source frames** across five game rendering regimes:
-1. **Native Uncompressed 3D Engine Renders (`SRGD` UE5 scenes)**: sub-pixel foliage, architecture, and metallic PBR materials.
-2. **4K/8K AAA Captures without AA (`No-AA`)**: raw geometric stair-stepping and specular aliasing requiring spatial anti-aliasing.
-3. **4K/8K AAA Captures with Modern TAA (`AAA TAA`)**: softened textures and TAA filter roll-off requiring high-frequency detail synthesis without ringing.
-4. **3D Gameplay + Crisp HUD/UI Overlays (`3D + HUD`)**: high-contrast typography, crosshair/minimap edges, and health bars composited over 3D scenes (`hud_psnr` tracked separately).
-5. **Stylized 2D / Pixel & Vector RPG Scenes (`2D RPG`)**: sharp flat-shaded color regions and sprite outlines (`flat_dc_mae_255` tracked to penalize color shift or flat-area grid artifacts).
-
-From strictly training-partitioned sources, we extracted **`128,000` entropy- and edge-mined spatial patches** plus **`6,000` deterministic consecutive temporal frame pairs (`tlr0`/`tlr1`)** into `fastcache_v3` (`90%` 3D gameplay sampling weight during distillation/QAT to maximize real-world 3D fidelity).
-
-### 1.2 Dual Unseen Benchmarks (`v2` + `v3`) & Cryptographic/Perceptual Leakage Audit
-Expanding training data carries a classic pitfall: public game datasets often contain reshuffled frames from the same sequence. We built [`datasets/verify_v3_leakage.py`](../datasets/verify_v3_leakage.py) (`SHA-256` exact hash + scene/sequence prefix isolation + `dHash`/`pHash` perceptual duplicate detection) and enforced **two completely disjoint held-out benchmarks**:
-- **Legacy `v2` Suite ([`datasets/manifests_v2/benchmark_720p_large.json`](../datasets/manifests_v2/benchmark_720p_large.json))**: **471 unseen frames + 120 temporal pairs** — kept 100% frozen across all project iterations for apples-to-apples historical tracking.
-- **Expanded `v3` Diverse Suite ([`datasets/manifests_v3/benchmark_720p_v3_diverse.json`](../datasets/manifests_v3/benchmark_720p_v3_diverse.json))**: **480 harder, higher-entropy unseen frames + 120 temporal pairs** spanning unseen UE5 environments, unseen 8K AAA titles (`Ghostwire: Tokyo`, `GameIR town07`, etc.), dense HUD scenes, and unseen 2D packs.
-- **Verified Zero Overlap ([`datasets/manifests_v3/v3_leakage_audit.json`](../datasets/manifests_v3/v3_leakage_audit.json))**: `total_overlaps == 0` across all `10,097` active training sources, `848` `v2` paths, `1,100` `v3` paths, `128` validation frames, and `64` quantization calibration frames (enforced automatically in CI via `tests/test_datasets.py`).
+В этом документе подробно описана end-to-end инженерная методология **Decky-NNSR (`Linux Auto SR`)**: построение датасета, строгий аудит нулевой утечки данных, дистилляция знаний учитель-ученик, аппаратно-ориентированное квантование (`2^-9` PoT-QAT), архитектурное исследование single-scale (`S2D`) vs. multi-scale (`UNet-AutoSR`) и профилирование аппаратной платформы физического устройства **ROG Xbox Ally X** (`AMD Ryzen AI Z2 Extreme`, `XDNA 2 NPU` + `Radeon 890M`) в условиях ограничений портативного **TDP 25W**.
 
 ---
 
-## 2. Step-by-Step Optimization Pipeline (`M1 → M5`)
+## 1. Построение датасета и dual-benchmark-дизайн с аудитом нулевой утечки
 
-Early single-scale models hit a hard quality plateau around **`36.24–36.27 dB`** (`v2` XINT8) where increasing parameters from `96K` (`Nano-Plus C64B2`) to `170K` (`s2d_xax60 C64B4`) yielded **zero quality gain (`36.27` vs `36.24 dB`)** while slowing NPU F8 latency from `9.48 ms` to `12.03+ ms`. Root-cause diagnosis identified three bottlenecks — and systematically eliminating each unlocked `+0.26 dB` overall (`+0.73 dB` on `AAA TAA`) at **lower** latency:
+### 1.1 Доменно-сбалансированный высокоэнтропийный обучающий корпус (`fastcache_v3`)
+Пространственное супер-разрешение в играх (`1280×720 → 1920×1080`, `1.5×`) принципиально отличается от супер-разрешения для фотографии (`DIV2K`/`DF2K`): отрендеренные кадры содержат сверхчёткие субпиксельные границы геометрии, зеркальный (specular) алиасинг шейдеров, размытие и шлейфы Temporal Anti-Aliasing (TAA), чёткие векторные/растровые оверлеи UI/HUD и стилизованные 2D-сцены.
 
-### Step 1 — Breaking the Teacher Ceiling (`2.54M NAFGameTeacher`)
-- The legacy `RFDN-Pro v2` teacher (`36.35 dB` v2 / `32.53 dB` v3, `bicubic` base) had already been saturated by `96K` students.
-- We trained a high-capacity **`2.54M` `NAFGameTeacher`** (`checkpoints/naf_teacher_s2/best.pt`, `535.6 GMACs`), aligned natively to the exact Vulkan composite shader's **5-tap Catmull-Rom** base upsampler:
-  - **Stage 1 (`18,000` steps)**: Charbonnier + Multi-Scale Laplacian Pyramid + FFT Frequency Amplitude + Anti-Ringing overshoot penalty + Temporal Consistency loss.
-  - **Stage 2 (`5,000` steps)**: Low-LR perceptual VGG texture refinement.
-- **Result**: Teacher ceiling jumped **`+1.37 dB` on `v2` (`36.35 → 37.72 dB`, with `AAA TAA` surging `+2.55 dB` to `39.63 dB`)** and **`+1.20 dB` on `v3` (`32.53 → 33.73 dB`, TAA LPIPS `0.105 → 0.036`)**.
+Чтобы покрыть эти домены без смещения из-за шума сенсора камеры, мы отобрали **21,217 нативных высокоразрешающих (`1080p` / `4K` / `8K` / `12K`) исходных кадров** по пяти режимам рендеринга в играх:
+1. **Нативные несжатые 3D-рендеры движка (`SRGD`, сцены UE5)**: субпиксельная листва, архитектура и металлические PBR-материалы.
+2. **4K/8K-захваты AAA-игр без AA (`No-AA`)**: «сырая» геометрическая ступенчатость и зеркальный алиасинг, требующие пространственного антиалиасинга.
+3. **4K/8K-захваты AAA-игр с современным TAA (`AAA TAA`)**: смягчённые текстуры и спад высокочастот TAA-фильтра, требующие синтеза высокочастотных деталей без звона.
+4. **3D-геймплей + чёткие оверлеи HUD/UI (`3D + HUD`)**: высококонтрастная типографика, границы прицела/миникарты и полосы здоровья, отрисованные поверх 3D-сцен (`hud_psnr` отслеживается отдельно).
+5. **Стилизованные 2D / пиксельные и векторные RPG-сцены (`2D RPG`)**: резкие плоскостные цветовые области и контуры спрайтов (`flat_dc_mae_255` отслеживается для штрафа за сдвиг цвета или сеточные артефакты в плоских областях).
 
-### Step 2 — Tighter `±0.25` (`2^-9`) Residual Quantization & Bit-Exact Base Alignment
-- Profiling residual distributions (`HR - CatmullRom5Tap(LR)`) across all 3D benchmark scenes revealed that **`99.967%–99.999%` of all pixel residuals fall within `[-0.25, +0.25]`**.
-- Tightening `residual_limit` from `0.50` (`scale = 2^-8 = 1/256`) to **`0.25` (`scale = 2^-9 = 1/512 = 0.001953125`)** doubled `UINT8` output precision (`+1` full bit of sub-LSB detail) with **zero hardware cost** on XDNA 2 (`vaip` negative-clip stripped cleanly so the entire network compiles to `1` DPU subgraph).
-- Alone, `2^-9` residual scaling + Catmull-Rom KD alignment boosted `C64B2` XINT8 on `v2` from `36.27 dB → 36.44 dB` (`+0.17 dB`).
+Из источников, строго отведённых под обучение, мы извлекли **`128,000` пространственных патчей, отобранных по энтропии и границам**, а также **`6,000` детерминированных последовательных временны́х пар кадров (`tlr0`/`tlr1`)** в `fastcache_v3` (`90%` вес выборки 3D-геймплея во время дистилляции/QAT для максимизации 3D-достоверности в реальных условиях).
 
-### Step 3 — Collapsible Structural Re-Parameterization (`RepDBBECB3x3`)
-- Implemented [`models/rep_blocks.py`](../models/rep_blocks.py) combining parallel training branches (`3×3` conv + `1×1→3×3` expand-squeeze + fixed Sobel horizontal/vertical & Laplacian edge priors + identity skip) that **algebraically fuse into a single plain `3×3 Conv2d + Bias`** prior to ONNX export.
-- Delivers richer gradient flow and sharper edge localization (`+0.28 dB` on `v3` over plain convs!) with **zero extra NPU MACs, zero extra SRAM footprint, and zero extra latency**.
-
-### Step 4 — Domain-Aware KD + Power-of-Two Quantization-Aware Training (`PoT-QAT`)
-- XDNA 2 (`aie2p`) uses symmetric **Power-of-Two (`PoT`)** `XINT8` scales (`2^-k`). Post-training quantization (PTQ) suffers `0.25–0.45 dB` degradation when outlier weights force coarse PoT shift factors.
-- Our two-stage pipeline (`training/distill_720p.py` with soft weight/activation range regularization `w_reg_w=0.008, w_reg_act=0.004`, followed by `3,500–4,500` steps of fake-PoT-quantized fine-tuning in `training/qat_finetune.py` + AMD Quark `XINT8` export) reduced **FP32 → XINT8 loss to `0.00–0.08 dB`** across all models.
+### 1.2 Два held-out бенчмарка (`v2` + `v3`) и криптографический/перцептивный аудит утечек
+Расширение обучающих данных таит классическую ловушку: публичные игровые датасеты часто содержат перемешанные кадры из одной и той же последовательности. Мы построили [`datasets/verify_v3_leakage.py`](../datasets/verify_v3_leakage.py) (`SHA-256` точный хеш + изоляция по префиксам сцены/последовательности + перцептивное обнаружение дубликатов через `dHash`/`pHash`) и зафиксировали **два полностью непересекающихся held-out бенчмарка**:
+- **Устаревший набор `v2` ([`datasets/manifests_v2/benchmark_720p_large.json`](../datasets/manifests_v2/benchmark_720p_large.json))**: **471 невиданный кадр + 120 временны́х пар** — полностью заморожен на всех итерациях проекта для сопоставимости исторических результатов.
+- **Расширенный разнообразный набор `v3` ([`datasets/manifests_v3/benchmark_720p_v3_diverse.json`](../datasets/manifests_v3/benchmark_720p_v3_diverse.json))**: **480 более сложных невиданных кадров с высокой энтропией + 120 временны́х пар**, охватывающих невиданные среды UE5, невиданные 8K AAA-тайтлы (`Ghostwire: Tokyo`, `GameIR town07` и т.д.), насыщенные HUD-сцены и невиданные 2D-паки.
+- **Подтверждённое нулевое пересечение ([`datasets/manifests_v3/v3_leakage_audit.json`](../datasets/manifests_v3/v3_leakage_audit.json))**: `total_overlaps == 0` по всем `10,097` активным источникам обучения, `848` путям `v2`, `1,100` путям `v3`, `128` валидационным кадрам и `64` кадрам калибровки квантования (проверяется автоматически в CI через `tests/test_datasets.py`).
 
 ---
 
-## 3. Dual-Track Architectural Study: Single-Scale `S2D` vs. Multi-Scale `UNet-AutoSR`
+## 2. Пошаговый конвейер оптимизации (`M1 → M5`)
 
-Inspired by Microsoft DirectX Auto SR's emphasis on larger multi-scale models to compensate for missing temporal history, we conducted a controlled head-to-head study on physical XAX silicon (`1` DPU subgraph, `0` CPU fallback ops across **all** candidates):
+Ранние single-scale-модели наткнулись на жёсткое плато качества около **`36.24–36.27 dB`** (`v2` XINT8): увеличение числа параметров с `96K` (`Nano-Plus C64B2`) до `170K` (`s2d_xax60 C64B4`) дало **нулевой прирост качества (`36.27` против `36.24 dB`)**, замедлив при этом латентность NPU F8 с `9.48 ms` до `12.03+ ms`. Диагностика первопричин выявила три узких места — и их систематическое устранение принесло **`+0.26 dB` в сумме (`+0.73 dB` на `AAA TAA`)** при **меньшей** латентности:
 
-- **Track A (`S2D` Single-Scale, `640×360` `SpaceToDepth(2)` feature grid)**: swept width/depth/kernel size (`s2d_c32b4_m4` `48.3K`, `s2d_c64b1_m4` `59.5K`, `s2d_c64b2_m4` `96.4K`, `s2d_c64b3_m4` `133.3K`, `s2d_c64b2_k5_m4` `162.0K`, `s2d_c64b3_k5_m4` `198.9K`).
-- **Track B (`UNet-AutoSR` Multi-Scale Encoder-Decoder, [`models/unet_autosr.py`](../models/unet_autosr.py))**: 3-scale hierarchy (`640×360 → 320×180 → 160×90`) using XDNA 2 native `conv_s2` downsampling, `nearest` `2×` upsampling, and L0/L1 skip connections, right-sized via hardware-in-the-loop (HIL) screening so `8×8` tile buffers (`257 KB`) fit inside a **single `512 KB` XDNA 2 MemTile**:
-  - **`unet_perf_m4`**: `373.5K` params, `8.55 GMACs`, `122 px` receptive field (`9.70 ms` F8).
-  - **`unet_quality_m4`**: `1,443.2K` (`1.44M`) params, `16.60 GMACs`, `170 px` receptive field (`5.34 ms` idle / `10.42 ms` F8 — running **20% faster** than legacy `170K` single-scale `s2d_xax60` despite having **8.5× more parameters**!).
+### Шаг 1 — Преодоление потолка учителя (`2.54M NAFGameTeacher`)
+- Устаревший учитель `RFDN-Pro v2` (`36.35 dB` v2 / `32.53 dB` v3, база `bicubic`) уже был исчерпан учениками `96K`.
+- Мы обучили высокоёмкого **`2.54M` `NAFGameTeacher`** (`checkpoints/naf_teacher_s2/best.pt`, `535.6 GMACs`), нативно выровненный по точно такому же базовому апскейлеру **5-tap Catmull-Rom** Vulkan-шейдера композитинга:
+  - **Стадия 1 (`18,000` шагов)**: Charbonnier + Multi-Scale Laplacian Pyramid + FFT Frequency Amplitude + штраф за перелёт Anti-Ringing + функция потерь Temporal Consistency.
+  - **Стадия 2 (`5,000` шагов)**: перцептивная доводка текстур VGG на Low-LR.
+- **Результат**: потолок учителя подскочил на **`+1.37 dB` на `v2` (`36.35 → 37.72 dB`, причём `AAA TAA` вырос на `+2.55 dB` до `39.63 dB`)** и на **`+1.20 dB` на `v3` (`32.53 → 33.73 dB`, TAA LPIPS `0.105 → 0.036`)**.
 
-### Complete M4 Quantitative Results (`v2` + `v3` XINT8 + Live XAX Silicon)
+### Шаг 2 — Ужесточение остаточного квантования до `±0.25` (`2^-9`) и битовая точность базового слоя
+- Профилирование распределений остатков (`HR - CatmullRom5Tap(LR)`) по всем 3D-сценам бенчмарков показало, что **`99.967%–99.999%` всех попиксельных остатков укладываются в `[-0.25, +0.25]`**.
+- Ужесточение `residual_limit` с `0.50` (`scale = 2^-8 = 1/256`) до **`0.25` (`scale = 2^-9 = 1/512 = 0.001953125`)** удвоило точность выхода `UINT8` (`+1` полный бит суб-LSB-детализации) **без аппаратных затрат** на XDNA 2 (отрицательный клиппинг `vaip` убирается чисто, поэтому вся сеть компилируется в `1` подграф DPU).
+- Отдельно масштабирование остатка `2^-9` + KD-выравнивание по Catmull-Rom подняли `C64B2` XINT8 на `v2` с `36.27 dB → 36.44 dB` (`+0.17 dB`).
 
-| Model | Track | Params | GMACs | DRAM RW | `v2` 3D XINT8 | `v2` Flicker ↓ | `v3` 3D XINT8 | `v3` Flicker ↓ | `v3` TAA PSNR / LPIPS ↓ | XAX Idle / F8 60Hz | Decision |
+### Шаг 3 — Сворачиваемая структурная ре-параметризация (`RepDBBECB3x3`)
+- Реализованы [`models/rep_blocks.py`](../models/rep_blocks.py), совмещающие параллельные обучающие ветви (`3×3` conv + `1×1→3×3` expand-squeeze + фиксированные приоры границ Sobel по горизонтали/вертикали и Laplacian + identity skip), которые **алгебраически сливаются в один обычный `3×3 Conv2d + Bias`** перед экспортом в ONNX.
+- Даёт более богатый поток градиентов и более точную локализацию границ (`+0.28 dB` на `v3` поверх обычных свёрток!) **без дополнительных MACs NPU, без дополнительного объёма SRAM и без дополнительной латентности**.
+
+### Шаг 4 — Domain-aware KD + обучение с учётом квантования (QAT) по степеням двойки (`PoT-QAT`)
+- XDNA 2 (`aie2p`) использует симметричные `XINT8`-шкалы **по степеням двойки (`PoT`)** (`2^-k`). Квантование после обучения (PTQ) теряет `0.25–0.45 dB`, когда веса-выбросы вынуждают грубые коэффициенты сдвига PoT.
+- Наш двухстадийный конвейер (`training/distill_720p.py` с мягкой регуляризацией диапазонов весов/активаций `w_reg_w=0.008, w_reg_act=0.004`, за которой следуют `3,500–4,500` шагов дообучения с фейк-PoT-квантованием в `training/qat_finetune.py` + экспорт `XINT8` через AMD Quark) снизил **потерю FP32 → XINT8 до `0.00–0.08 dB`** по всем моделям.
+
+---
+
+## 3. Двухтрековое архитектурное исследование: single-scale `S2D` vs. multi-scale `UNet-AutoSR`
+
+Вдохновившись акцентом Microsoft DirectX Auto SR на более крупных multi-scale-моделях, компенсирующих отсутствие временной истории, мы провели контролируемое сравнение лоб в лоб на физическом устройстве XAX (`1` подграф DPU, `0` CPU-fallback-операций у **всех** кандидатов):
+
+- **Трек A (`S2D`, single-scale, сетка признаков `640×360` `SpaceToDepth(2)`)**: перебор ширины/глубины/размера ядра (`s2d_c32b4_m4` `48.3K`, `s2d_c64b1_m4` `59.5K`, `s2d_c64b2_m4` `96.4K`, `s2d_c64b3_m4` `133.3K`, `s2d_c64b2_k5_m4` `162.0K`, `s2d_c64b3_k5_m4` `198.9K`).
+- **Трек B (`UNet-AutoSR`, multi-scale энкодер-декодер, [`models/unet_autosr.py`](../models/unet_autosr.py))**: иерархия из 3 масштабов (`640×360 → 320×180 → 160×90`) с нативным для XDNA 2 даунсэмплингом `conv_s2`, апскейлингом `nearest` `2×` и skip-соединениями L0/L1, подобранным по размеру через отбор в контуре с оборудованием (HIL), чтобы `8×8`-буферы тайлов (`257 KB`) помещались в **один `512 KB` MemTile XDNA 2**:
+  - **`unet_perf_m4`**: `373.5K` параметров, `8.55 GMACs`, receptive field `122 px` (`9.70 ms` F8).
+  - **`unet_quality_m4`**: `1,443.2K` (`1.44M`) параметров, `16.60 GMACs`, receptive field `170 px` (`5.34 ms` в простое / `10.42 ms` F8 — работает **на 20% быстрее** устаревшего single-scale `170K` `s2d_xax60`, несмотря на **в 8.5× больше параметров**!).
+
+### Полные количественные результаты M4 (`v2` + `v3` XINT8 + живое железо XAX)
+
+| Model | Трек | Params | GMACs | DRAM RW | `v2` 3D XINT8 | `v2` Мерцание ↓ | `v3` 3D XINT8 | `v3` Мерцание ↓ | `v3` TAA PSNR / LPIPS ↓ | XAX Idle / F8 60Hz | Решение |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`s2d_c64b1_m4`** | **A (`S2D`)** | **`59.5K`** | `13.67` | **`64.8 MB`** | **`36.35 dB`** | `1.651` | **`32.78 dB`** | `3.687` | `32.52` / `0.0965` | **`3.77 / 8.35 ms`** | **RETAINED (`perf`)** |
-| **`s2d_c64b2_m4`** | **A (`S2D`)** | **`96.4K`** | `22.16` | `92.9 MB` | **`36.50 dB`** | **`1.622`** | **`32.98 dB`** | **`3.606`** | **`32.78`** / `0.0864` | **`4.71 / 9.56 ms`** | **RETAINED (`quality`)** |
-| `s2d_c32b4_m4` | A (`S2D`) | `48.3K` | `11.08` | `78.9 MB` | `36.33 dB` | `1.675` | `32.79 dB` | `3.715` | `32.62` / `0.0857` | `3.36 / 8.30 ms` | Pruned (higher BW/p99 vs `c64b1`) |
-| `s2d_c64b3_m4` | A (`S2D`) | `133.3K` | `30.66` | `121.1 MB` | `36.44 dB` | `1.651` | `32.99 dB` | `3.613` | `32.79` / `0.0833` | `5.86 / 10.67 ms` | Pruned (RF plateau, +30% BW) |
-| `s2d_c64b2_k5_m4` | A (`5×5`) | `162.0K` | `37.26` | `92.9 MB` | `36.34 dB` | `1.667` | `32.78 dB` | `3.711` | `32.52` / `0.0896` | `5.15 / 10.04 ms` | Pruned (dominated by `3×3`) |
-| `s2d_c64b3_k5_m4` | A (`5×5`) | `198.9K` | `45.76` | `121.1 MB` | `36.36 dB` | `1.685` | `32.92 dB` | `3.646` | `32.70` / `0.0858` | `6.42 / 11.31 ms` | Pruned (dominated by `3×3`) |
-| `unet_perf_m4` | B (`UNet`) | `373.5K` | **`8.55`** | `66.4 MB` | `36.24 dB` | `1.706` | `32.72 dB` | `3.750` | `32.52` / `0.0845` | `4.50 / 9.70 ms` | Pruned (thin L0 high-freq bottleneck) |
-| `unet_quality_m4` | B (`UNet`) | `1.44M` | `16.60` | `78.4 MB` | `36.41 dB` | `1.634` | `32.86 dB` | `3.690` | `32.75` / **`0.0772`** | `5.34 / 10.42 ms` | Archived (see §3.1 visual audit) |
+| **`s2d_c64b1_m4`** | **A (`S2D`)** | **`59.5K`** | `13.67` | **`64.8 MB`** | **`36.35 dB`** | `1.651` | **`32.78 dB`** | `3.687` | `32.52` / `0.0965` | **`3.77 / 8.35 ms`** | **Оставлена (`perf`)** |
+| **`s2d_c64b2_m4`** | **A (`S2D`)** | **`96.4K`** | `22.16` | `92.9 MB` | **`36.50 dB`** | **`1.622`** | **`32.98 dB`** | **`3.606`** | **`32.78`** / `0.0864` | **`4.71 / 9.56 ms`** | **Оставлена (`quality`)** |
+| `s2d_c32b4_m4` | A (`S2D`) | `48.3K` | `11.08` | `78.9 MB` | `36.33 dB` | `1.675` | `32.79 dB` | `3.715` | `32.62` / `0.0857` | `3.36 / 8.30 ms` | Усечена (выше BW/p99, чем у `c64b1`) |
+| `s2d_c64b3_m4` | A (`S2D`) | `133.3K` | `30.66` | `121.1 MB` | `36.44 dB` | `1.651` | `32.99 dB` | `3.613` | `32.79` / `0.0833` | `5.86 / 10.67 ms` | Усечена (плато receptive field, +30% BW) |
+| `s2d_c64b2_k5_m4` | A (`5×5`) | `162.0K` | `37.26` | `92.9 MB` | `36.34 dB` | `1.667` | `32.78 dB` | `3.711` | `32.52` / `0.0896` | `5.15 / 10.04 ms` | Усечена (доминируется `3×3`) |
+| `s2d_c64b3_k5_m4` | A (`5×5`) | `198.9K` | `45.76` | `121.1 MB` | `36.36 dB` | `1.685` | `32.92 dB` | `3.646` | `32.70` / `0.0858` | `6.42 / 11.31 ms` | Усечена (доминируется `3×3`) |
+| `unet_perf_m4` | B (`UNet`) | `373.5K` | **`8.55`** | `66.4 MB` | `36.24 dB` | `1.706` | `32.72 dB` | `3.750` | `32.52` / `0.0845` | `4.50 / 9.70 ms` | Усечена (узкое высокочастотное горлышко L0) |
+| `unet_quality_m4` | B (`UNet`) | `1.44M` | `16.60` | `78.4 MB` | `36.41 dB` | `1.634` | `32.86 dB` | `3.690` | `32.75` / **`0.0772`** | `5.34 / 10.42 ms` | Архивирована (см. визуальный аудит в §3.1) |
 
-### 3.1 Key Insights from the `S2D` vs. `UNet-AutoSR` Showdown
-1. **Why Multi-Scale `1.44M UNet-Quality` Excelled on TAA Sharpness & HUD**: With a `170 px` receptive field, `unet_quality_m4` achieved the **#1 `v3` AAA TAA perceptual LPIPS (`0.0772` vs `0.0864`)**, **#1 TAA Edge PSNR (`33.41 dB` vs `32.96 dB`)**, **#1 HUD PSNR (`16.34 / 16.84 dB`)**, and **#1 2D RPG PSNR (`25.48 / 23.71 dB`)**, while running in just `10.42 ms` F8 thanks to MemTile residency.
-2. **Why `s2d_c64b2_m4` (`96.4K`) Won Overall Production Selection**:
-   - For **`1.5×` (`720p → 1080p`)** non-integer spatial upscaling (`2×2 → 3×3` pixel mapping), keeping `64` full channels on the native `640×360` grid preserves exact sub-pixel phase alignment across only 4 `XINT8` conv stages — winning overall `v2` (`36.50` vs `36.41 dB`), `v3` (`32.98` vs `32.86 dB`), **8 out of 10 category LPIPS scores**, **temporal flicker stability (`3.606` vs `3.690`)**, and **latency (`9.56` vs `10.42 ms`)**.
-   - Crucially, **4× zoomed visual inspection** ([`results/comparisons/m5_visual/`](../results/comparisons/m5_visual/)) caught faint **`3×3` periodic grid artifacts on flat solid-color regions** in `unet_quality_m4` caused by XDNA 2 `nearest` `2×` upsampling interacting with `DepthToSpace(3)` `XINT8` quantization. Rather than shipping a 3rd tier with flat-area artifacts, we pruned cleanly to the 2 artifact-free Pareto winners (`perf` + `quality`) and archived `unet_autosr` weights & code in the repo for research reproducibility.
+### 3.1 Ключевые выводы из противостояния `S2D` vs. `UNet-AutoSR`
+1. **Почему multi-scale `1.44M UNet-Quality` превзошёл остальные по резкости TAA и HUD**: с receptive field `170 px` модель `unet_quality_m4` показала **1-е место по перцептивному LPIPS AAA TAA на `v3` (`0.0772` против `0.0864`)**, **1-е место по TAA Edge PSNR (`33.41 dB` против `32.96 dB`)**, **1-е место по HUD PSNR (`16.34 / 16.84 dB`)** и **1-е место по PSNR 2D RPG (`25.48 / 23.71 dB`)**, при этом выполняясь всего за `10.42 ms` F8 благодаря резидентности в MemTile.
+2. **Почему `s2d_c64b2_m4` (`96.4K`) победил в итоговом продакшн-отборе**:
+   - При нецелочисленном пространственном апскейлинге **`1.5×` (`720p → 1080p`)** (`2×2 → 3×3` маппинг пикселей) сохранение `64` полных каналов на нативной сетке `640×360` обеспечивает точное субпиксельное фазовое выравнивание всего на 4 стадах `XINT8` conv — итоговая победа на `v2` (`36.50` против `36.41 dB`), на `v3` (`32.98` против `32.86 dB`), **8 из 10 категорий по LPIPS**, **стабильность мерцания между кадрами (`3.606` против `3.690`)** и **латентность (`9.56` против `10.42 ms`)**.
+   - Что важно: **4× визуальный осмотр с увеличением** ([`results/comparisons/m5_visual/`](../results/comparisons/m5_visual/)) выявил слабые **`3×3` периодические сеточные артефакты на плоских однотонных цветовых областях** в `unet_quality_m4`, вызванные взаимодействием апскейлинга `nearest` `2×` XDNA 2 с квантованием `XINT8` `DepthToSpace(3)`. Вместо того чтобы выпускать третий уровень с артефактами в плоских областях, мы начисто усекли до 2 победителей по Парето без артефактов (`perf` + `quality`), а веса и код `unet_autosr` заархивировали в репозитории для воспроизводимости исследований.
 
 ---
 
-## 4. Physical ROG Xbox Ally X (25W Handheld TDP) APU Power-Wall & Bandwidth Analysis
+## 4. Анализ power-wall и пропускной способности APU на физическом ROG Xbox Ally X (портативный TDP 25W)
 
-On handheld APUs (`Ryzen AI Z2 Extreme`), CPU cores, Radeon 890M (`16 CU RDNA 3.5`), and XDNA 2 NPU share a unified **25W daily battery TDP** (`15–35W` configurable PPT) and a shared **128-bit LPDDR5X-8000** memory controller.
+На портативных APU (`Ryzen AI Z2 Extreme`) ядра CPU, Radeon 890M (`16 CU RDNA 3.5`) и NPU XDNA 2 делят единый **TDP 25W для повседневной работы от батареи** (настраиваемый PPT `15–35W`) и общий контроллер памяти **128-bit LPDDR5X-8000**.
 
-Using [`results/ally_x_hardware/xax_apu_power_wall_analysis.json`](../results/ally_x_hardware/xax_apu_power_wall_analysis.json), we quantified GPU ALU/memory throughput simultaneously while sweeping NPU architectures under default `auto` DPM:
+Используя [`results/ally_x_hardware/xax_apu_power_wall_analysis.json`](../results/ally_x_hardware/xax_apu_power_wall_analysis.json), мы измерили пропускную способность GPU ALU/памяти одновременно с перебором архитектур NPU при DPM по умолчанию `auto`:
 
-| Active NPU Workload | Params | Untiled DRAM RW | Concurrent GPU GFLOP/s (F8 / Saturated Δ%) | Concurrent NPU Mean (60Hz Duty%) | Margin to `16.67 ms` 60Hz Cliff |
+| Активная нагрузка NPU | Params | Untiled DRAM RW | Параллельная GFLOP/s GPU (F8 / насыщение, Δ%) | Среднее параллельной нагрузки NPU (60Hz, загрузка %) | Запас до предела `16.67 ms` (60Hz) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `Bypass (0% NPU)` | `0` | `0 MB` | `1328.6` / `1421.8 GFLOP/s` (`0.0%`) | `0.00 ms` (`0.0%`) | `16.67 ms` |
-| **`Perf (s2d_c64b1_m4)`** | **`59.5K`** | **`64.8 MB`** | **`~1195 GFLOP/s` (`-10% ~ -15%`)** | **`8.35 ms` (`50.1%`)** | **`+8.32 ms`** |
-| **`Quality (s2d_c64b2_m4)`** | **`96.4K`** | **`92.9 MB`** | **`1095.1 / 1098.9 GFLOP/s` (`-17.5% / -22.7%`)** | **`9.56 ms` (`57.4%`)** | **`+7.11 ms`** |
+| Обход (0% NPU) | `0` | `0 MB` | `1328.6` / `1421.8 GFLOP/s` (`0.0%`) | `0.00 ms` (`0.0%`) | `16.67 ms` |
+| **Perf (`s2d_c64b1_m4`)** | **`59.5K`** | **`64.8 MB`** | **`~1195 GFLOP/s` (`-10% ~ -15%`)** | **`8.35 ms` (`50.1%`)** | **`+8.32 ms`** |
+| **Quality (`s2d_c64b2_m4`)** | **`96.4K`** | **`92.9 MB`** | **`1095.1 / 1098.9 GFLOP/s` (`-17.5% / -22.7%`)** | **`9.56 ms` (`57.4%`)** | **`+7.11 ms`** |
 | `UNet-Quality (1.44M, MemTile)` | `1.44M` | `78.4 MB` | `1097.4 / 1108.3 GFLOP/s` (`-17.3% / -22.1%`) | `10.42 ms` (`62.5%`) | `+6.25 ms` |
-| *Legacy `s2d_xax60` (`C64B4`)* | *`170.3K`* | *`149.2 MB`* | *`976.5 / 986.8 GFLOP/s` (`-26.4% / -30.6%`)* | *`12.68 ms` (`76.1%`)* | *`+3.99 ms`* |
+| *Устаревший `s2d_xax60` (`C64B4`)* | *`170.3K`* | *`149.2 MB`* | *`976.5 / 986.8 GFLOP/s` (`-26.4% / -30.6%`)* | *`12.68 ms` (`76.1%`)* | *`+3.99 ms`* |
 
-**Hardware Finding**: Under default `auto` DPM, Radeon 890M `sclk` remained stable (`~2227–2278 MHz`); the primary cross-processor coupling is **shared LPDDR5X DRAM bandwidth**, not frequency throttling. Cutting DRAM traffic from `149.2 MB` (`s2d_xax60`) down to `92.9 MB` (`Quality`) and `64.8 MB` (`Perf`) recovers **`+112 to +210 GFLOP/s` (`+11% to +21%`) of concurrent Radeon 890M throughput** at 25W TDP!
-
----
-
-## 5. End-to-End Runtime Co-Design Highlights
-
-1. **Zero-Copy `DMA-BUF` + Native `NHWC UINT8` Contract**:
-   - Vulkan pre-pass (`cs_autosr_pre_s2d_u8.comp`) performs lossless `SpaceToDepth(2)` and `UINT8` quantization via coalesced `uint32` writes directly into a 5-slot `HOST_CACHED` GTT `DMA-BUF` ring shared with `autosr-dmabuf-daemon` via `SCM_RIGHTS` (`0` CPU `memcpy`, `0` ORT `Transpose`).
-2. **Single-Submit Vulkan Layer & Zero-Stall Frame Pacing (`vk_layer_linux_autosr.cpp`)**:
-   - Batches pre-pass + composite + swapchain copy into **1 `vkQueueSubmit` per frame**, skips redundant pre-pass dispatches under NPU backpressure, and smoothly transitions between **Coherent 1-Frame Upscaling** (`≤ 60–120 FPS`) and **Motion-Gated Spatial Fallback** (`> 120–300+ FPS` Mailbox) with **`0.258–0.282 ms` p99 frame-time jitter**.
-3. **10-Bit UE5 SDR (`VK_FORMAT_A2B10G10R10_UNORM_PACK32`) & `_SRGB` Exactness**:
-   - Dedicated `cs_autosr_composite_u8_d2s_r10a2.comp` shader handles UE5 10-bit swapchains natively (`fmt=64`), while alias `UNORM` image views + `vkCmdCopyImage` prevent double-sRGB gamma washout (`0` validation errors under `VK_LAYER_KHRONOS_validation`).
+**Вывод по аппаратной части**: при DPM по умолчанию `auto` частота `sclk` Radeon 890M оставалась стабильной (`~2227–2278 MHz`); основная связь между процессорами — **общая пропускная способность DRAM LPDDR5X**, а не троттлинг по частоте. Сокращение трафика DRAM с `149.2 MB` (`s2d_xax60`) до `92.9 MB` (`Quality`) и `64.8 MB` (`Perf`) возвращает **`+112 to +210 GFLOP/s` (`+11% to +21%`) параллельной пропускной способности Radeon 890M** при TDP 25W!
 
 ---
 
-## 6. Reproducing Evaluation, Training & NPU Quantization
+## 5. Ключевые решения end-to-end согласования рантайма
+
+1. **Zero-Copy `DMA-BUF` + нативный контракт `NHWC UINT8`**:
+   - Vulkan-предпроход (`cs_autosr_pre_s2d_u8.comp`) выполняет `SpaceToDepth(2)` и `UINT8`-квантование без потерь через объединённые записи `uint32` напрямую в 5-слотовое кольцо `DMA-BUF` GTT `HOST_CACHED`, разделяемое с `autosr-dmabuf-daemon` через `SCM_RIGHTS` (`0` CPU `memcpy`, `0` ORT `Transpose`).
+2. **Vulkan-слой с единственным submit-вызовом и frame pacing без стопов (`vk_layer_linux_autosr.cpp`)**:
+   - Объединяет pre-pass + composite + копию swapchain в **1 `vkQueueSubmit` на кадр**, пропускает избыточные диспетчеризации pre-pass при обратном давлении NPU и плавно переключается между **Coherent 1-Frame Upscaling** (`≤ 60–120 FPS`) и **Motion-Gated Spatial Fallback** (`> 120–300+ FPS` Mailbox) при джиттере p99 времени кадра **`0.258–0.282 ms`**.
+3. **10-битный UE5 SDR (`VK_FORMAT_A2B10G10R10_UNORM_PACK32`) и точность `_SRGB`**:
+   - Выделенный шейдер `cs_autosr_composite_u8_d2s_r10a2.comp` нативно обрабатывает 10-битные swapchain UE5 (`fmt=64`), а альясные представления `UNORM` + `vkCmdCopyImage` предотвращают двойное высветление sRGB-гаммы (`0` ошибок валидации под `VK_LAYER_KHRONOS_validation`).
+
+---
+
+## 6. Воспроизведение оценки, обучения и квантования под NPU
 
 ```bash
 # 1. Verify zero dataset/benchmark overlap
