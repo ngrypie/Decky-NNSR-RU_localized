@@ -2477,7 +2477,7 @@ static VkResult VKAPI_CALL hooked_CreateSwapchainKHR(
                 std::fprintf(stderr,
                     "[VK_LAYER_LINUX_autosr] WARN: 1280x720 swapchain skipped because ENABLE_GAMESCOPE_WSI=0 (e.g. ~/.lsfg)\n");
                 write_last_warning(
-                    "Gamescope WSI отключён (ENABLE_GAMESCOPE_WSI=0, напр. ~/.lsfg): 720p не станет 1080p. Снимите ограничение кнопкой и перезайдите в игру.");
+                    "Gamescope WSI отключён (ENABLE_GAMESCOPE_WSI=0, напр. ~/.lsfg): 720p не станет 1080p. Снимите ограничение кнопкой и перезапустите игру.");
             }
         }
         std::fprintf(stderr, "[VK_LAYER_LINUX_autosr] Pass-through swapchain %ux%u fmt=%d cs=%d\n",
