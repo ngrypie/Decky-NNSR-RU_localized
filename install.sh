@@ -19,9 +19,9 @@ BASE_DIR="${AUTOSR_BASE_DIR:-${TARGET_HOME}/Linux-Auto-SR}"
 REPO_DST="${BASE_DIR}/repo"
 
 echo "=================================================================="
-echo " Decky-NNSR Installer — 720p -> 1080p AMD XDNA 2 NPU Super-Res"
-echo " Target User : ${TARGET_USER}"
-echo " Install Dir : ${BASE_DIR}"
+echo " Установщик Decky-NNSR — супер-разрешение 720p -> 1080p на NPU AMD XDNA 2"
+echo " Пользователь      : ${TARGET_USER}"
+echo " Каталог установки : ${BASE_DIR}"
 echo "=================================================================="
 
 mkdir -p \
@@ -35,15 +35,15 @@ mkdir -p \
 
 # 1. Sync repository into ~/Linux-Auto-SR/repo if running from a separate clone directory
 if [ "$(realpath "${SCRIPT_DIR}")" != "$(realpath -m "${REPO_DST}")" ]; then
-  echo "=== [1/5] Syncing repository & trained XINT8 weights to ${REPO_DST} ==="
+  echo "=== [1/5] Синхронизация репозитория и обученных XINT8-весов в ${REPO_DST} ==="
   mkdir -p "${REPO_DST}"
   rsync -a --delete --exclude '.git' --exclude 'node_modules' "${SCRIPT_DIR}/" "${REPO_DST}/"
 else
-  echo "=== [1/5] Repository already located at ${REPO_DST} ==="
+  echo "=== [1/5] Репозиторий уже находится в ${REPO_DST} ==="
 fi
 
 # 2. Install prebuilt libc.so.6-only Vulkan Swapchain Layer + Implicit Layer Manifest
-echo "=== [2/5] Installing VK_LAYER_LINUX_autosr (zero-copy 720p -> 1080p Vulkan layer) ==="
+echo "=== [2/5] Установка VK_LAYER_LINUX_autosr (zero-copy Vulkan-слой 720p -> 1080p) ==="
 PREBUILT_SO="${REPO_DST}/prebuilt/linux-x86_64/libVkLayer_linux_autosr.so"
 if [ -s "${PREBUILT_SO}" ]; then
   cp -f "${PREBUILT_SO}" "${BASE_DIR}/vulkan_layer/libVkLayer_linux_autosr.so"
@@ -51,7 +51,7 @@ if [ -s "${PREBUILT_SO}" ]; then
   # Drop stale warning file that may hold text written by a previous layer version
   rm -f "${BASE_DIR}/run/last_warning.txt"
 else
-  echo "[ERROR] Missing ${PREBUILT_SO}" >&2
+  echo "[ОШИБКА] Отсутствует ${PREBUILT_SO}" >&2
   exit 1
 fi
 
@@ -73,7 +73,7 @@ cat <<EOF > "${TARGET_HOME}/.local/share/vulkan/implicit_layer.d/VkLayer_linux_a
 EOF
 
 # 3. Build / Extract 100% Native Host XDNA 2 SDK & Daemon (Zero Runtime Containers!)
-echo "=== [3/5] Checking Native Host XDNA 2 NPU SDK & Daemon ==="
+echo "=== [3/5] Проверка нативного XDNA 2 NPU SDK и демона на хосте ==="
 SDK_DIR="${BASE_DIR}/native_sdk"
 NEED_SDK_BUILD=0
 if [ ! -x "${BASE_DIR}/bin/autosr_dmabuf_daemon.bin" ] || [ ! -d "${SDK_DIR}/ryzenai" ]; then
@@ -92,7 +92,7 @@ if [ "${NEED_SDK_BUILD}" -eq 1 ]; then
     echo "  -> Extracting self-contained Native Host XDNA 2 SDK via one-time build container..."
     if ! distrobox list 2>/dev/null | grep -q "autosr-npu"; then
       distrobox create --yes --name autosr-npu --image ubuntu:24.04 \
-        --additional-flags "--device=/dev/accel/accel0 --device=/dev/dri --group-add=render --group-add=video"
+        --additional-flags "--device=/dev/accel/accel0 --device=/dev/dri --group-add=video"
     fi
 
     distrobox enter autosr-npu -- bash -lc "
@@ -102,7 +102,8 @@ if [ "${NEED_SDK_BUILD}" -eq 1 ]; then
         sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq build-essential cmake ninja-build unzip libvulkan-dev glslang-tools libdrm-dev
         TMPD=\$(mktemp -d)
         unzip -q '${XRT_ZIP}' -d \"\${TMPD}\"
-        sudo apt-get install -y \"\${TMPD}\"/*xrt*.deb \"\${RAI_DEB}\"
+        echo \"ryzen-ai-runtime ryzen-ai-runtime/accepted-amd-eula boolean true\" | sudo debconf-set-selections
+        sudo apt-get install -y \"\${TMPD}\"/*xrt*.deb \"${RAI_DEB}\"
         rm -rf \"\${TMPD}\"
       else
         sudo apt-get update -qq
@@ -157,17 +158,17 @@ PYEOF
     # Immediately stop the build container so 0 containers run at runtime!
     podman stop autosr-npu >/dev/null 2>&1 || true
   else
-    echo "  [NOTE] Native AMD Ryzen AI 1.9.0 SDK not yet extracted at ${SDK_DIR}."
-    echo "         To enable hardware XDNA 2 NPU execution on a fresh Bazzite install:"
-    echo "         1) Download AMD's official Linux NPU packages into ~/Downloads:"
+    echo "  [ПРИМЕЧАНИЕ] Нативный SDK AMD Ryzen AI 1.9.0 ещё не развёрнут в ${SDK_DIR}."
+    echo "         Чтобы включить аппаратное выполнение на NPU XDNA 2 при чистой установке Bazzite:"
+    echo "         1) Скачайте официальные Linux-пакеты NPU AMD в ~/Downloads:"
     echo "            - RAI_1.9_Linux_NPU_XRT.zip"
     echo "            - ryzen-ai-runtime_1.9.0-1_amd64.deb"
-    echo "         2) Re-run: bash ${REPO_DST}/install.sh"
+    echo "         2) Запустите снова: bash ${REPO_DST}/install.sh"
   fi
 fi
 
 # 4. Write 100% Native Host Wrapper Scripts
-echo "=== [4/5] Generating native host launcher wrappers in ${BASE_DIR}/bin ==="
+echo "=== [4/5] Создание обёрток-загрузчиков нативного хоста в ${BASE_DIR}/bin ==="
 cat <<EOF > "${BASE_DIR}/bin/autosr-env.sh"
 #!/usr/bin/env bash
 export AUTOSR_BASE_DIR="${BASE_DIR}"
@@ -227,18 +228,18 @@ EOF
 fi
 
 # 5. Install Pre-Built Decky Loader 3.x Plugin
-echo "=== [5/5] Installing Decky Loader 3.x Quick Access Menu Plugin ==="
+echo "=== [5/5] Установка плагина меню быстрого доступа Decky Loader 3.x ==="
 if [ -d "${TARGET_HOME}/homebrew" ]; then
   bash "${REPO_DST}/deployment/decky_plugin/install_local_decky.sh"
 else
-  echo "  [NOTE] Decky Loader (~/homebrew) not detected yet. Install Decky Loader first, then run:"
+  echo "  [ПРИМЕЧАНИЕ] Decky Loader (~/homebrew) ещё не обнаружен. Сначала установите Decky Loader, затем выполните:"
   echo "         bash ${REPO_DST}/deployment/decky_plugin/install_local_decky.sh"
 fi
 
 echo ""
 echo "=================================================================="
-echo " Installation Complete!"
-echo " - Open Steam Quick Access Menu (...) -> Linux Auto SR"
-echo " - Set in-game resolution to 1280x720 (Windowed or Fullscreen)"
-echo " - Enjoy 60 FPS Quality (s2d_c64b2_m4) / 120Hz Perf (s2d_c64b1_m4) XDNA 2 NPU Super-Resolution!"
+echo " Установка завершена!"
+echo " - Откройте меню быстрого доступа Steam (...) -> Linux Auto SR"
+echo " - Установите разрешение в игре 1280x720 (в окне или полноэкранном)"
+echo " - Наслаждайтесь 60 FPS Quality (s2d_c64b2_m4) / 120Hz Perf (s2d_c64b1_m4) — супер-разрешение на NPU XDNA 2!"
 echo "=================================================================="
