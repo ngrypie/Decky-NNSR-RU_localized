@@ -1,6 +1,6 @@
 {
   "name": "linux-autosr-decky",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "description": "Decky Loader 3.x plugin for Linux Auto SR (720p -> 1080p AMD XDNA 2 NPU Super-Resolution)",
   "type": "module",
   "scripts": {
