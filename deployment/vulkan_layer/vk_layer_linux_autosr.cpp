@@ -588,6 +588,9 @@ struct SwapchainState {
     std::atomic<float> cfg_sharpness{0.0f};
     std::atomic<uint32_t> cfg_pacing_mode{0}; // 0=auto, 1=coherent_1f, 2=zero_lag
     std::atomic<bool> cfg_show_overlay{false};
+    // Смещения баннера оверлея от левого верхнего угла кадра, px (live cfg, 09.12.2026).
+    std::atomic<int32_t> cfg_overlay_x{16};
+    std::atomic<int32_t> cfg_overlay_y{16};
     std::atomic<uint32_t> cfg_capture_id{0};
 
     // Present-thread state
@@ -877,6 +880,8 @@ static void write_telemetry_json_atomic(SwapchainState& st, bool is_active) {
         "  \"upscaling_enabled\": %s,\n"
         "  \"daemon_online\": %s,\n"
         "  \"show_overlay\": %s,\n"
+        "  \"overlay_x\": %d,\n"
+        "  \"overlay_y\": %d,\n"
         "  \"app_res\": \"%ux%u\",\n"
         "  \"out_res\": \"%ux%u\",\n"
         "  \"fps\": %.1f,\n"
@@ -905,6 +910,8 @@ static void write_telemetry_json_atomic(SwapchainState& st, bool is_active) {
         st.cfg_enabled.load(std::memory_order_relaxed) ? "true" : "false",
         st.daemon_online.load(std::memory_order_relaxed) ? "true" : "false",
         st.cfg_show_overlay.load(std::memory_order_relaxed) ? "true" : "false",
+        st.cfg_overlay_x.load(std::memory_order_relaxed),
+        st.cfg_overlay_y.load(std::memory_order_relaxed),
         st.app_extent.width, st.app_extent.height,
         st.real_extent.width, st.real_extent.height,
         st.recent_fps.load(std::memory_order_relaxed),
@@ -974,6 +981,16 @@ static void poll_decky_live_config(SwapchainState& st) {
                 if (std::strncmp(v, "coherent_1f", 11) == 0 || v[0] == '1') pm = 1;
                 else if (std::strncmp(v, "zero_lag", 8) == 0 || v[0] == '2') pm = 2;
                 st.cfg_pacing_mode.store(pm, std::memory_order_relaxed);
+            } else if (std::strncmp(line, "overlay_x=", 10) == 0) {
+                int ox = std::atoi(line + 10);
+                if (ox < 0) ox = 0;
+                if (ox > 4096) ox = 4096;  // тот же кламп, что у бэкенда (ревью 09.12.2026)
+                st.cfg_overlay_x.store(ox, std::memory_order_relaxed);
+            } else if (std::strncmp(line, "overlay_y=", 10) == 0) {
+                int oy = std::atoi(line + 10);
+                if (oy < 0) oy = 0;
+                if (oy > 4096) oy = 4096;
+                st.cfg_overlay_y.store(oy, std::memory_order_relaxed);
             } else if (std::strncmp(line, "show_overlay=", 13) == 0) {
                 st.cfg_show_overlay.store(std::atoi(line + 13) != 0, std::memory_order_relaxed);
             } else if (allow_capture_id && std::strncmp(line, "capture_id=", 11) == 0) {
@@ -1912,6 +1929,8 @@ static void dump_bypass_sr_ppm(
             VkBufferImageCopy reg{};
             reg.bufferOffset = size_t(idx) * st.osd_slice_stride;
             reg.imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1};
+            // Снимок для сравнения кадров: фиксированная позиция — это дамп для
+            // офлайн-сравнения, а не размещение оверлея в игре (ревью 09.12.2026).
             reg.imageOffset = {16, 16, 0};
             reg.imageExtent = {SwapchainState::OSD_W, SwapchainState::OSD_H, 1};
             dd.cmd_copy_buf_to_img(cmd, st.osd_buf, tmp_img, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &reg);
@@ -2830,7 +2849,17 @@ static VkResult VKAPI_CALL hooked_QueuePresentKHR(VkQueue queue, const VkPresent
         VkBufferImageCopy region{};
         region.bufferOffset = size_t(idx) * st->osd_slice_stride;
         region.imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1};
-        region.imageOffset = {16, 16, 0};
+        // Смещения из настроек размещения оверлея (live cfg overlay_x/overlay_y);
+        // кламп по real_extent, чтобы баннер не уходил за кадр (09.12.2026).
+        int32_t ox = st->cfg_overlay_x.load(std::memory_order_relaxed);
+        int32_t oy = st->cfg_overlay_y.load(std::memory_order_relaxed);
+        const int32_t max_ox = std::max<int32_t>(0, int32_t(st->real_extent.width) - int32_t(SwapchainState::OSD_W));
+        const int32_t max_oy = std::max<int32_t>(0, int32_t(st->real_extent.height) - int32_t(SwapchainState::OSD_H));
+        region.imageOffset = {
+            std::clamp<int32_t>(ox, 0, max_ox),
+            std::clamp<int32_t>(oy, 0, max_oy),
+            0,
+        };
         region.imageExtent = {SwapchainState::OSD_W, SwapchainState::OSD_H, 1};
         dd.cmd_copy_buf_to_img(c, st->osd_buf, st->real_imgs[idx], VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
     };

@@ -1,0 +1,13 @@
+# Linux Auto SR — плагин Decky: доступ к xrt-smi без пароля.
+#
+# Зачем: бэкенд плагина Decky Loader v4 работает от пользователя deck и наследует
+# RLIMIT_MEMLOCK=8 MiB юнита plugin_loader.service. При этом xrt-smi нужно
+# 64-MiB mmap устройства NPU (даже для «--version» — опрос прошивки), а
+# «configure --pmode» требует root (DRM_IOCTL_AMDXDNA_SET_STATE → EACCES для deck).
+# sudo даёт root и PAM-квоту 2 GiB memlock (/etc/security/limits.d).
+#
+# Правила намеренно узкие: только «--version» и «configure --pmode» с известными
+#
+# Установлено: 2026-12-08 (плагин Linux Auto SR).
+# Откат: sudo rm /etc/sudoers.d/90-linux-autosr-xrt
+deck ALL=(root) NOPASSWD: /home/deck/Linux-Auto-SR/bin/autosr-xrt-smi --version, /home/deck/Linux-Auto-SR/bin/autosr-xrt-smi configure --pmode default, /home/deck/Linux-Auto-SR/bin/autosr-xrt-smi configure --pmode powersaver, /home/deck/Linux-Auto-SR/bin/autosr-xrt-smi configure --pmode balanced, /home/deck/Linux-Auto-SR/bin/autosr-xrt-smi configure --pmode performance, /home/deck/Linux-Auto-SR/bin/autosr-xrt-smi configure --pmode turbo

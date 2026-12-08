@@ -7,7 +7,6 @@ Manages 100% NATIVE Bazzite host execution (ZERO Distrobox at runtime!):
       * Per-game: ~/Linux-Auto-SR/run/per_game/app_<SteamAppId>.cfg
   - User implicit Vulkan layer manifest: ~/.local/share/vulkan/implicit_layer.d/VkLayer_linux_autosr.json
   - Reversible ~/.lsfg + ~/.config/lsfg-vk/workarounds.json Gamescope WSI conflict fixer & restorer
-  - One-click Faugus Launcher Flatpak socket override (Steam & Faugus UMU/Proton repack games)
 """
 
 from __future__ import annotations
@@ -23,9 +22,10 @@ except ImportError:  # Non-POSIX environments
 import shutil
 import signal
 import subprocess
+import threading
 import time
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 try:
     import decky  # type: ignore
@@ -47,32 +47,94 @@ except ImportError:  # Local pytest / workstation import without Decky runtime
     decky = _FallbackDecky()
 
 
-VALID_PROFILES = ("perf", "quality")
-LEGACY_PROFILE_MAP = {
-    "nano": "perf",
-    "balanced": "quality",
-    "xax60": "quality",
+DEFAULT_PROFILE = "quality"
+
+# Плагин предлагает РОВНО ДВЕ модели (исходный набор: Quality и Perf).
+# profile -> файл в model_dir; демон запускается с явным --model <путь>.
+VALID_PROFILES: tuple = ("quality", "perf")
+PROFILE_MODEL_FILE: Dict[str, str] = {
+    "quality": "s2d_c64b2_m4_pureconv_xint8_u8io.onnx",
+    "perf": "s2d_c64b1_m4_pureconv_xint8_u8io.onnx",
 }
+DEFAULT_MODEL = PROFILE_MODEL_FILE[DEFAULT_PROFILE]
+
+# Легаси-профили (до разделения Quality/Perf) -> текущий набор (исходная _normalize_profile).
+LEGACY_PROFILE_MAP: Dict[str, str] = {"nano": "perf", "balanced": "quality", "xax60": "quality"}
+
+# Миграция с промежуточного ключа "model" (файл из временного 7-модельного whitelist) в profile:
+MODEL_FILE_TO_PROFILE: Dict[str, str] = {v: k for k, v in PROFILE_MODEL_FILE.items()}
+LEGACY_FILE_PREFIXES: Tuple[Tuple[str, str], ...] = (
+    ("s2d_c64b1", "perf"),
+    ("s2d_nano", "perf"),
+    ("s2d_c64b2", "quality"),
+    ("s2d_balanced", "quality"),
+    ("s2d_xax60", "quality"),
+)
+
+VALID_PMODES = ("default", "powersaver", "balanced", "performance", "turbo")
 VALID_PACING_MODES = ("auto", "coherent_1f", "zero_lag")
-PER_GAME_FIELDS = ("enabled", "profile", "pacing_mode", "res_gain", "sharpness", "show_overlay")
-FAUGUS_FLATPAK_ID = "io.github.Faugus.faugus-launcher"
+
+PER_GAME_FIELDS = ("enabled", "profile", "npu_pmode", "pacing_mode", "res_gain",
+                   "sharpness", "show_overlay", "overlay_x", "overlay_y")
 
 
 def _normalize_profile(profile: Any) -> str:
     p = str(profile or "").strip().lower()
     p = LEGACY_PROFILE_MAP.get(p, p)
-    return p if p in VALID_PROFILES else "quality"
+    return p if p in VALID_PROFILES else DEFAULT_PROFILE
+
+
+def _profile_from_model_file(model: Any) -> Optional[str]:
+    """Файл (эпоха промежуточного ключа model) -> profile; None если не распознан."""
+    name = str(model or "").strip()
+    if name in MODEL_FILE_TO_PROFILE:
+        return MODEL_FILE_TO_PROFILE[name]
+    for prefix, prof in LEGACY_FILE_PREFIXES:
+        if name.startswith(prefix):
+            return prof
+    return None
+
+
+# xrt-smi: кандидаты бинарника по порядку (спека §2.5); первый найденный — рабочий.
+XRT_SMI_PROBE_TMO = 5.0        # сек, таймаут пробы «xrt-smi --version»
+XRT_SMI_APPLY_TMO = 10.0       # сек, таймаут «xrt-smi configure --pmode»
+PMODE_RECACHE_S = 30.0         # TTL кэша пробы
+PMODE_STABLE_POLLS = 2         # debounce: сколько poll-ов подряд должен держаться (app_id, pmode)
+PMODE_ERROR_MAX_LEN = 160      # обрезка текста ошибки для UI
+# PATH для подпроцессов плагина: environ бэкенда Decky v4 «обнулён» (остаются лишь
+# DECKY_*-переменные), поэтому PATH/LANG задаём явно (08.12.2026, «Рогалик»).
+DEFAULT_SUBPROCESS_PATH = "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+# sysfs источников питания (проверка «подключено ли питание от сети» для Turbo-pmode).
+POWER_SUPPLY_DIR = Path("/sys/class/power_supply")
+
+# Установка xrt-smi в один клик: каноничный инсталлятор проекта (идемпотентный;
+# ставит XRT 2.26 + Ryzen AI Runtime). Кандидаты ищутся в base_dir по порядку.
+XRT_INSTALL_SCRIPT_CANDIDATES = (
+    "repo/scripts/setup_ally_x_target.sh",
+    "scripts/setup_ally_x_target.sh",
+)
+# Маркеры этапов «=== [N/4] ...» в выводе инсталлятора -> текст стадии для UI.
+XRT_INSTALL_STAGES: Dict[int, str] = {
+    1: "Подготовка контейнера autosr-npu (Distrobox)…",
+    2: "Установка пакетов сборки и зависимостей…",
+    3: "Скачивание и установка XRT 2.26 (xrt-smi, ~90 МБ)…",
+    4: "Установка Ryzen AI Runtime 1.9 (~2.4 ГБ)…",
+}
+XRT_INSTALL_LOG_TAIL = 40      # сколько последних строк лога показывать в UI
 
 
 def _default_global_state() -> Dict[str, Any]:
     return {
         "enabled": True,
         "global_inject": True,
-        "profile": "quality",
+        "profile": DEFAULT_PROFILE,
+        "npu_pmode": "default",
         "pacing_mode": "auto",
         "res_gain": 1.0,
         "sharpness": 0.0,
         "show_overlay": False,
+        "overlay_x": 16,
+        "overlay_y": 16,
         "debug_mode": False,
         "capture_id": 0,
         "per_game": {},
@@ -126,6 +188,36 @@ class Plugin:
                 if st_home.st_uid > 0:
                     self.target_uid, self.target_gid = st_home.st_uid, st_home.st_gid
 
+        # xrt-smi / NPU pmode runtime state (не персистится; см. §A.5 architecture)
+        self._xrt_smi_cache: Optional[Dict[str, Any]] = None
+        self._xrt_smi_probe_ts: float = 0.0
+        self._xrt_smi_last_logged: Optional[Dict[str, Any]] = None
+        self._pmode_last_observed: Tuple[str, str] = ("", "")   # (app_id, eff_pmode)
+        self._pmode_stable_count: int = 0
+        self._pmode_last_attempted: str = ""                    # последняя ПРОБОВАННАЯ команда (независимо от успеха)
+        self._pmode_applied: str = ""                           # для ответа npu_pmode_applied
+        self._pmode_apply_error: str = ""                       # для ответа npu_pmode_error
+        # Последний наблюдавшийся статус питания для детекции события «батарея → сеть»
+        # (автовбор Турбо при подключении шнура, 09.12.2026). None — ещё не опрашивали.
+        self._last_ac_online: Optional[bool] = None
+
+        # Установка xrt-smi в один клик (фон; статус опрашивается RPC-ом get_xrt_install_status).
+        # RLock: snapshot-методы вызываются и из-под захваченного замка (невозвратный Lock дал бы дедлок).
+        self._xrt_install_lock = threading.RLock()
+        self._xrt_install: Dict[str, Any] = {
+            "running": False,
+            "progress": 0,
+            "stage": "",
+            "message": "",
+            "exit_code": None,
+            "log_tail": [],
+        }
+
+        decky.logger.info(
+            f"Linux Auto SR backend: user_home={self.user_home}, base_dir={self.base_dir}, "
+            f"euid={os.geteuid()}, target_uid={self.target_uid}"
+        )
+
         self._state: Dict[str, Any] = _default_global_state()
         self._daemon_proc: Optional[subprocess.Popen] = None
         self._load_state()
@@ -168,20 +260,22 @@ class Plugin:
         self._chown_to_user(tmp)
         os.replace(tmp, path)
 
-    def _resolve_active_model(self, profile: str) -> str:
-        norm = _normalize_profile(profile)
-        if norm == "perf":
-            return "s2d_c64b1_m4_pureconv_xint8_u8io.onnx"
-        return "s2d_c64b2_m4_pureconv_xint8_u8io.onnx"
-
     def _load_state(self) -> None:
+        """Загрузка состояния с идемпотентной безверсионной миграцией.
+
+        Ключи-эпохи: «profile» (исходный), «model» (промежуточный, значения — имена файлов
+        из временного 7-модельного whitelist). Оба сводятся к «profile» ∈ {quality, perf};
+        ключ «model» в итоговое состояние НЕ попадает. Per-game npu_pmode при отсутствии
+        НЕ досеивается (эффект falls back к глобальному, решение §0.4).
+        """
         if self.state_path.exists():
             try:
                 loaded = json.loads(self.state_path.read_text())
+                if not isinstance(loaded, dict):
+                    raise ValueError("saved state is not a JSON object")
                 for k in (
                     "enabled",
                     "global_inject",
-                    "profile",
                     "pacing_mode",
                     "res_gain",
                     "sharpness",
@@ -191,14 +285,62 @@ class Plugin:
                 ):
                     if k in loaded:
                         self._state[k] = loaded[k]
-                self._state["profile"] = _normalize_profile(self._state.get("profile"))
+                # Смещения оверлея: int с клампом 0..4096 — битое/NULL-значение из
+                # файла не должно ронять int(...) в get_state (ревью 09.12.2026).
+                for k in ("overlay_x", "overlay_y"):
+                    if k in loaded:
+                        try:
+                            self._state[k] = max(0, min(4096, int(loaded[k])))
+                        except (TypeError, ValueError):
+                            decky.logger.warning(
+                                f"Bad saved value for {k}: {loaded[k]!r} — используется дефолт"
+                            )
+                # profile: текущий ключ; при его отсутствии — миграция из «model» или legacy-профиля
+                raw_profile = loaded.get("profile")
+                raw_model = loaded.get("model")
+                if isinstance(raw_profile, str):
+                    self._state["profile"] = _normalize_profile(raw_profile)
+                    if raw_profile.lower() not in VALID_PROFILES:
+                        decky.logger.warning(
+                            f"Legacy profile '{raw_profile}' migrated to '{self._state['profile']}'"
+                        )
+                elif isinstance(raw_model, str):
+                    migrated = _profile_from_model_file(raw_model)
+                    if migrated is None:
+                        decky.logger.warning(f"Unrecognized model '{raw_model}', fallback to default profile")
+                    self._state["profile"] = migrated or DEFAULT_PROFILE
+                    if migrated:
+                        decky.logger.warning(f"Model '{raw_model}' migrated to profile '{migrated}'")
+                else:
+                    self._state["profile"] = DEFAULT_PROFILE
+                pmode = loaded.get("npu_pmode")
+                self._state["npu_pmode"] = pmode if pmode in VALID_PMODES else "default"
                 if isinstance(loaded.get("per_game"), dict):
                     cleaned: Dict[str, Dict[str, Any]] = {}
                     for app_id, entry in loaded["per_game"].items():
                         if isinstance(entry, dict) and str(app_id).strip():
                             item = dict(entry)
-                            if "profile" in item:
-                                item["profile"] = _normalize_profile(item["profile"])
+                            legacy_profile = item.pop("profile", None)
+                            item_model = item.pop("model", None)   # ключ «model» всегда удаляется
+                            if isinstance(legacy_profile, str):
+                                item["profile"] = _normalize_profile(legacy_profile)
+                            elif isinstance(item_model, str):
+                                migrated = _profile_from_model_file(item_model)
+                                if migrated is None:
+                                    decky.logger.warning(
+                                        f"Unrecognized model '{item_model}' in per-game entry '{app_id}', "
+                                        "fallback to global profile"
+                                    )
+                                    # нет распознанного значения -> ключ не добавляем (эффект = глобальный профиль)
+                                else:
+                                    item["profile"] = migrated
+                            # нет ни profile, ни model -> ключ не добавлять (эффект = глобальный профиль, §0.4)
+                            pg_pmode = item.get("npu_pmode")
+                            if isinstance(pg_pmode, str) and pg_pmode in VALID_PMODES:
+                                pass   # оставить как есть
+                            elif "npu_pmode" in item:
+                                item["npu_pmode"] = "default"
+                            # нет ключа -> НЕ досеивать (эффект falls back к глобальному, §0.4)
                             cleaned[str(app_id).strip()] = item
                     self._state["per_game"] = cleaned
             except Exception as exc:
@@ -210,9 +352,10 @@ class Plugin:
             f"enabled={1 if cfg.get('enabled', True) else 0}",
             f"res_gain={float(cfg.get('res_gain', 1.0)):.3f}",
             f"sharpness={float(cfg.get('sharpness', 0.0)):.3f}",
-            f"profile={_normalize_profile(cfg.get('profile', 'quality'))}",
             f"pacing_mode={cfg.get('pacing_mode', 'auto')}",
             f"show_overlay={1 if cfg.get('show_overlay', False) else 0}",
+            f"overlay_x={int(cfg.get('overlay_x', 16))}",
+            f"overlay_y={int(cfg.get('overlay_y', 16))}",
         ]
         if include_capture_id:
             lines.append(f"capture_id={int(cfg.get('capture_id', 0))}")
@@ -413,12 +556,6 @@ class Plugin:
         }
         manifest_text = json.dumps(manifest, indent=2) + "\n"
         self._atomic_write_text(self.implicit_layer_json, manifest_text)
-        faugus_app_root = self.user_home / ".var" / "app" / FAUGUS_FLATPAK_ID
-        if faugus_app_root.exists():
-            faugus_manifest = (
-                faugus_app_root / "data" / "vulkan" / "implicit_layer.d" / "VkLayer_linux_autosr.json"
-            )
-            self._atomic_write_text(faugus_manifest, manifest_text)
 
     def _user_systemd_run(self, args: List[str]) -> Optional[subprocess.CompletedProcess]:
         if not self.manage_processes or shutil.which("systemctl") is None:
@@ -467,13 +604,307 @@ class Plugin:
         self._daemon_proc = None
         subprocess.run(["pkill", "-f", r"^/.*/autosr_dmabuf_daemon\.bin"], capture_output=True)
 
-    def _start_daemon(self, profile_override: Optional[str] = None) -> None:
+    def _find_xrt_smi(self) -> Optional[Path]:
+        """4 кандидата бинарника xrt-smi по порядку (§A.1, спека §2.5); первый существующий — рабочий."""
+        which_path = shutil.which("xrt-smi")
+        candidates: List[Optional[Path]] = [
+            Path(which_path) if which_path else None,
+            self.base_dir / "bin" / "autosr-xrt-smi",
+            Path("/opt/xilinx/xrt/bin/xrt-smi"),
+            self.base_dir / "native_sdk" / "xrt" / "bin" / "unwrapped" / "xrt-smi",
+        ]
+        for cand in candidates:
+            if cand is not None and cand.exists():
+                return cand
+        return None
+
+    def _xrt_smi_env(self) -> Dict[str, str]:
+        """Детерминированное окружение для подпроцессов xrt-smi.
+
+        Decky v4 запускает бэкенды плагинов с «обнулённым» environ (остаются только
+        DECKY_*-переменные; проверено на «Рогалике» 08.12.2026: /proc/<pid>/environ),
+        поэтому на наследуемое окружение полагаться нельзя. Обёртка autosr-xrt-smi сама
+        проставляет LD_LIBRARY_PATH/PATH (source autosr-env.sh), но:
+          * shebang «#!/usr/bin/env bash» требует РАБОЧИЙ PATH для поиска bash;
+          * HOME нужен XRT-библиотекам для конфигурации.
+        """
+        return {
+            "HOME": str(self.user_home),
+            "PATH": DEFAULT_SUBPROCESS_PATH,
+            "LANG": "C.UTF-8",
+        }
+
+    def _read_ac_online(self) -> Optional[bool]:
+        """Подключено ли питание от сети: «online» у источника type=Mains в
+        POWER_SUPPLY_DIR (08.12.2026, «Рогалик»: AC0). None — источник не найден
+        (не-Linux/нет sysfs): UI в этом случае не ограничивает выбор режимов."""
+        try:
+            entries = list(POWER_SUPPLY_DIR.iterdir())
+        except OSError:
+            return None
+        for d in entries:
+            try:
+                if (d / "type").read_text().strip() != "Mains":
+                    continue
+                return (d / "online").read_text().strip() == "1"
+            except OSError:
+                continue
+        return None
+
+    def _reset_turbo_offline(self, cur: Dict[str, Any], ac_online: Optional[bool]) -> bool:
+        """Автоматический сброс Турбо → «Производительность» при отключении шнура
+        питания (08.12.2026).
+
+        Турбо требует подключения к сети: без сети UI запрещает его выбор, но если
+        Турбо уже был выбран в момент отключения шнура, эффективная область
+        сбрасывается на «performance» и сохраняется в той же области (запись
+        per-game текущей игры либо глобальное состояние). Срабатывает один раз на
+        событие: после сброса в состоянии уже нет «turbo». Возвращает True, если
+        сброс был выполнен; ac_online=None (нет sysfs) сброса не вызывает."""
+        if ac_online is not False:
+            return False
+        app_id = str(cur.get("app_id") or "")
+        if cur.get("use_per_game") and app_id:
+            pg = self._state.get("per_game", {}).get(app_id)
+            if pg is not None and pg.get("npu_pmode") == "turbo":
+                pg["npu_pmode"] = "performance"
+                self._save_state_and_live_cfg()
+                decky.logger.warning(
+                    f"NPU pmode auto-reset: turbo -> performance "
+                    f"(устройство от батареи; per-game app_id={app_id})"
+                )
+                return True
+        if self._state.get("npu_pmode") == "turbo":
+            self._state["npu_pmode"] = "performance"
+            self._save_state_and_live_cfg()
+            decky.logger.warning(
+                "NPU pmode auto-reset: turbo -> performance (устройство от батареи; глобально)"
+            )
+            return True
+        return False
+
+    def _auto_turbo_on_ac(self, cur: Dict[str, Any], ac_online: Optional[bool]) -> bool:
+        """Автоматический выбор Турбо при подключении шнура питания (09.12.2026,
+        симметрично _reset_turbo_offline).
+
+        Срабатывает РОВНО на событие «батарея → сеть» (предыдущий опрос False,
+        текущий True): эффективная область (пер-игровая запись текущей игры при
+        включённых индивидуальных настройках, иначе глобальное состояние)
+        переключается на «turbo» и сохраняется. На первом опросе (предыдущий
+        статус неизвестен, None) НЕ срабатывает — иначе каждый запуск QAM
+        навязывал бы турбо вместо выбора пользователя. Возвращает True, если
+        переключение выполнено; применение — через штатный debounce
+        _sync_npu_pmode на том же/следующем poll."""
+        if ac_online is not True or self._last_ac_online is not False:
+            return False
+        app_id = str(cur.get("app_id") or "")
+        if cur.get("use_per_game") and app_id:
+            pg = self._state.get("per_game", {}).get(app_id)
+            if pg is not None:
+                if pg.get("npu_pmode") != "turbo":
+                    pg["npu_pmode"] = "turbo"
+                    self._save_state_and_live_cfg()
+                    decky.logger.warning(
+                        f"NPU pmode auto-select: -> turbo (подключено питание; per-game app_id={app_id})"
+                    )
+                    return True
+                return False
+        if self._state.get("npu_pmode") != "turbo":
+            self._state["npu_pmode"] = "turbo"
+            self._save_state_and_live_cfg()
+            decky.logger.warning(
+                "NPU pmode auto-select: -> turbo (подключено питание; глобально)"
+            )
+            return True
+        return False
+
+    def _probe_xrt_smi_attempt(
+        self, cmd: List[str], env: Dict[str, str], bin_s: str
+    ) -> Optional[Dict[str, Any]]:
+        """Одна попытка пробы. None = транспортная ошибка (исполнение/PATH) — вызывающий
+        переходит к следующей попытке. НИКОГДА не бросает."""
+        try:
+            r = subprocess.run(cmd, capture_output=True, text=True,
+                               timeout=XRT_SMI_PROBE_TMO, env=env)
+        except subprocess.TimeoutExpired:
+            decky.logger.warning(f"xrt-smi probe: timeout, cmd={cmd!r}")
+            return {"available": False, "path": bin_s, "error": "xrt-smi probe timeout"}
+        except OSError as exc:
+            # Например, «sudo» не найден — переходим к прямому вызову.
+            decky.logger.warning(f"xrt-smi probe: transport error, cmd={cmd!r}: {exc}")
+            return None
+        if r.returncode == 0:
+            return {"available": True, "path": bin_s, "error": ""}
+        # Диагностика: ХВОСТ stderr — строка «[xrt-smi] ERROR» с настоящей причиной
+        # находится в КОНЦЕ build-info блока «XRT build version: …».
+        decky.logger.warning(
+            f"xrt-smi probe: attempt rc={r.returncode}, cmd={cmd!r}, "
+            f"stderr_tail={(r.stderr or '')[-400:]!r}, stdout_tail={(r.stdout or '')[-200:]!r}"
+        )
+        out = (r.stderr or r.stdout or "").strip()
+        text = out.splitlines()[0] if out else f"xrt-smi exit code {r.returncode}"
+        return {"available": False, "path": bin_s, "error": text[:200]}
+
+    def _probe_xrt_smi(self, force: bool = False) -> Dict[str, Any]:
+        """Проба доступности xrt-smi («--version», timeout 5с). Кэш TTL 30с. НИКОГДА не бросает.
+        ВАЖНО: «list» в XRT 2.26.x — несуществующая команда (rc=1), проверено на устройстве
+        (ROG Xbox Ally X, XRT 2.26.89); «--version» — лёгкая read-only проба с rc=0.
+
+        Порядок попыток: «sudo -n» → прямой вызов (08.12.2026, «Рогалик»). Бэкенд наследует
+        RLIMIT_MEMLOCK=8 MiB юнита загрузчика (дефолт systemd), чего не хватает на 64-MiB
+        mmap устройства NPU («--version» опрашивает прошивку): прямой вызов → EAGAIN →
+        ложное «xrt-smi недоступна». sudo даёт root + PAM-квоту (2 GiB memlock,
+        /etc/security/limits.d «* memlock 2147484»); прямой вызов сработает, если юниту
+        загрузчика задан достаточный LimitMEMLOCK."""
+        if (
+            not force
+            and self._xrt_smi_cache is not None
+            and (time.time() - self._xrt_smi_probe_ts) < PMODE_RECACHE_S
+        ):
+            return self._xrt_smi_cache
+
+        bin_path = self._find_xrt_smi()
+        if bin_path is None:
+            result: Dict[str, Any] = {
+                "available": False,
+                "path": "",
+                "error": "xrt-smi not found in PATH or known locations",
+            }
+        else:
+            env = self._xrt_smi_env()
+            bin_s = str(bin_path)
+            result = None
+            for use_sudo in (True, False):
+                cmd = (["sudo", "-n"] if use_sudo else []) + [bin_s, "--version"]
+                result = self._probe_xrt_smi_attempt(cmd, env, bin_s)
+                if result is None or result["available"]:
+                    break
+            if result is None:
+                result = {"available": False, "path": bin_s, "error": "xrt-smi probe failed"}
+
+        self._xrt_smi_cache = result
+        self._xrt_smi_probe_ts = time.time()
+        # Диагностика: логируем каждое ИЗМЕНЕНИЕ результата пробы (ранее «недоступна» в UI
+        # не имела трассы в логах; 08.12.2026).
+        if result != self._xrt_smi_last_logged:
+            self._xrt_smi_last_logged = dict(result)
+            decky.logger.info(
+                f"xrt-smi probe: available={result['available']}, "
+                f"path={result.get('path') or '-'}, error={result.get('error') or '-'}"
+            )
+        return result
+
+    @staticmethod
+    def _xrt_pmode_error_text(r: "subprocess.CompletedProcess[str]") -> str:
+        """При ОШИБКЕ xrt-smi печатает build-info блок («XRT build version: …», hash,
+        PID/UID/HOST…); настоящая причина — строка «[xrt-smi] ERROR» в конце.
+        Проверено на «Рогалике» 08.12.2026: configure от deck (без root) даёт
+        «DRM_IOCTL_AMDXDNA_SET_STATE IOCTL failed (err=-13): Permission denied»."""
+        combined = (r.stderr or "") + (r.stdout or "")
+        if "Permission denied" in combined or "err=-13" in combined:
+            return "access denied (root required)"
+        err_line = next((ln for ln in combined.splitlines() if "[xrt-smi] ERROR" in ln), "")
+        msg = err_line or (r.stderr or "").strip() or (r.stdout or "").strip() or f"xrt-smi exit code {r.returncode}"
+        return msg[:PMODE_ERROR_MAX_LEN]
+
+    def _resume_daemon_after_pmode(self) -> None:
+        """Возобновление демона после краткой паузы под применение Турбо (09.12.2026)."""
+        r = self._user_systemd_run(["start", "linux-autosr-daemon.service"])
+        if r is None or r.returncode != 0:
+            self._start_daemon()
+
+    def _apply_npu_pmode(self, pmode: str) -> Tuple[bool, str]:
+        """«xrt-smi configure --pmode <pmode>», timeout 10с.
+
+        Порядок попыток: «sudo -n» → прямой вызов (08.12.2026, «Рогалик»). Применение pmode
+        требует root: DRM_IOCTL_AMDXDNA_SET_STATE от deck → EACCES. sudo также даёт 2 GiB
+        memlock-квоту (прямой вызов бэкенда с 8 MiB не может создать 64-MiB mmap устройства).
+
+        Турбо (09.12.2026, «Рогалик»): драйвер запрещает переключение при активной
+        hwctx-сессии (dmesg «aie2_pm_set_mode: Can not set turbo when there is active
+        hwctx»), поэтому для Турбо демон кратко приостанавливается и возобновляется после
+        применения — несколько секунд апскейл идёт в обход NPU.
+        """
+        probe = self._xrt_smi_cache if self._xrt_smi_cache is not None else self._probe_xrt_smi()
+        if not probe.get("available"):
+            return (False, "xrt-smi unavailable")
+        bin_path = str(probe.get("path") or "")
+        paused = False
+        if pmode == "turbo" and self.manage_processes and self._is_daemon_running():
+            self._stop_daemon()
+            paused = True
+            for _ in range(20):
+                if not self._is_daemon_running():
+                    break
+                time.sleep(0.1)
+        try:
+            errors: List[str] = []
+            for use_sudo in (True, False):
+                cmd = (["sudo", "-n"] if use_sudo else []) + [bin_path, "configure", "--pmode", pmode]
+                try:
+                    r = subprocess.run(cmd, capture_output=True, text=True,
+                                       timeout=XRT_SMI_APPLY_TMO, env=self._xrt_smi_env())
+                except subprocess.TimeoutExpired:
+                    return (False, "xrt-smi timeout")
+                except PermissionError:
+                    errors.append("access denied (root required)")
+                    continue
+                except OSError as exc:
+                    # Например, «sudo» не найден — пробуем прямой вызов.
+                    errors.append(f"xrt-smi apply failed: {exc}"[:PMODE_ERROR_MAX_LEN])
+                    continue
+                if r.returncode == 0:
+                    return (True, "")
+                errors.append(self._xrt_pmode_error_text(r))
+            # Приоритет — настоящая причина драйвера (строка «[xrt-smi] ERROR»), затем
+            # честный «access denied», и лишь результат последней попытки. Раньше шум
+            # прямого фолбэка (EAGAIN на 8-MiB mmap) затмевал EINVAL драйвера — UI
+            # показывал «resource temporarily unavailable» вместо причины (09.12.2026).
+            real = next((e for e in errors if "[xrt-smi] ERROR" in e), None)
+            access_denied = next((e for e in errors if "access denied" in e), None)
+            err = real or access_denied or (errors[-1] if errors else "xrt-smi apply failed")
+            decky.logger.warning(f"xrt-smi apply pmode={pmode} failed: {err}")
+            return (False, err)
+        finally:
+            if paused:
+                self._resume_daemon_after_pmode()
+
+    def _sync_npu_pmode(self, app_id: str, eff_pmode: str) -> None:
+        """Авто-sync pmode из get_state: debounce 2 poll + ≤1 попытка на значение (§A.5)."""
+        probe = self._probe_xrt_smi()
+        if not probe["available"]:
+            # не спамить; при появлении утилиты счётчик начнётся заново
+            self._pmode_stable_count = 0
+            return
+        cur = (app_id, eff_pmode)
+        if cur == self._pmode_last_observed:
+            self._pmode_stable_count += 1
+        else:
+            self._pmode_last_observed = cur
+            self._pmode_stable_count = 1   # защита от мерцания app_id ↔ ""
+        if self._pmode_stable_count < PMODE_STABLE_POLLS:
+            return
+        if eff_pmode == self._pmode_last_attempted:
+            return
+        ok, err = self._apply_npu_pmode(eff_pmode)
+        self._pmode_last_attempted = eff_pmode
+        if ok:
+            self._pmode_applied, self._pmode_apply_error = eff_pmode, ""
+        else:
+            self._pmode_applied, self._pmode_apply_error = "", err
+
+    def _start_daemon(self, model_path: Optional[str] = None) -> None:
+        """Запуск демона: файл модели есть → --model <путь> --sock; файла нет → warning +
+        fallback --profile <family> (демон выберет первую candidate-модель семейства) (§A.6)."""
         if not self.manage_processes:
             return
         if not self.daemon_bin.exists():
             decky.logger.warning(f"Native daemon binary not found yet: {self.daemon_bin}")
             return
-        prof = profile_override if profile_override in VALID_PROFILES else str(self._state["profile"])
+        model_id = Path(model_path).name if model_path else self._resolve_effective_model()
+        if model_path is None:
+            model_path = str(self.model_dir / model_id)
+        family = _profile_from_model_file(model_id) or DEFAULT_PROFILE
         self._stop_daemon()
         self._ensure_dir(self.run_dir)
         self._ensure_dir(self.base_dir / "runtime" / "vaip_cache")
@@ -483,6 +914,13 @@ class Plugin:
                 os.unlink(sock)
         except OSError:
             pass
+
+        if Path(model_path).is_file():
+            daemon_args = ["--model", model_path, "--sock", sock]   # БЕЗ --profile
+        else:
+            decky.logger.warning(f"Model file not found: {model_path}; daemon falls back to --profile {family}")
+            # безопасный fallback вместо цикла рестартов systemd (демон сам выберет модель семейства)
+            daemon_args = ["--profile", family, "--sock", sock]
 
         # Primary launch path: systemd --user inherits PAM LimitMEMLOCK (~2.2 GB on Bazzite,
         # bypassing plugin_loader.service's 8 MiB MEMLOCK cap required by XDNA 2's 64 MiB MAP_LOCKED mmap!)
@@ -494,7 +932,7 @@ class Plugin:
             "Type=simple\n"
             f"Environment=HOME={self.user_home}\n"
             "CPUWeight=1000\n"
-            f"ExecStart={self.daemon_bin} --profile {prof} --sock {sock}\n"
+            f"ExecStart={self.daemon_bin} {' '.join(daemon_args)}\n"
             f"StandardOutput=truncate:{self.daemon_log}\n"
             "StandardError=inherit\n"
             "Restart=on-failure\n"
@@ -504,9 +942,12 @@ class Plugin:
         self._user_systemd_run(["daemon-reload"])
         start_res = self._user_systemd_run(["restart", "linux-autosr-daemon.service"])
         if start_res is not None and start_res.returncode == 0:
-            self._atomic_write_text(self.run_dir / "daemon_profile", f"{prof}\n")
+            self._atomic_write_text(self.run_dir / "daemon_model", f"{model_id}\n")
+            # compat-маркер: читается deployment/bazzite/autosr-launch.sh (техдолг §A.10.1)
+            self._atomic_write_text(self.run_dir / "daemon_profile", f"{family}\n")
             decky.logger.info(
-                f"Started native host autosr-dmabuf-daemon via systemd --user (profile={prof}, sock={sock})"
+                f"Started native host autosr-dmabuf-daemon via systemd --user "
+                f"(model={model_id}, family={family}, sock={sock})"
             )
             return
 
@@ -528,27 +969,30 @@ class Plugin:
         popen_kwargs["env"] = env
         with open(self.daemon_log, "wb") as log_f:
             self._daemon_proc = subprocess.Popen(
-                [str(self.daemon_bin), "--profile", prof, "--sock", sock],
+                [str(self.daemon_bin), *daemon_args],
                 stdout=log_f,
                 stderr=subprocess.STDOUT,
                 **popen_kwargs,
             )
         self._chown_to_user(self.daemon_log)
-        self._atomic_write_text(self.run_dir / "daemon_profile", f"{prof}\n")
-        decky.logger.info(f"Started native host autosr-dmabuf-daemon (profile={prof}, sock={sock})")
+        self._atomic_write_text(self.run_dir / "daemon_model", f"{model_id}\n")
+        self._atomic_write_text(self.run_dir / "daemon_profile", f"{family}\n")
+        decky.logger.info(
+            f"Started native host autosr-dmabuf-daemon (model={model_id}, family={family}, sock={sock})"
+        )
 
-    def _sync_daemon_to_effective_profile(self, eff_enabled: bool, eff_profile: str) -> None:
+    def _sync_daemon_to_effective(self, eff_enabled: bool, eff_model: str) -> None:
         if not self.manage_processes or not eff_enabled:
             return
-        cur_prof = ""
-        dp = self.run_dir / "daemon_profile"
-        if dp.exists():
+        marker = ""
+        dm = self.run_dir / "daemon_model"
+        if dm.exists():
             try:
-                cur_prof = dp.read_text().strip()
+                marker = dm.read_text().strip()
             except OSError:
-                cur_prof = ""
-        if (not self._is_daemon_running()) or (cur_prof != eff_profile):
-            self._start_daemon(profile_override=eff_profile)
+                marker = ""
+        if (not self._is_daemon_running()) or (marker != eff_model):
+            self._start_daemon(model_path=str(self.model_dir / eff_model))
 
     def _target_cfg(self, app_id: str = "") -> Dict[str, Any]:
         aid = str(app_id or "").strip()
@@ -557,9 +1001,26 @@ class Plugin:
             return per_game[aid]
         return self._state
 
+    def _resolve_effective_profile(self, app_id: str = "") -> str:
+        """Эффективный профиль: пер-игровая запись -> глобальный -> default."""
+        tgt = self._target_cfg(app_id)
+        return _normalize_profile(tgt.get("profile") or self._state.get("profile") or DEFAULT_PROFILE)
+
+    def _resolve_effective_model(self, app_id: str = "") -> str:
+        """Имя файла эффективной модели (для явного --model демона и model_file_missing)."""
+        return PROFILE_MODEL_FILE[self._resolve_effective_profile(app_id)]
+
     async def get_state(self, app_id: str = "", app_name: str = "") -> Dict[str, Any]:
         tel = self._read_live_telemetry()
         cur = self._detect_running_app(app_id, app_name, telemetry=tel)
+        # Питание читаем один раз на poll: и для автосброса Турбо, и для ответа (§0.5).
+        # Порядок: сначала сброс при отключении шнура, затем автвыбор Турбо при
+        # событии «батарея → сеть» (09.12.2026), затем фиксация статуса для
+        # детекции перехода на следующем poll.
+        ac_online = self._read_ac_online()
+        self._reset_turbo_offline(cur, ac_online)
+        self._auto_turbo_on_ac(cur, ac_online)
+        self._last_ac_online = ac_online
         eff = dict(self._state)
         if cur["use_per_game"]:
             pg = self._state["per_game"][cur["app_id"]]
@@ -567,23 +1028,43 @@ class Plugin:
                 if k in pg:
                     eff[k] = pg[k]
 
-        self._sync_daemon_to_effective_profile(bool(eff["enabled"]), str(eff["profile"]))
+        eff_profile = _normalize_profile(eff.get("profile") or DEFAULT_PROFILE)
+        eff_model = PROFILE_MODEL_FILE[eff_profile]
+        eff_pmode = str(eff.get("npu_pmode") or "default")
+        self._sync_daemon_to_effective(bool(eff["enabled"]), eff_model)
+        self._sync_npu_pmode(cur["app_id"], eff_pmode)
+        # Ответ строится ЯВНО (без spread): внутренний per_game в ответ не попадает (§0.5)
         return {
-            **eff,
+            "enabled": bool(eff["enabled"]),
+            "global_inject": bool(self._state["global_inject"]),
+            "profile": eff_profile,
+            "npu_pmode": eff_pmode,
+            "pacing_mode": str(eff["pacing_mode"]),
+            "res_gain": float(eff["res_gain"]),
+            "sharpness": float(eff["sharpness"]),
+            "show_overlay": bool(eff["show_overlay"]),
+            "overlay_x": int(eff.get("overlay_x", 16)),
+            "overlay_y": int(eff.get("overlay_y", 16)),
+            "debug_mode": bool(self._state["debug_mode"]),
+            "capture_id": int(self._state["capture_id"]),
             "current_app": cur,
             "per_game_count": len(self._state.get("per_game", {})),
             "daemon_running": self._is_daemon_running(),
-            "active_model": self._resolve_active_model(str(eff["profile"])),
             "sock_path": self._resolve_sock_path(),
             "launch_option": f"{self.base_dir}/bin/autosr-launch %command%",
-            "faugus_flatpak_installed": shutil.which("flatpak") is not None,
+            "active_model": eff_model,
+            "model_file_missing": not (self.model_dir / eff_model).is_file(),
+            "npu_pmodes": list(VALID_PMODES),
+            "ac_online": ac_online,
+            "xrt_smi": self._probe_xrt_smi(),
+            "npu_pmode_applied": self._pmode_applied,
+            "npu_pmode_error": self._pmode_apply_error,
             "telemetry": tel,
             "lsfg_conflict": self._check_lsfg_wsi_conflict(),
             "lsfg_present": (self.user_home / ".lsfg").exists()
             or (self.user_home / ".config" / "lsfg-vk" / "workarounds.json").exists(),
             "capture_dir": str(self.capture_dir),
             "capture_count": self._count_captures(),
-            "npu_power_policy": "Automatic DPM (~1-2W, protects Radeon 890M shared TDP)",
         }
 
     async def set_use_per_game(self, app_id: str, app_name: str, use_per_game: bool) -> Dict[str, Any]:
@@ -597,10 +1078,13 @@ class Plugin:
                     "name": str(app_name or f"AppID {aid}"),
                     "enabled": bool(self._state["enabled"]),
                     "profile": str(self._state["profile"]),
+                    "npu_pmode": str(self._state["npu_pmode"]),
                     "pacing_mode": str(self._state["pacing_mode"]),
                     "res_gain": float(self._state["res_gain"]),
                     "sharpness": float(self._state["sharpness"]),
                     "show_overlay": bool(self._state["show_overlay"]),
+                    "overlay_x": int(self._state.get("overlay_x", 16)),
+                    "overlay_y": int(self._state.get("overlay_y", 16)),
                 }
             elif app_name:
                 per_game[aid]["name"] = str(app_name)
@@ -614,7 +1098,8 @@ class Plugin:
         tgt["enabled"] = bool(enabled)
         self._save_state_and_live_cfg()
         if tgt["enabled"] and not self._is_daemon_running():
-            self._start_daemon(profile_override=str(tgt["profile"]))
+            # Эффективная МОДЕЛЬ, не profile (§A.3)
+            self._start_daemon(model_path=str(self.model_dir / self._resolve_effective_model(app_id)))
         return await self.get_state(app_id)
 
     async def set_global_inject(self, global_inject: bool) -> Dict[str, Any]:
@@ -624,13 +1109,15 @@ class Plugin:
         return await self.get_state()
 
     async def set_profile(self, profile: str, app_id: str = "") -> Dict[str, Any]:
+        """Выбор одной из двух моделей: quality (s2d_c64b2_m4) / perf (s2d_c64b1_m4)."""
         if profile not in VALID_PROFILES:
             raise ValueError(f"Unsupported profile '{profile}', expected one of {VALID_PROFILES}")
         tgt = self._target_cfg(app_id)
         tgt["profile"] = profile
         self._save_state_and_live_cfg()
         if tgt["enabled"]:
-            self._start_daemon(profile_override=profile)
+            # немедленный перезапуск демона с новой моделью (явный --model <путь>)
+            self._start_daemon(model_path=str(self.model_dir / PROFILE_MODEL_FILE[profile]))
         return await self.get_state(app_id)
 
     async def set_res_gain(self, res_gain: float, app_id: str = "") -> Dict[str, Any]:
@@ -661,12 +1148,165 @@ class Plugin:
         self._save_state_and_live_cfg()
         return await self.get_state(app_id)
 
+    async def set_overlay_offset(self, overlay_x: int, overlay_y: int, app_id: str = "") -> Dict[str, Any]:
+        # Смещения баннера оверлея от левого верхнего угла кадра, px (09.12.2026).
+        # Клэмп 0..4096; Vulkan-слой дополнительно клампит по extent swapchain'а,
+        # чтобы баннер не уходил за экран.
+        tgt = self._target_cfg(app_id)
+        tgt["overlay_x"] = max(0, min(4096, int(overlay_x)))
+        tgt["overlay_y"] = max(0, min(4096, int(overlay_y)))
+        self._save_state_and_live_cfg()
+        return await self.get_state(app_id)
+
     async def set_debug_mode(self, debug_mode: bool) -> Dict[str, Any]:
         self._state["debug_mode"] = bool(debug_mode)
         if self._state["debug_mode"]:
             self.capture_dir.mkdir(parents=True, exist_ok=True)
         self._save_state_and_live_cfg()
         return await self.get_state()
+
+    async def set_npu_pmode(self, pmode: str, app_id: str = "") -> Dict[str, Any]:
+        if pmode not in VALID_PMODES:
+            raise ValueError(f"Unsupported pmode '{pmode}', expected one of {VALID_PMODES}")
+        # Гейтинг Турбо на бэкенде (09.12.2026): от батареи выбор запрещён — UI не
+        # показывает остановку, а прямой вызов RPC отбивается. None (нет sysfs) не
+        # ограничивает. Автосброс при отключении шнура — _reset_turbo_offline.
+        if pmode == "turbo" and self._read_ac_online() is False:
+            raise ValueError("turbo requires AC power (device is on battery)")
+        tgt = self._target_cfg(app_id)
+        tgt["npu_pmode"] = pmode
+        self._save_state_and_live_cfg()
+        # НЕМЕДЛЕННЫЙ проб применения: минует debounce И _pmode_last_attempted
+        # (явное действие пользователя = явная повторная попытка, §0.3.3)
+        probe = self._probe_xrt_smi(force=True)
+        if probe["available"]:
+            ok, err = self._apply_npu_pmode(pmode)
+            self._pmode_last_attempted = pmode
+            if ok:
+                self._pmode_applied, self._pmode_apply_error = pmode, ""
+            else:
+                self._pmode_applied, self._pmode_apply_error = "", err
+        self._pmode_stable_count = 0
+        return await self.get_state(app_id)
+
+    # ------------------------------------------------------------------
+    # Установка xrt-smi в один клик (вкладка «Главная», секция «Масштабирование», если утилита отсутствует)
+    # ------------------------------------------------------------------
+
+    def _xrt_install_snapshot(self) -> Dict[str, Any]:
+        with self._xrt_install_lock:
+            snap = dict(self._xrt_install)
+        snap["log_tail"] = list(snap.get("log_tail") or [])
+        return snap
+
+    async def get_xrt_install_status(self) -> Dict[str, Any]:
+        """Статус фоновой установки xrt-smi (опрашивается фронтом ~1 раз/сек)."""
+        return self._xrt_install_snapshot()
+
+    async def install_xrt_smi(self) -> Dict[str, Any]:
+        """Запуск каноничного инсталлятора проекта (XRT 2.26 + Ryzen AI Runtime) в фоне.
+
+        Инсталлятор идемпотентен (пропускает уже установленное). Повторный вызов во время
+        установки — no-op. Ограничение: если plugin_loader перезапущен во время установки,
+        статус теряется (сам процесс-инсталлятор продолжает работать в своей сессии).
+        """
+        with self._xrt_install_lock:
+            if self._xrt_install.get("running"):
+                return self._xrt_install_snapshot()
+            script = next(
+                (
+                    self.base_dir / rel
+                    for rel in XRT_INSTALL_SCRIPT_CANDIDATES
+                    if (self.base_dir / rel).is_file()
+                ),
+                None,
+            )
+            if script is None:
+                msg = (
+                    "Инсталлятор XRT не найден (ожидался "
+                    + " или ".join(str(self.base_dir / rel) for rel in XRT_INSTALL_SCRIPT_CANDIDATES)
+                    + "). Установите проект Linux Auto SR целиком через install.sh."
+                )
+                self._xrt_install.update(
+                    {"running": False, "progress": 0, "stage": "", "message": msg,
+                     "exit_code": None, "log_tail": []}
+                )
+                return self._xrt_install_snapshot()
+            self._xrt_install.update(
+                {"running": True, "progress": 0, "stage": "Запуск инсталлятора…",
+                 "message": "", "exit_code": None, "log_tail": []}
+            )
+            threading.Thread(
+                target=self._run_xrt_install, args=(script,), name="xrt-install", daemon=True
+            ).start()
+            return self._xrt_install_snapshot()
+
+    def _run_xrt_install(self, script: Path) -> None:
+        """Фоновое выполнение инсталлятора; прогресс — по маркерам этапов «=== [N/4]».
+
+        PATH/LANG задаём явно: environ бэкенда Decky v4 «обнулён», а инсталлятору нужны
+        distrobox/aria2c/unzip (08.12.2026)."""
+        env = os.environ.copy()
+        env["HOME"] = str(self.user_home)   # инсталлятор строит пути от ${HOME}
+        env["USER"] = self.target_user or self.user_home.name or "deck"
+        env["PATH"] = DEFAULT_SUBPROCESS_PATH
+        env["LANG"] = "C.UTF-8"
+        try:
+            proc = subprocess.Popen(
+                ["bash", str(script)],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                text=True,
+                start_new_session=True,
+                env=env,
+            )
+        except OSError as exc:
+            with self._xrt_install_lock:
+                self._xrt_install.update(
+                    {"running": False, "progress": 0, "stage": "",
+                     "message": f"Не удалось запустить инсталлятор: {exc}", "exit_code": None}
+                )
+            return
+        decky.logger.info(f"xrt-smi install: started {script}")
+        tail: List[str] = []
+        assert proc.stdout is not None
+        for line in proc.stdout:
+            line = line.rstrip("\n")
+            tail.append(line)
+            if len(tail) > XRT_INSTALL_LOG_TAIL:
+                tail.pop(0)
+            m = re.match(r"\s*===\s*\[(\d+)/(\d+)\]", line)
+            if m:
+                n, total = int(m.group(1)), max(int(m.group(2)), 1)
+                prog = max(int(n * 100 / total) - 12, 1)   # начало этапа: ~13/38/63/88%
+                stage = XRT_INSTALL_STAGES.get(n, f"Этап {n}/{total}: {line[:80]}")
+                with self._xrt_install_lock:
+                    self._xrt_install.update(
+                        {"progress": prog, "stage": stage, "log_tail": list(tail)}
+                    )
+                continue
+            if "COMPLETE" in line and "===" in line:
+                with self._xrt_install_lock:
+                    self._xrt_install.update({"progress": 99, "stage": "Завершение…", "log_tail": list(tail)})
+        rc = proc.wait()
+        if rc == 0:
+            probe = self._probe_xrt_smi(force=True)
+            if probe.get("available"):
+                msg = "xrt-smi успешно установлена! Режим мощности NPU теперь применяется."
+                prog, stg = 100, "Готово"
+            else:
+                msg = ("Инсталлятор завершён (rc=0), но xrt-smi всё ещё недоступна: "
+                       + (probe.get("error") or "проба не пройдена"))
+                prog, stg = 100, "Завершено с предупреждением"
+        else:
+            msg = f"Инсталлятор завершился с ошибкой (rc={rc}). Подробности — в логе ниже."
+            prog, stg = 100, "Ошибка"
+        with self._xrt_install_lock:
+            self._xrt_install.update(
+                {"running": False, "progress": prog, "stage": stg,
+                 "message": msg, "exit_code": rc, "log_tail": tail}
+            )
+        decky.logger.info(f"xrt-smi install finished: rc={rc}, message={msg}")
 
     async def fix_lsfg_gamescope_wsi(self) -> Dict[str, Any]:
         """Back up original LSFG workarounds.json & ~/.lsfg, then neutralize both so decky-lsfg-vk never unsets ENABLE_GAMESCOPE_WSI."""
@@ -741,7 +1381,7 @@ class Plugin:
 
         lsfg_path = self.user_home / ".lsfg"
         if isinstance(bak.get("lsfg_raw"), str) and bak["lsfg_raw"].strip():
-            self._atomic_write_text(lsfg_path, bak["lsfg_raw"], mode=0o755)
+            self._atomic_write_text(lsfg_path, bak["lsfg_raw"], mode=0o644)
 
         try:
             if self.lsfg_backup_path.exists():
@@ -757,12 +1397,17 @@ class Plugin:
     async def reset_plugin_defaults(self, app_id: str = "", app_name: str = "") -> Dict[str, Any]:
         """Reset all Linux Auto SR global and per-game settings back to factory defaults."""
         prev_cap = int(self._state.get("capture_id", 0))
-        self._state = _default_global_state()
-        self._state["capture_id"] = prev_cap
+        self._state = _default_global_state()   # model=DEFAULT_MODEL, npu_pmode="default", per_game={}, ...
+        self._state["capture_id"] = prev_cap    # capture_id сохраняем (как и прежде)
         self._write_implicit_layer_manifest(bool(self._state["global_inject"]))
+        # per_game пуст -> _write_per_game_cfg_files удалит все per_game/*.cfg
         self._save_state_and_live_cfg()
+        # свежий цикл debounce; _pmode_last_attempted НЕ сбрасываем (анти-спам, §A.9):
+        # pmode "default" применится sync-механизмом следующего get_state, если он отличается
+        # от последнего пробованного значения
+        self._pmode_last_observed, self._pmode_stable_count = ("", ""), 0
         if self._state["enabled"]:
-            self._start_daemon(profile_override=str(self._state["profile"]))
+            self._start_daemon()   # дефолтная модель (model_path=None -> глобальный state)
         return await self.get_state(app_id, app_name)
 
     async def trigger_frame_capture(self) -> Dict[str, Any]:
@@ -778,54 +1423,24 @@ class Plugin:
             "message": f"Queued capture #{self._state['capture_id']} -> {self.capture_dir}",
         }
 
-    async def configure_faugus_flatpak(self) -> Dict[str, Any]:
-        """Grant Flatpak Faugus Launcher access to Linux-Auto-SR, RW socket/telemetry dir & implicit Vulkan layer."""
-        self.run_dir.mkdir(parents=True, exist_ok=True)
-        self.capture_dir.mkdir(parents=True, exist_ok=True)
-        cmd = [
-            "flatpak",
-            "override",
-            "--user",
-            f"--filesystem={self.base_dir}:ro",
-            f"--filesystem={self.run_dir}:rw",
-            f"--filesystem={self.capture_dir}:create",
-            "--filesystem=xdg-data/vulkan/implicit_layer.d:ro",
-            "--filesystem=xdg-run/autosr.sock",
-            FAUGUS_FLATPAK_ID,
-        ]
-        faugus_app_root = self.user_home / ".var" / "app" / FAUGUS_FLATPAK_ID
-        if faugus_app_root.exists() and self.implicit_layer_json.exists():
-            dst_manifest = faugus_app_root / "data" / "vulkan" / "implicit_layer.d" / "VkLayer_linux_autosr.json"
-            self._atomic_write_text(dst_manifest, self.implicit_layer_json.read_text())
-        if not self.manage_processes or shutil.which("flatpak") is None:
-            return {"ok": False, "command": " ".join(cmd), "message": "flatpak CLI unavailable in this environment"}
-        run_kwargs: Dict[str, Any] = {"capture_output": True, "text": True}
-        env = os.environ.copy()
-        env["HOME"] = str(self.user_home)
-        env["XDG_DATA_HOME"] = str(self.user_home / ".local" / "share")
-        if os.geteuid() == 0 and self.target_uid > 0:
-            run_kwargs["user"] = self.target_uid
-            run_kwargs["group"] = self.target_gid
-        run_kwargs["env"] = env
-        res = subprocess.run(cmd, **run_kwargs)
-        return {
-            "ok": res.returncode == 0,
-            "command": " ".join(cmd),
-            "message": (res.stdout + res.stderr).strip() or "Faugus Flatpak override applied!",
-        }
-
     async def _migrations(self) -> None:
         decky.logger.info("Linux Auto SR migrations complete")
 
     async def _main(self) -> None:
         self._save_state_and_live_cfg()
         self._write_implicit_layer_manifest(bool(self._state["global_inject"]))
-        faugus_app_root = self.user_home / ".var" / "app" / FAUGUS_FLATPAK_ID
-        if self.manage_processes and faugus_app_root.exists():
-            try:
-                await self.configure_faugus_flatpak()
-            except Exception as exc:
-                decky.logger.warning(f"Auto Faugus Flatpak bridge skipped: {exc}")
+        # Самовосстановление глобального npu_pmode после перезагрузки устройства
+        # (pmode не персиститится — допущение спеки §8.2; force-проба + немедленное применение)
+        probe = self._probe_xrt_smi(force=True)
+        if probe["available"]:
+            eff_pmode = str(self._state.get("npu_pmode") or "default")
+            ok, err = self._apply_npu_pmode(eff_pmode)
+            self._pmode_last_attempted = eff_pmode
+            if ok:
+                self._pmode_applied, self._pmode_apply_error = eff_pmode, ""
+            else:
+                self._pmode_applied, self._pmode_apply_error = "", err
+        self._pmode_last_observed, self._pmode_stable_count = ("", ""), 0
         if self._state["enabled"]:
             self._start_daemon()
         decky.logger.info("Linux Auto SR Decky plugin initialized (720p -> 1080p XDNA 2 NPU, Per-Game & 10-bit SDR ready)")
