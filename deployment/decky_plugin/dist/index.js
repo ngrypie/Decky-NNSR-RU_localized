@@ -100,17 +100,18 @@ const restoreLsfgGamescopeWsi = callable("restore_lsfg_gamescope_wsi");
 const resetPluginDefaults = callable("reset_plugin_defaults");
 const installXrtSmi = callable("install_xrt_smi");
 const getXrtInstallStatus = callable("get_xrt_install_status");
-// Две модели плагина (исходный набор). Подписи — как в оригинальном UI.
+// Две модели плагина. Упрощённые подписи (10.12.2026): внутренние имена файлов моделей
+// и тех.характеристики в UI не показываются — только название профиля и диапазон FPS.
 const MODEL_TAB_ITEMS = [
     {
         id: "quality",
-        title: "Quality: s2d_c64b2_m4",
-        description: "9.56 ms/кадр (F8) • 36.50 dB • +2.09 dB к FSR 1.0. Флагман по умолчанию, стабильные 60 FPS.",
+        title: "Quality",
+        description: "для 60 FPS",
     },
     {
         id: "perf",
-        title: "Perf: s2d_c64b1_m4",
-        description: "8.35 ms/кадр (F8) • 8.14 ms при 120 Гц • DRAM 64.8 MB. Для 120 Гц и энергосбережения (~25 Вт).",
+        title: "Performance",
+        description: "свыше 60 FPS",
     },
 ];
 // Русские подписи режимов мощности NPU (статическая мапия; порядок списка задаёт бэкенд через st.npu_pmodes).
@@ -402,7 +403,7 @@ const Content = () => {
             id: "model",
             title: "Модель",
             content: (window.SP_REACT.createElement(window.SP_REACT.Fragment, null,
-                window.SP_REACT.createElement(DFL.PanelSection, { title: "\u041F\u0440\u043E\u0444\u0438\u043B\u0438 \u043C\u043E\u0434\u0435\u043B\u0435\u0439 NPU (M4 \u2022 \u043F\u0435\u0440\u0435\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435 \u043D\u0430 \u043B\u0435\u0442\u0443)" },
+                window.SP_REACT.createElement(DFL.PanelSection, { title: "\u041C\u043E\u0434\u0435\u043B\u0438" },
                     st.model_file_missing && (window.SP_REACT.createElement(DFL.PanelSectionRow, null,
                         window.SP_REACT.createElement(WarnPlate, null, "\u26A0\uFE0F \u0424\u0430\u0439\u043B \u0432\u044B\u0431\u0440\u0430\u043D\u043D\u043E\u0439 \u043C\u043E\u0434\u0435\u043B\u0438 \u043E\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442 \u043D\u0430 \u0434\u0438\u0441\u043A\u0435 \u2014 \u0434\u0435\u043C\u043E\u043D \u0437\u0430\u043F\u0443\u0441\u0442\u0438\u0442\u0441\u044F \u0441 \u0440\u0435\u0437\u0435\u0440\u0432\u043D\u043E\u0439 \u043C\u043E\u0434\u0435\u043B\u044C\u044E."))),
                     MODEL_TAB_ITEMS.map((m) => (window.SP_REACT.createElement(DFL.PanelSectionRow, { key: m.id },
@@ -411,9 +412,7 @@ const Content = () => {
                                 setProfile(m.id, activeAppId).then(setSt).catch(console.error);
                             } }, st.profile === m.id
                             ? `● ${m.title} — активна`
-                            : m.id === "quality"
-                                ? `${m.title} (флагман по умолчанию, 60 FPS)`
-                                : `${m.title} (8.35 ms F8 / 120 Гц)`)))),
+                            : m.title)))),
                     pendingProfileId &&
                         (st.profile !== pendingProfileId ? (window.SP_REACT.createElement(DFL.PanelSectionRow, null,
                             window.SP_REACT.createElement(WarnPlate, null, "\u0421\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u0438\u0435 \u0432\u044B\u0431\u043E\u0440\u0430 \u043C\u043E\u0434\u0435\u043B\u0438\u2026"))) : !st.daemon_running ? (window.SP_REACT.createElement(DFL.PanelSectionRow, null,
@@ -471,7 +470,21 @@ const Content = () => {
                                 (tel.p99_jitter_ms ?? 0).toFixed(1),
                                 "ms) ",
                                 tel.mem_mode ?? "STANDBY"))))),
-                (st.lsfg_conflict?.has_conflict || st.lsfg_present || st.lsfg_conflict?.can_restore) && (window.SP_REACT.createElement(DFL.PanelSection, { title: "\u0421\u043E\u0432\u043C\u0435\u0441\u0442\u0438\u043C\u043E\u0441\u0442\u044C \u0441 LSFG-VK" },
+                (st.lsfg_conflict?.has_conflict || st.lsfg_present || st.lsfg_conflict?.can_restore || lsfgMsg) && (window.SP_REACT.createElement(DFL.PanelSection, { title: st.lsfg_conflict?.has_conflict ? "⚠️ Совместимость LSFG-VK Gamescope WSI" : "Совместимость с LSFG-VK" },
+                    (st.lsfg_conflict?.has_conflict || lsfgMsg) && (window.SP_REACT.createElement(DFL.PanelSectionRow, null,
+                        window.SP_REACT.createElement("div", { style: {
+                                width: "100%",
+                                boxSizing: "border-box",
+                                padding: "8px 10px",
+                                borderRadius: "6px",
+                                background: st.lsfg_conflict?.has_conflict
+                                    ? "rgba(255, 159, 67, 0.14)"
+                                    : "rgba(46, 229, 157, 0.12)",
+                                borderLeft: `4px solid ${st.lsfg_conflict?.has_conflict ? "#ff9f43" : "#2ee59d"}`,
+                                fontSize: "11px",
+                                lineHeight: 1.45,
+                                color: st.lsfg_conflict?.has_conflict ? "#ffd6a5" : "#c7f9e5",
+                            } }, lsfgMsg || st.lsfg_conflict?.message))),
                     st.lsfg_conflict?.has_conflict && (window.SP_REACT.createElement(DFL.PanelSectionRow, null,
                         window.SP_REACT.createElement(DFL.ButtonItem, { layout: "below", description: "\u0421\u0438\u043D\u0445\u0440\u043E\u043D\u043D\u043E \u043C\u0435\u043D\u044F\u0435\u0442 workarounds.json \u0438 ~/.lsfg (\u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0430 \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u0435\u0442\u0441\u044F \u043F\u043E\u0441\u043B\u0435 \u043F\u0435\u0440\u0435\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0438; \u0432\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435 \u0432 \u043B\u044E\u0431\u043E\u0439 \u043C\u043E\u043C\u0435\u043D\u0442)", onClick: () => {
                                 fixLsfgGamescopeWsi()
@@ -504,22 +517,7 @@ const Content = () => {
         },
     ];
     return (window.SP_REACT.createElement(window.SP_REACT.Fragment, null,
-        (st.lsfg_conflict?.has_conflict || lsfgMsg) && (window.SP_REACT.createElement(DFL.PanelSection, { title: "\u26A0\uFE0F \u0421\u043E\u0432\u043C\u0435\u0441\u0442\u0438\u043C\u043E\u0441\u0442\u044C LSFG-VK Gamescope WSI" },
-            window.SP_REACT.createElement(DFL.PanelSectionRow, null,
-                window.SP_REACT.createElement("div", { style: {
-                        width: "100%",
-                        boxSizing: "border-box",
-                        padding: "8px 10px",
-                        borderRadius: "6px",
-                        background: st.lsfg_conflict?.has_conflict
-                            ? "rgba(255, 159, 67, 0.14)"
-                            : "rgba(46, 229, 157, 0.12)",
-                        borderLeft: `4px solid ${st.lsfg_conflict?.has_conflict ? "#ff9f43" : "#2ee59d"}`,
-                        fontSize: "11px",
-                        lineHeight: 1.45,
-                        color: st.lsfg_conflict?.has_conflict ? "#ffd6a5" : "#c7f9e5",
-                    } }, lsfgMsg || st.lsfg_conflict?.message)))),
-        curApp && curApp.app_id && (window.SP_REACT.createElement(DFL.PanelSection, { title: "\u0418\u043D\u0434\u0438\u0432\u0438\u0434\u0443\u0430\u043B\u044C\u043D\u044B\u0435 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438 \u0434\u043B\u044F \u043A\u0430\u0436\u0434\u043E\u0439 \u0438\u0433\u0440\u044B" },
+        curApp && curApp.app_id && (window.SP_REACT.createElement(DFL.PanelSection, null,
             window.SP_REACT.createElement(DFL.PanelSectionRow, null,
                 window.SP_REACT.createElement(DFL.ToggleField, { label: "\u0418\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u044C \u0438\u043D\u0434\u0438\u0432\u0438\u0434\u0443\u0430\u043B\u044C\u043D\u044B\u0435 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438 \u0434\u043B\u044F \u044D\u0442\u043E\u0439 \u0438\u0433\u0440\u044B", description: `${curApp.app_name || `AppID ${curApp.app_id}`} • ${curApp.use_per_game ? "включены отдельные параметры для этой игры" : "используются глобальные настройки"}`, checked: curApp.use_per_game, onChange: (val) => {
                         setUsePerGame(curApp.app_id, curApp.app_name, val)

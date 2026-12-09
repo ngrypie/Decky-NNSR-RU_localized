@@ -113,17 +113,18 @@ const resetPluginDefaults = callable<[app_id?: string, app_name?: string], AutoS
 const installXrtSmi = callable<[], XrtInstallStatus>("install_xrt_smi");
 const getXrtInstallStatus = callable<[], XrtInstallStatus>("get_xrt_install_status");
 
-// Две модели плагина (исходный набор). Подписи — как в оригинальном UI.
+// Две модели плагина. Упрощённые подписи (10.12.2026): внутренние имена файлов моделей
+// и тех.характеристики в UI не показываются — только название профиля и диапазон FPS.
 const MODEL_TAB_ITEMS: { id: "quality" | "perf"; title: string; description: string }[] = [
   {
     id: "quality",
-    title: "Quality: s2d_c64b2_m4",
-    description: "9.56 ms/кадр (F8) • 36.50 dB • +2.09 dB к FSR 1.0. Флагман по умолчанию, стабильные 60 FPS.",
+    title: "Quality",
+    description: "для 60 FPS",
   },
   {
     id: "perf",
-    title: "Perf: s2d_c64b1_m4",
-    description: "8.35 ms/кадр (F8) • 8.14 ms при 120 Гц • DRAM 64.8 MB. Для 120 Гц и энергосбережения (~25 Вт).",
+    title: "Performance",
+    description: "свыше 60 FPS",
   },
 ];
 
@@ -559,7 +560,7 @@ const Content: FC = () => {
         <>
           {/* Индикатор области действия per-game убран (09.12.2026): тогл индивидуальных
               настроек вынесен над вкладками, дублирующий индикатор не нужен. */}
-          <PanelSection title="Профили моделей NPU (M4 • переключение на лету)">
+          <PanelSection title="Модели">
             {st.model_file_missing && (
               <PanelSectionRow>
                 <WarnPlate>
@@ -579,9 +580,7 @@ const Content: FC = () => {
                 >
                   {st.profile === m.id
                     ? `● ${m.title} — активна`
-                    : m.id === "quality"
-                      ? `${m.title} (флагман по умолчанию, 60 FPS)`
-                      : `${m.title} (8.35 ms F8 / 120 Гц)`}
+                    : m.title}
                 </ButtonItem>
               </PanelSectionRow>
             ))}
@@ -702,8 +701,31 @@ const Content: FC = () => {
             )}
           </PanelSection>
 
-          {(st.lsfg_conflict?.has_conflict || st.lsfg_present || st.lsfg_conflict?.can_restore) && (
-            <PanelSection title="Совместимость с LSFG-VK">
+          {(st.lsfg_conflict?.has_conflict || st.lsfg_present || st.lsfg_conflict?.can_restore || lsfgMsg) && (
+            <PanelSection
+              title={st.lsfg_conflict?.has_conflict ? "⚠️ Совместимость LSFG-VK Gamescope WSI" : "Совместимость с LSFG-VK"}
+            >
+              {(st.lsfg_conflict?.has_conflict || lsfgMsg) && (
+                <PanelSectionRow>
+                  <div
+                    style={{
+                      width: "100%",
+                      boxSizing: "border-box",
+                      padding: "8px 10px",
+                      borderRadius: "6px",
+                      background: st.lsfg_conflict?.has_conflict
+                        ? "rgba(255, 159, 67, 0.14)"
+                        : "rgba(46, 229, 157, 0.12)",
+                      borderLeft: `4px solid ${st.lsfg_conflict?.has_conflict ? "#ff9f43" : "#2ee59d"}`,
+                      fontSize: "11px",
+                      lineHeight: 1.45,
+                      color: st.lsfg_conflict?.has_conflict ? "#ffd6a5" : "#c7f9e5",
+                    }}
+                  >
+                    {lsfgMsg || st.lsfg_conflict?.message}
+                  </div>
+                </PanelSectionRow>
+              )}
               {st.lsfg_conflict?.has_conflict && (
                 <PanelSectionRow>
                   <ButtonItem
@@ -769,33 +791,10 @@ const Content: FC = () => {
 
   return (
     <>
-      {(st.lsfg_conflict?.has_conflict || lsfgMsg) && (
-        <PanelSection title="⚠️ Совместимость LSFG-VK Gamescope WSI">
-          <PanelSectionRow>
-            <div
-              style={{
-                width: "100%",
-                boxSizing: "border-box",
-                padding: "8px 10px",
-                borderRadius: "6px",
-                background: st.lsfg_conflict?.has_conflict
-                  ? "rgba(255, 159, 67, 0.14)"
-                  : "rgba(46, 229, 157, 0.12)",
-                borderLeft: `4px solid ${st.lsfg_conflict?.has_conflict ? "#ff9f43" : "#2ee59d"}`,
-                fontSize: "11px",
-                lineHeight: 1.45,
-                color: st.lsfg_conflict?.has_conflict ? "#ffd6a5" : "#c7f9e5",
-              }}
-            >
-              {lsfgMsg || st.lsfg_conflict?.message}
-            </div>
-          </PanelSectionRow>
-        </PanelSection>
-      )}
       {/* Тогл индивидуальных настроек — НАД вкладками (виден с любой вкладки;
           показывается только при запущенной игре, 08.12.2026). */}
       {curApp && curApp.app_id && (
-        <PanelSection title="Индивидуальные настройки для каждой игры">
+        <PanelSection>
           <PanelSectionRow>
             <ToggleField
               label="Использовать индивидуальные настройки для этой игры"
