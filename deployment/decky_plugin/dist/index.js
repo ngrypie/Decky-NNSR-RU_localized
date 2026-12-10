@@ -152,6 +152,10 @@ const DUTY_LABELS = {
         description: "Чуть ниже качество изображения и темпоральная стабильность в обмен на часть потерянной производительности.",
     },
 };
+// Пояснение для заблокированного слайдера duty (режим выравнивания ≠ «auto»):
+// пропуск кадров работает только в автоматическом режиме выравнивания, в
+// остальных режимах все кадры апскелируются NPU (100%).
+const DUTY_LOCKED_DESCRIPTION = "Работает только в автоматическом режиме выравнивания. В выбранном режиме все кадры апскелируются NPU (100%).";
 // Стиль плашек (дизайн §0): нейтральная база + цветовые варианты.
 const plateBase = {
     width: "100%",
@@ -262,6 +266,10 @@ const Content = () => {
     const dutyIdx = dutyModes.indexOf(st.npu_duty_mode ?? "");
     const dutyValue = dutyIdx >= 0 ? dutyIdx : 0; // неизвестное значение → «100%» (защитный clamp)
     const dutyMeta = DUTY_LABELS[dutyModes[dutyValue]];
+    // Пропуск кадров работает только в автоматическом режиме выравнивания: вне
+    // «auto» все кадры апскелируются NPU (100%), поэтому слайдер duty заблокирован
+    // (защита в глубину живёт в слое демона; UI просто не даёт менять настройку).
+    const dutyLocked = st.pacing_mode !== "auto";
     const tel = st.telemetry;
     const statusPill = tel && tel.active && !tel.stale
         ? tel.upscaling_enabled
@@ -319,16 +327,21 @@ const Content = () => {
                                 setPacingMode(mode, activeAppId).then(setSt).catch(console.error);
                             } })),
                     st.npu_duty_mode !== undefined && (window.SP_REACT.createElement(DFL.PanelSectionRow, null,
-                        window.SP_REACT.createElement(DFL.SliderField, { label: "\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u043A\u0430\u0434\u0440\u043E\u0432 NPU", description: dutyMeta ? `${dutyMeta.label}: ${dutyMeta.description}` : undefined, value: dutyValue, min: 0, max: dutyModes.length - 1, step: 1, showValue: false, notchCount: dutyModes.length, notchTicksVisible: true, notchLabels: dutyModes.map((m, i) => ({ notchIndex: i, label: DUTY_LABELS[m]?.label ?? m })), onChange: (val) => {
-                                const mode = dutyModes[Math.round(val)];
-                                if (!mode || mode === st.npu_duty_mode)
-                                    return;
-                                const prev = st.npu_duty_mode;
-                                setSt({ ...st, npu_duty_mode: mode });
-                                setNpuDutyMode(mode, activeAppId)
-                                    .then(setSt)
-                                    .catch(() => { setSt({ ...st, npu_duty_mode: prev }); console.error("set_npu_duty_mode failed"); });
-                            } }))),
+                        window.SP_REACT.createElement("div", { style: { opacity: dutyLocked ? 0.55 : 1 } },
+                            window.SP_REACT.createElement(DFL.SliderField, { label: "\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u043A\u0430\u0434\u0440\u043E\u0432 NPU", description: dutyLocked
+                                    ? DUTY_LOCKED_DESCRIPTION
+                                    : (dutyMeta ? `${dutyMeta.label}: ${dutyMeta.description}` : undefined), value: dutyValue, min: 0, max: dutyModes.length - 1, step: 1, showValue: false, notchCount: dutyModes.length, notchTicksVisible: true, notchLabels: dutyModes.map((m, i) => ({ notchIndex: i, label: DUTY_LABELS[m]?.label ?? m })), disabled: dutyLocked, onChange: (val) => {
+                                    if (dutyLocked)
+                                        return;
+                                    const mode = dutyModes[Math.round(val)];
+                                    if (!mode || mode === st.npu_duty_mode)
+                                        return;
+                                    const prev = st.npu_duty_mode;
+                                    setSt({ ...st, npu_duty_mode: mode });
+                                    setNpuDutyMode(mode, activeAppId)
+                                        .then(setSt)
+                                        .catch(() => { setSt({ ...st, npu_duty_mode: prev }); console.error("set_npu_duty_mode failed"); });
+                                } })))),
                     !st.xrt_smi.available && install?.running ? (window.SP_REACT.createElement(window.SP_REACT.Fragment, null,
                         window.SP_REACT.createElement(DFL.PanelSectionRow, null,
                             window.SP_REACT.createElement("div", { style: { fontSize: "11px", opacity: 0.85, marginBottom: "4px" } },

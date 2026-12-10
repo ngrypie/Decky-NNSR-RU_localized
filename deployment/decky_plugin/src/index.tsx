@@ -172,6 +172,12 @@ const DUTY_LABELS: Record<string, { label: string; description: string }> = {
   },
 };
 
+// Пояснение для заблокированного слайдера duty (режим выравнивания ≠ «auto»):
+// пропуск кадров работает только в автоматическом режиме выравнивания, в
+// остальных режимах все кадры апскелируются NPU (100%).
+const DUTY_LOCKED_DESCRIPTION =
+  "Работает только в автоматическом режиме выравнивания. В выбранном режиме все кадры апскелируются NPU (100%).";
+
 type TabId = "work" | "model" | "advanced";
 
 // Стиль плашек (дизайн §0): нейтральная база + цветовые варианты.
@@ -292,6 +298,10 @@ const Content: FC = () => {
   const dutyIdx = dutyModes.indexOf(st.npu_duty_mode ?? "");
   const dutyValue = dutyIdx >= 0 ? dutyIdx : 0; // неизвестное значение → «100%» (защитный clamp)
   const dutyMeta = DUTY_LABELS[dutyModes[dutyValue]];
+  // Пропуск кадров работает только в автоматическом режиме выравнивания: вне
+  // «auto» все кадры апскелируются NPU (100%), поэтому слайдер duty заблокирован
+  // (защита в глубину живёт в слое демона; UI просто не даёт менять настройку).
+  const dutyLocked = st.pacing_mode !== "auto";
 
   const tel = st.telemetry;
   const statusPill = tel && tel.active && !tel.stale
@@ -389,28 +399,38 @@ const Content: FC = () => {
             {st.npu_duty_mode !== undefined && (
               <PanelSectionRow>
                 {/* Слайдер доли кадров NPU (npu_duty_mode: "100" / "66" / "50") —
-                    нотчи-проценты, как у «Режим выравнивания» (10.12.2026). */}
-                <SliderField
-                  label="Обработка кадров NPU"
-                  description={dutyMeta ? `${dutyMeta.label}: ${dutyMeta.description}` : undefined}
-                  value={dutyValue}
-                  min={0}
-                  max={dutyModes.length - 1}
-                  step={1}
-                  showValue={false}
-                  notchCount={dutyModes.length}
-                  notchTicksVisible={true}
-                  notchLabels={dutyModes.map((m, i) => ({ notchIndex: i, label: DUTY_LABELS[m]?.label ?? m }))}
-                  onChange={(val: number) => {
-                    const mode = dutyModes[Math.round(val)];
-                    if (!mode || mode === st.npu_duty_mode) return;
-                    const prev = st.npu_duty_mode;
-                    setSt({ ...st, npu_duty_mode: mode });
-                    setNpuDutyMode(mode, activeAppId)
-                      .then(setSt)
-                      .catch(() => { setSt({ ...st, npu_duty_mode: prev }); console.error("set_npu_duty_mode failed"); });
-                  }}
-                />
+                    нотчи-проценты, как у «Режим выравнивания» (10.12.2026).
+                    Вне «auto» слайдер заблокирован (disabled + приглушение):
+                    пропуск кадров работает только в автоматическом режиме
+                    выравнивания. Настройка не сбрасывается — при возврате в
+                    «auto» слайдер вернётся с прежним значением st.npu_duty_mode. */}
+                <div style={{ opacity: dutyLocked ? 0.55 : 1 }}>
+                  <SliderField
+                    label="Обработка кадров NPU"
+                    description={dutyLocked
+                      ? DUTY_LOCKED_DESCRIPTION
+                      : (dutyMeta ? `${dutyMeta.label}: ${dutyMeta.description}` : undefined)}
+                    value={dutyValue}
+                    min={0}
+                    max={dutyModes.length - 1}
+                    step={1}
+                    showValue={false}
+                    notchCount={dutyModes.length}
+                    notchTicksVisible={true}
+                    notchLabels={dutyModes.map((m, i) => ({ notchIndex: i, label: DUTY_LABELS[m]?.label ?? m }))}
+                    disabled={dutyLocked}
+                    onChange={(val: number) => {
+                      if (dutyLocked) return;
+                      const mode = dutyModes[Math.round(val)];
+                      if (!mode || mode === st.npu_duty_mode) return;
+                      const prev = st.npu_duty_mode;
+                      setSt({ ...st, npu_duty_mode: mode });
+                      setNpuDutyMode(mode, activeAppId)
+                        .then(setSt)
+                        .catch(() => { setSt({ ...st, npu_duty_mode: prev }); console.error("set_npu_duty_mode failed"); });
+                    }}
+                  />
+                </div>
               </PanelSectionRow>
             )}
 
