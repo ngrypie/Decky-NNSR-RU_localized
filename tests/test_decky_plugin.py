@@ -1,7 +1,7 @@
 """Unit tests for the Decky Loader 3.x plugin backend (deployment/decky_plugin/main.py)
 and live decky_live.cfg / implicit Vulkan layer manifest generation.
 
-Контракт: две модели (профили) quality/perf + установка xrt-smi в один клик.
+Контракт: две модели (профили) quality/perf.
 """
 
 import asyncio
@@ -42,7 +42,7 @@ def _load_plugin_cls():
 
 
 def test_decky_plugin_metadata_and_frontend_files_exist():
-    for fname in ("plugin.json", "package.json", "tsconfig.json", "rollup.config.js", "main.py", "src/index.tsx", "dist/index.js", "LICENSE", "install_local_decky.sh"):
+    for fname in ("plugin.json", "package.json", "tsconfig.json", "rollup.config.js", "main.py", "src/index.tsx", "src/locales.ts", "dist/index.js", "LICENSE", "install_local_decky.sh"):
         assert (DECKY_DIR / fname).exists(), f"Missing Decky plugin file: {fname}"
     assert (DECKY_DIR / "dist/index.js").stat().st_size > 1000, "dist/index.js appears empty"
     pmeta = json.loads((DECKY_DIR / "plugin.json").read_text())
@@ -54,66 +54,77 @@ def test_decky_plugin_metadata_and_frontend_files_exist():
     assert "@decky/ui" in pkg["dependencies"]
 
     src_txt = (DECKY_DIR / "src/index.tsx").read_text(encoding="utf-8")
+    locales_txt = (DECKY_DIR / "src/locales.ts").read_text(encoding="utf-8")
     # dist проверяем по декодированному тексту: TS-компилятор может выводить
     # строки и в \uXXXX-escaped-виде (см. _decode_js_escapes).
     dist_txt = _decode_js_escapes((DECKY_DIR / "dist/index.js").read_text(encoding="utf-8"))
-    for label, txt in (("src/index.tsx", src_txt), ("dist/index.js", dist_txt)):
-        # Текущий контракт: set_profile + one-click установка xrt-smi + 3 заголовка вкладок
-        # (вкладка «Режим NPU» удалена 09.12.2026; pmode-машина плагина v1 удалена
-        # 10.12.2026 — set_npu_pmode и его плашки из контракта исчезли)
-        assert "set_profile" in txt, f"Expected 'set_profile' in {label}"
+    # Текущий контракт: set_profile + 3 заголовка вкладок; пользовательские строки —
+    # через t() из src/locales.ts (в src/index.tsx кириллица только в комментариях,
+    # 11.12.2026). Вкладка «Режим NPU» удалена 09.12.2026; pmode-машина плагина v1
+    # удалена 10.12.2026 (set_npu_pmode и его плашки из контракта исчезли);
+    # машина установки xrt-smi (callables install_xrt_smi/get_xrt_install_status и
+    # кнопка «Установить xrt-smi в один клик») удалена 11.12.2026.
+    all_files = (
+        ("src/index.tsx", src_txt),
+        ("src/locales.ts", locales_txt),
+        ("dist/index.js", dist_txt),
+    )
+    # Удалённые контракты должны оставаться удалёнными — проверяем по ВСЕМ файлам
+    # (кириллица теперь живёт в locales.ts, поэтому stale-подстроки проверяем и там)
+    for label, txt in all_files:
         assert "set_npu_pmode" not in txt, f"Stale 'set_npu_pmode' in {label}"
-        assert "install_xrt_smi" in txt, f"Expected 'install_xrt_smi' in {label}"
-        assert "get_xrt_install_status" in txt, f"Expected 'get_xrt_install_status' in {label}"
-        assert "Главная" in txt, f"Expected tab title 'Главная' in {label}"
-        assert "Модель" in txt, f"Expected tab title 'Модель' in {label}"
+        assert "install_xrt_smi" not in txt, f"Stale 'install_xrt_smi' in {label}"
+        assert "get_xrt_install_status" not in txt, f"Stale 'get_xrt_install_status' in {label}"
         assert "Режим NPU" not in txt, f"Stale 'Режим NPU' tab in {label}"
         assert "Применён режим" not in txt, f"Stale pmode success plate in {label}"
         assert "Ожидание применения" not in txt, f"Stale pmode idle plate in {label}"
         assert "Не удалось применить режим NPU" not in txt, f"Stale pmode error plate in {label}"
-        assert "Установить xrt-smi в один клик" in txt, f"Missing xrt-smi install button in {label}"
         assert "Обработка активна" not in txt, f"Stale 'Включить' toggle description in {label}"
-        assert "Дополнительно" in txt, f"Expected tab title 'Дополнительно' in {label}"
         # Раздел pmode «Профиль производительности NPU» удалён вместе с машиной pmode
         # (10.12.2026); слайдер доли кадров NPU — «Обработка кадров NPU» в секции «Масштабирование»
         assert "Профиль производительности NPU" not in txt, f"Stale NPU perf-profile title in {label}"
         assert "Режим мощности NPU" not in txt, f"Stale 'Режим мощности NPU' title in {label}"
-        # Убранная информация про усечение 2^-9 в заголовке профилей моделей
+        # Убранная информация про усечение 2^-9 в заголовках профилей моделей
         assert "усечение 2^-9" not in txt, f"Stale truncation info in {label}"
         # (ассерт «ac_online» в txt удалён 10.12.2026: гейтинг Турбо по питанию удалён,
         #  фронт больше не использует ac_online как значение; поле ответа бэкенда
         #  покрыто test_decky_ac_online_detection)
-        # CSS-фиксы слайдеров (08.12.2026): кламп трека по колонке + слот значения
-        assert "SliderControlPanelGroup" in txt, f"Missing slider clamp rule in {label}"
-        assert "max-content" in txt, f"Missing slider value-slot rule in {label}"
         # Режимы выравнивания: слайдер из трёх остановок вместо трёх кнопок
         # (08.12.2026); старые подписи-кнопки удалены, новые есть
         assert "Auto: адаптивный режим" not in txt, f"Stale pacing button label in {label}"
-        assert "Синхронизация" in txt, f"Missing pacing slider label in {label}"
         assert "(Neural Detail)" not in txt, f"Stale Neural Detail suffix in {label}"
         # Резкость: читаемая формулировка вместо «резкость против звона» (08.12.2026)
         assert "Резкость против звона" not in txt, f"Stale sharpness label in {label}"
-        assert "Резкость изображения" in txt, f"Missing sharpness label in {label}"
         # NPU: слайдер переехал на вкладку «Главная» (09.12.2026)
         assert "Мощность NPU" not in txt, f"Stale NPU slider label in {label}"
-        assert "Масштабирование" in txt, f"Missing scaling section title in {label}"
         # Класс-обёртка иконок NPU удалён вместе с pmode-слайдером v1 (10.12.2026)
         assert "autosr-npu-slider" not in txt, f"Stale NPU slider icon wrapper in {label}"
         # Плашка «Применяется для игры» убрана: тогл per-game вынесен над вкладками (09.12.2026)
         assert "Применяется для игры" not in txt, f"Stale scope plate in {label}"
-        # Плашки/статус: border-box, иначе width:100% выступает за колонку вправо
-        assert "boxSizing" in txt, f"Missing boxSizing fix in {label}"
-        # Удалённые контракты должны оставаться удалёнными
         assert "faugus" not in txt.lower(), f"Stale Faugus reference in {label}"
         assert "configure_faugus_flatpak" not in txt, f"Stale Faugus callable in {label}"
         assert "set_model" not in txt, f"Stale 'set_model' in {label}"
         assert "available_models" not in txt, f"Stale 'available_models' in {label}"
         assert "1.5s" not in txt, f"Stale '1.5s' pacing text found in {label}"
+    # Кодовый/CSS-контракт — в исходниках и бандле (locales.ts — только строки UI)
+    for label, txt in (("src/index.tsx", src_txt), ("dist/index.js", dist_txt)):
+        assert "set_profile" in txt, f"Expected 'set_profile' in {label}"
+        # CSS-фиксы слайдеров (08.12.2026): кламп трека по колонке + слот значения
+        assert "SliderControlPanelGroup" in txt, f"Missing slider clamp rule in {label}"
+        assert "max-content" in txt, f"Missing slider value-slot rule in {label}"
+        # Плашки/статус: border-box, иначе width:100% выступает за колонку вправо
+        assert "boxSizing" in txt, f"Missing boxSizing fix in {label}"
+    # Строки UI — в locales.ts (словари t()) и в декодированном бандле
+    for label, txt in (("src/locales.ts", locales_txt), ("dist/index.js", dist_txt)):
+        assert "Главная" in txt, f"Expected tab title 'Главная' in {label}"
+        assert "Модель" in txt, f"Expected tab title 'Модель' in {label}"
+        assert "Дополнительно" in txt, f"Expected tab title 'Дополнительно' in {label}"
+        assert "Синхронизация" in txt, f"Missing pacing slider label in {label}"
+        assert "Резкость изображения" in txt, f"Missing sharpness label in {label}"
+        assert "Масштабирование" in txt, f"Missing scaling section title in {label}"
 
 
-def test_decky_plugin_backend_state_live_cfg_and_implicit_manifest(tmp_path: Path, monkeypatch):
-    # Детерминированное отсутствие xrt-smi: PATH-поиск пуст; абсолютные кандидаты — во tmp_path.
-    monkeypatch.setattr("shutil.which", lambda name: None)
+def test_decky_plugin_backend_state_live_cfg_and_implicit_manifest(tmp_path: Path):
     Plugin = _load_plugin_cls()
     base_dir = tmp_path / "Linux-Auto-SR"
     user_home = tmp_path / "home"
@@ -141,13 +152,14 @@ def test_decky_plugin_backend_state_live_cfg_and_implicit_manifest(tmp_path: Pat
         assert "faugus_flatpak_installed" not in st
         assert "per_game" not in st
 
-        # Честная деградация без xrt-smi (pmode-машина плагина v1 удалена 10.12.2026:
-        # полей npu_pmode/npu_pmodes/npu_pmode_applied/npu_pmode_error в ответе нет)
+        # pmode-машина плагина v1 удалена (10.12.2026): полей
+        # npu_pmode/npu_pmodes/npu_pmode_applied/npu_pmode_error в ответе нет;
+        # машина установки xrt-smi удалена (11.12.2026): поля xrt_smi в ответе нет
         assert "npu_pmode" not in st
         assert "npu_pmodes" not in st
         assert "npu_pmode_applied" not in st
         assert "npu_pmode_error" not in st
-        assert st["xrt_smi"]["available"] is False
+        assert "xrt_smi" not in st
 
         # Дефолтный режим Decky — глобальный, без аргументов запуска
         m_global = json.loads(plugin.implicit_layer_json.read_text())
@@ -545,28 +557,6 @@ def test_decky_sync_daemon_to_effective(tmp_path: Path, monkeypatch):
     start_calls.clear()
     plugin._sync_daemon_to_effective(False, DEFAULT_MODEL)
     assert start_calls == []
-
-
-def test_decky_xrt_install_status_without_script(tmp_path: Path, monkeypatch):
-    """install_xrt_smi без инсталлятора на диске — честная ошибка, без исключений."""
-    monkeypatch.setattr("shutil.which", lambda name: None)
-    Plugin = _load_plugin_cls()
-    base_dir = tmp_path / "Linux-Auto-SR"
-    user_home = tmp_path / "home"
-    plugin = Plugin(base_dir=base_dir, user_home=user_home, manage_processes=False)
-
-    async def _run():
-        st0 = await plugin.get_xrt_install_status()
-        assert st0["running"] is False
-        assert st0["progress"] == 0
-        res = await plugin.install_xrt_smi()
-        assert res["running"] is False
-        assert "Инсталлятор XRT не найден" in res["message"]
-        # Повторный вызов — та же честная ошибка (no crash)
-        res2 = await plugin.install_xrt_smi()
-        assert "Инсталлятор XRT не найден" in res2["message"]
-
-    asyncio.run(_run())
 
 
 def test_decky_ac_online_detection(tmp_path: Path, monkeypatch):

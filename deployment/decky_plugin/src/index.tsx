@@ -11,6 +11,7 @@ import {
 } from "@decky/ui";
 import type { Tab } from "@decky/ui";
 import { FaMicrochip } from "react-icons/fa";
+import { t, textOf, type MsgKey, type LocalizedText } from "./locales";
 
 interface AutoSRTelemetry {
   active: boolean;
@@ -59,28 +60,17 @@ interface AutoSRState {
   npu_duty_mode?: string;
   npu_duty_modes?: string[];
   ac_online: boolean | null; // питание от сети (null — источник не найден)
-  xrt_smi: { available: boolean; path: string; error: string };
   sock_path: string;
   launch_option: string;
   telemetry: AutoSRTelemetry;
   lsfg_conflict?: {
     has_conflict: boolean;
     can_restore?: boolean;
-    message: string;
+    message: string | LocalizedText;
   };
   lsfg_present?: boolean;
   capture_dir: string;
   capture_count: number;
-}
-
-// Статус фоновой установки xrt-smi (RPC get_xrt_install_status / install_xrt_smi).
-interface XrtInstallStatus {
-  running: boolean;
-  progress: number;          // 0..100
-  stage: string;             // человекочитаемая стадия (этап инсталлятора)
-  message: string;           // итог (пусто, пока идёт установка)
-  exit_code: number | null;
-  log_tail: string[];        // последние строки вывода инсталлятора
 }
 
 interface ActionResult {
@@ -90,6 +80,13 @@ interface ActionResult {
   capture_id?: number;
   capture_dir?: string;
   capture_count?: number;
+}
+
+// Ответ эндпоинтов LSFG fix/restore: message может прийти и обычной строкой
+// (старый бэкенд), и объектом LocalizedText (новый бэкенд).
+interface LsfgActionResult {
+  ok: boolean;
+  message: string | LocalizedText;
 }
 
 const getState = callable<[app_id?: string, app_name?: string], AutoSRState>("get_state");
@@ -105,24 +102,22 @@ const setShowOverlay = callable<[show_overlay: boolean, app_id?: string], AutoSR
 const setOverlayOffset = callable<[overlay_x: number, overlay_y: number, app_id?: string], AutoSRState>("set_overlay_offset");
 const setDebugMode = callable<[debug_mode: boolean], AutoSRState>("set_debug_mode");
 const triggerFrameCapture = callable<[], ActionResult>("trigger_frame_capture");
-const fixLsfgGamescopeWsi = callable<[], ActionResult>("fix_lsfg_gamescope_wsi");
-const restoreLsfgGamescopeWsi = callable<[], ActionResult>("restore_lsfg_gamescope_wsi");
+const fixLsfgGamescopeWsi = callable<[], LsfgActionResult>("fix_lsfg_gamescope_wsi");
+const restoreLsfgGamescopeWsi = callable<[], LsfgActionResult>("restore_lsfg_gamescope_wsi");
 const resetPluginDefaults = callable<[app_id?: string, app_name?: string], AutoSRState>("reset_plugin_defaults");
-const installXrtSmi = callable<[], XrtInstallStatus>("install_xrt_smi");
-const getXrtInstallStatus = callable<[], XrtInstallStatus>("get_xrt_install_status");
 
 // Две модели плагина. Упрощённые подписи (10.12.2026): внутренние имена файлов моделей
 // и тех.характеристики в UI не показываются — только название профиля и диапазон FPS.
-const MODEL_TAB_ITEMS: { id: "quality" | "perf"; title: string; description: string }[] = [
+const MODEL_TAB_ITEMS: { id: "quality" | "perf"; title: string; descriptionKey: MsgKey }[] = [
   {
     id: "quality",
     title: "Quality",
-    description: "для 60 FPS",
+    descriptionKey: "model.desc_quality",
   },
   {
     id: "perf",
     title: "Performance",
-    description: "свыше 60 FPS",
+    descriptionKey: "model.desc_perf",
   },
 ];
 
@@ -130,45 +125,45 @@ const MODEL_TAB_ITEMS: { id: "quality" | "perf"; title: string; description: str
 // zero_lag, см. VALID_PACING_MODES), UI отображает их слайдером из трёх
 // остановок; описание выбранного режима показывается под слайдером (08.12.2026).
 // Формулировки — Plain language без терминологии демона (слоты, u_cur_lr).
+// Подписи/описания берутся из i18n-словаря (locales.ts) хелперами ниже.
 const PACING_ORDER = ["auto", "coherent_1f", "zero_lag"] as const;
-const PACING_MODE_LABELS: Record<string, { label: string; description: string }> = {
+type PacingMode = (typeof PACING_ORDER)[number];
+const PACING_MODE_KEYS: Record<PacingMode, { label: MsgKey; description: MsgKey }> = {
   auto: {
-    label: "Авто",
-    description:
-      "Режим выбирается сам по ситуации: когда кадров хватает — точное выравнивание за один проход; при нехватке кадров или смене сцены — мгновенный переход к самому свежему кадру с доводкой по движению внутри кадра. Убирает рывки при смене сцен. Рекомендуется.",
+    label: "pacing.label_auto",
+    description: "pacing.desc_auto",
   },
   coherent_1f: {
-    label: "Синхронизация",
-    description:
-      "Приоритет качества картинки: каждый кадр выравнивается строго за один проход по свежему источнику — картинка цельная и стабильная. Нагрузка и задержка чуть выше, чем в режиме «Авто».",
+    label: "pacing.label_coherent",
+    description: "pacing.desc_coherent",
   },
   zero_lag: {
-    label: "Маска",
-    description:
-      "Приоритет минимальной задержки: кадр выводится сразу, не дожидаясь выравнивания; движущиеся участки доводятся маской движения по размытой яркости. Для соревновательных FPS, где задержка важнее стабильности картинки.",
+    label: "pacing.label_mask",
+    description: "pacing.desc_mask",
   },
 };
+
+// Хелперы резолвят подпись/описание при рендере (t читает локаль модуля).
+const pacingLabel = (mode: PacingMode): string => t(PACING_MODE_KEYS[mode].label);
+const pacingDescription = (mode: PacingMode): string => t(PACING_MODE_KEYS[mode].description);
 
 // Режимы доли кадров, апскеляемых NPU (ключ бэкенда npu_duty_mode: "100" / "66" / "50",
 // порядок списка задаёт бэкенд через st.npu_duty_modes). Ключи — проценты кадров,
 // идущих через NPU. Подписи — Plain language: что происходит с картинкой, без
-// терминологии демона.
+// терминологии демона. Проценты (label) НЕ локализуемы; описания — в i18n.
 const DUTY_ORDER = ["100", "66", "50"] as const;
-const DUTY_LABELS: Record<string, { label: string; description: string }> = {
+const DUTY_LABELS: Record<string, { label: string; descriptionKey: MsgKey }> = {
   "100": {
     label: "100%",
-    description:
-      "Все кадры подвергаются NPU-апскейлу. Максимальное качество.",
+    descriptionKey: "duty.desc_100",
   },
   "66": {
     label: "66%",
-    description:
-      "Каждый 3-й кадр не обрабатывается. Практически не влияет на качество видимого изображения и слегка увеличивает FPS.",
+    descriptionKey: "duty.desc_66",
   },
   "50": {
     label: "50%",
-    description:
-      "Из полученных кадров обрабатывается лишь половина. Качество изображения снизится и станет менее темпорально стабильным, но затраты на апскейл снизятся.",
+    descriptionKey: "duty.desc_50",
   },
 };
 
@@ -216,10 +211,11 @@ const Content: FC = () => {
   const [st, setSt] = useState<AutoSRState | null>(null);
   const [tab, setTab] = useState<TabId>("work");
   const [captureMsg, setCaptureMsg] = useState<string>("");
-  const [lsfgMsg, setLsfgMsg] = useState<string>("");
+  // Сообщение LSFG хранится СЫРЫМ значением бэкенда (строка или LocalizedText)
+  // и рендерится через textOf().
+  const [lsfgMsg, setLsfgMsg] = useState<string | LocalizedText>("");
   const [resetMsg, setResetMsg] = useState<string>("");
   const [pendingProfileId, setPendingProfileId] = useState<string>("");
-  const [install, setInstall] = useState<XrtInstallStatus | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -239,28 +235,6 @@ const Content: FC = () => {
     };
   }, []);
 
-  // Статус установки xrt-smi: первичный fetch при открытии (восстановление после
-  // перезахода в меню) + поллинг 1 раз/сек, пока установка идёт.
-  useEffect(() => {
-    let alive = true;
-    let timer = 0;
-    const fetchStatus = () => {
-      getXrtInstallStatus()
-        .then((s) => {
-          if (alive) setInstall(s);
-        })
-        .catch(console.error);
-    };
-    fetchStatus();
-    if (install?.running) {
-      timer = window.setInterval(fetchStatus, 1000);
-    }
-    return () => {
-      alive = false;
-      if (timer) window.clearInterval(timer);
-    };
-  }, [install?.running]);
-
   // Сброс pendingProfileId выводится из полей poll (таймеров нет — дизайн §3.4, §8.7):
   // фаза 1 — ответ ещё не пришёл (st.profile !== pendingProfileId);
   // фаза 2 — демон перезапускается (daemon_running === false);
@@ -275,7 +249,7 @@ const Content: FC = () => {
   if (!st) {
     return (
       <PanelSection title="Linux Auto SR (720p → 1080p)">
-        <PanelSectionRow>Чтение статуса XDNA 2 NPU...</PanelSectionRow>
+        <PanelSectionRow>{t("loading.status")}</PanelSectionRow>
       </PanelSection>
     );
   }
@@ -301,23 +275,24 @@ const Content: FC = () => {
   const statusPill = tel && tel.active && !tel.stale
     ? tel.upscaling_enabled
       ? {
-          badge: "🟢 Супер-разрешение активно (ACTIVE)",
+          badge: t("status.badge_active"),
           color: "#2ee59d",
+          // Детализация телеметрии — инлайн-шаблон, одинаков в обеих локалях.
           detail: `${tel.app_res} → ${tel.out_res} • ${(tel.fps ?? 0).toFixed(1)} FPS • NPU ${(tel.last_npu_ms ?? 0).toFixed(1)} ms (${tel.mem_mode ?? "DMA-BUF"})`,
         }
       : {
-          badge: "🟡 Обход с нулевым потреблением (0% NPU)",
+          badge: t("status.badge_bypass"),
           color: "#f5c542",
-          detail: `${tel.app_res} → ${tel.out_res} • ${(tel.fps ?? 0).toFixed(1)} FPS • прямой проход без NPU`,
+          detail: `${tel.app_res} → ${tel.out_res} • ${(tel.fps ?? 0).toFixed(1)} FPS • ${t("status.detail_bypass")}`,
         }
     : {
         badge: st.daemon_running
-          ? (st.global_inject ? "⚪ Готов к работе (без аргументов запуска)" : "⚪ Готов к работе (только с аргументом запуска)")
-          : "⚪ Выключено (0% NPU)",
+          ? (st.global_inject ? t("status.badge_ready_global") : t("status.badge_ready_launch"))
+          : t("status.badge_off"),
         color: "#a0a8b8",
         detail: st.daemon_running
-          ? "Автоматический захват игры при разрешении 1280×720 в окне или эксклюзивном полноэкранном режиме (8-bit и UE5 10-bit SDR)"
-          : "Демон NPU не запущен (нагрузка на NPU 0%)",
+          ? t("status.detail_ready")
+          : t("status.detail_off"),
       };
 
   const refreshState = () => {
@@ -328,10 +303,10 @@ const Content: FC = () => {
   const tabs: Tab[] = [
     {
       id: "work",
-      title: "Главная",
+      title: t("tabs.home"),
       content: (
         <>
-          <PanelSection title="Статус в реальном времени">
+          <PanelSection title={t("sections.status")}>
             <PanelSectionRow>
               <div
                 style={{
@@ -353,12 +328,12 @@ const Content: FC = () => {
             </PanelSectionRow>
           </PanelSection>
 
-          <PanelSection title="Масштабирование">
+          <PanelSection title={t("sections.upscaling")}>
             <PanelSectionRow>
               {/* Подпись у тогла убрана по требованию пользователя (09.12.2026):
                   в секции не должно быть дополнительных текстов. */}
               <ToggleField
-                label="Включить"
+                label={t("toggles.enable")}
                 checked={st.enabled}
                 onChange={(val: boolean) => {
                   setEnabled(val, activeAppId).then(setSt).catch(console.error);
@@ -371,8 +346,8 @@ const Content: FC = () => {
                   в секцию «Масштабирование» (09.12.2026); имена режимов на
                   индикаторах под треком. */}
               <SliderField
-                label="Режим выравнивания"
-                description={PACING_MODE_LABELS[st.pacing_mode].description}
+                label={t("sliders.pacing_mode")}
+                description={pacingDescription(st.pacing_mode)}
                 value={PACING_ORDER.indexOf(st.pacing_mode)}
                 min={0}
                 max={PACING_ORDER.length - 1}
@@ -380,7 +355,7 @@ const Content: FC = () => {
                 showValue={false}
                 notchCount={3}
                 notchTicksVisible={true}
-                notchLabels={PACING_ORDER.map((m, i) => ({ notchIndex: i, label: PACING_MODE_LABELS[m].label }))}
+                notchLabels={PACING_ORDER.map((m, i) => ({ notchIndex: i, label: pacingLabel(m) }))}
                 onChange={(val: number) => {
                   const mode = PACING_ORDER[Math.round(val)];
                   if (!mode || mode === st.pacing_mode) return;
@@ -400,8 +375,8 @@ const Content: FC = () => {
                     сбрасывается — при возврате в «auto» слайдер вернётся с
                     прежним значением st.npu_duty_mode. */}
                 <SliderField
-                  label="Обработка кадров NPU"
-                  description={dutyMeta ? `${dutyMeta.label}: ${dutyMeta.description}` : undefined}
+                  label={t("sliders.npu_frames")}
+                  description={dutyMeta ? `${dutyMeta.label}: ${t(dutyMeta.descriptionKey)}` : undefined}
                   value={dutyValue}
                   min={0}
                   max={dutyModes.length - 1}
@@ -423,82 +398,10 @@ const Content: FC = () => {
               </PanelSectionRow>
             )}
 
-            {/* Установка xrt-smi — перенесена со старой NPU-вкладки (удалена
-                (09.12.2026): видна только когда утилита недоступна, сразу под
-                слайдером «Обработка кадров NPU» (выбор сохраняется, применится потом). */}
-            {!st.xrt_smi.available && install?.running ? (
-              <>
-                <PanelSectionRow>
-                  <div style={{ fontSize: "11px", opacity: 0.85, marginBottom: "4px" }}>
-                    {install.stage || "Установка…"} — {install.progress}%
-                  </div>
-                </PanelSectionRow>
-                <PanelSectionRow>
-                  <div
-                    style={{
-                      width: "100%",
-                      height: "8px",
-                      borderRadius: "4px",
-                      background: "rgba(255,255,255,0.08)",
-                      overflow: "hidden",
-                    }}
-                  >
-                    <div
-                      style={{
-                        width: `${Math.min(Math.max(install.progress, 0), 100)}%`,
-                        height: "100%",
-                        background: "#74c0fc",
-                        transition: "width 0.4s",
-                      }}
-                    />
-                  </div>
-                </PanelSectionRow>
-                {install.log_tail.length > 0 && (
-                  <PanelSectionRow>
-                    <div
-                      style={{
-                        fontSize: "10px",
-                        opacity: 0.7,
-                        fontFamily: "monospace",
-                        whiteSpace: "pre-wrap",
-                        wordBreak: "break-all",
-                        maxHeight: "90px",
-                        overflow: "hidden",
-                      }}
-                    >
-                      {install.log_tail.slice(-4).join("\n")}
-                    </div>
-                  </PanelSectionRow>
-                )}
-              </>
-            ) : !st.xrt_smi.available ? (
-              <>
-                <PanelSectionRow>
-                  <div style={{ fontSize: "11px", opacity: 0.75, marginBottom: "6px" }}>
-                    xrt-smi не найдена на устройстве. Выбор сохраняется и применится автоматически,
-                    когда утилита станет доступна; установка одним нажатием запускает штатный
-                    инсталлятор проекта: XRT 2.26 (xrt-smi) + Ryzen AI Runtime. Займёт несколько
-                    минут (зависит от скорости сети).
-                  </div>
-                </PanelSectionRow>
-                <PanelSectionRow>
-                  <ButtonItem
-                    layout="below"
-                    description={install?.message || "Скачивание и установка XRT 2.26 из официального источника AMD"}
-                    onClick={() => {
-                      installXrtSmi().then(setInstall).catch(console.error);
-                    }}
-                  >
-                    Установить xrt-smi в один клик
-                  </ButtonItem>
-                </PanelSectionRow>
-              </>
-            ) : null}
-
             <PanelSectionRow>
               <SliderField
-                label="Интенсивность AI-детализации"
-                description="Интенсивность нейросетевой обработки. 0 = Catmull-Rom, 1 = по-умолчанию"
+                label={t("sliders.detail_strength")}
+                description={t("sliders.detail_strength_desc")}
                 value={st.res_gain}
                 min={0.0}
                 max={1.5}
@@ -513,8 +416,8 @@ const Content: FC = () => {
 
             <PanelSectionRow>
               <SliderField
-                label="Резкость изображения"
-                description="Дополнительная резкость контуров после апскейла: убирает «мыльную» картинку (например, из-за сглаживания TAA). 0 — без резкости; 0.15 — рекомендуемое значение"
+                label={t("sliders.sharpness")}
+                description={t("sliders.sharpness_desc")}
                 value={st.sharpness}
                 min={0.0}
                 max={1.0}
@@ -529,8 +432,8 @@ const Content: FC = () => {
 
             <PanelSectionRow>
               <ToggleField
-                label="Оверлей производительности"
-                description="Показывает статус ACTIVE/BYPASS, частоту кадров и время обработки на NPU; положение баннера настраивается на вкладке «Дополнительно»"
+                label={t("toggles.overlay")}
+                description={t("toggles.overlay_desc")}
                 checked={st.show_overlay}
                 onChange={(val: boolean) => {
                   setShowOverlay(val, activeAppId).then(setSt).catch(console.error);
@@ -543,16 +446,16 @@ const Content: FC = () => {
     },
     {
       id: "model",
-      title: "Модель",
+      title: t("tabs.model"),
       content: (
         <>
           {/* Индикатор области действия per-game убран (09.12.2026): тогл индивидуальных
               настроек вынесен над вкладками, дублирующий индикатор не нужен. */}
-          <PanelSection title="Модели">
+          <PanelSection title={t("sections.models")}>
             {st.model_file_missing && (
               <PanelSectionRow>
                 <WarnPlate>
-                  ⚠️ Файл выбранной модели отсутствует на диске — демон запустится с резервной моделью.
+                  {t("model.file_missing")}
                 </WarnPlate>
               </PanelSectionRow>
             )}
@@ -560,14 +463,14 @@ const Content: FC = () => {
               <PanelSectionRow key={m.id}>
                 <ButtonItem
                   layout="below"
-                  description={m.description}
+                  description={t(m.descriptionKey)}
                   onClick={() => {
                     setPendingProfileId(m.id);
                     setProfile(m.id, activeAppId).then(setSt).catch(console.error);
                   }}
                 >
                   {st.profile === m.id
-                    ? `● ${m.title} — активна`
+                    ? t("model.active", { title: m.title })
                     : m.title}
                 </ButtonItem>
               </PanelSectionRow>
@@ -575,11 +478,11 @@ const Content: FC = () => {
             {pendingProfileId &&
               (st.profile !== pendingProfileId ? (
                 <PanelSectionRow>
-                  <WarnPlate>Сохранение выбора модели…</WarnPlate>
+                  <WarnPlate>{t("model.saving")}</WarnPlate>
                 </PanelSectionRow>
               ) : !st.daemon_running ? (
                 <PanelSectionRow>
-                  <WarnPlate>Перезапуск демона с новой моделью…</WarnPlate>
+                  <WarnPlate>{t("model.restarting")}</WarnPlate>
                 </PanelSectionRow>
               ) : null)}
           </PanelSection>
@@ -588,17 +491,17 @@ const Content: FC = () => {
     },
     {
       id: "advanced",
-      title: "Дополнительно",
+      title: t("tabs.advanced"),
       content: (
         <>
-          <PanelSection title="Размещение оверлея производительности">
+          <PanelSection title={t("sections.overlay_placement")}>
             {/* Сопроводительный текст убран по требованию пользователя (09.12.2026);
                 превью нет — смещается рабочий оверлей в игре (слой читает live cfg
                 на каждом кадре). */}
             <PanelSectionRow>
               <SliderField
-                label="Смещение по X"
-                description="Отступ баннера от левого края кадра, px"
+                label={t("sliders.offset_x")}
+                description={t("sliders.offset_x_desc")}
                 value={st.overlay_x}
                 min={0}
                 max={1920}
@@ -612,8 +515,8 @@ const Content: FC = () => {
             </PanelSectionRow>
             <PanelSectionRow>
               <SliderField
-                label="Смещение по Y"
-                description="Отступ баннера от верхнего края кадра, px"
+                label={t("sliders.offset_y")}
+                description={t("sliders.offset_y_desc")}
                 value={st.overlay_y}
                 min={0}
                 max={1200}
@@ -627,11 +530,11 @@ const Content: FC = () => {
             </PanelSectionRow>
           </PanelSection>
 
-          <PanelSection title="Глобальный режим">
+          <PanelSection title={t("sections.global_mode")}>
             <PanelSectionRow>
               <ToggleField
-                label="Глобальный режим без аргументов запуска"
-                description="Не нужно прописывать %command%! Все 720p-игры автоматически получают супер-разрешение; интерфейс Steam и фоновые процессы исключаются"
+                label={t("toggles.global_inject")}
+                description={t("toggles.global_inject_desc")}
                 checked={st.global_inject}
                 onChange={(val: boolean) => {
                   setGlobalInject(val).then(setSt).catch(console.error);
@@ -641,17 +544,18 @@ const Content: FC = () => {
             {!st.global_inject && (
               <PanelSectionRow>
                 <div style={{ fontSize: "11px", opacity: 0.65, wordBreak: "break-all" }}>
-                  Глобальная инъекция выключена. Для ручной инъекции добавьте аргумент запуска: <code>{st.launch_option}</code>
+                  {/* launch_option — техническая строка бэкенда, не локализуется */}
+                  {t("global.inject_hint")} <code>{st.launch_option}</code>
                 </div>
               </PanelSectionRow>
             )}
           </PanelSection>
 
-          <PanelSection title="Отладка и захват кадров">
+          <PanelSection title={t("sections.debug_capture")}>
             <PanelSectionRow>
               <ToggleField
-                label="Включить отладочный захват кадров и телеметрию времени кадра"
-                description="Позволяет прямо в игре одним нажатием сохранять для сравнения оригинальный кадр 720p и кадр супер-разрешения 1080p, а также отслеживать P99-джиттер"
+                label={t("toggles.debug_capture")}
+                description={t("toggles.debug_capture_desc")}
                 checked={st.debug_mode}
                 onChange={(val: boolean) => {
                   setDebugMode(val).then(setSt).catch(console.error);
@@ -666,7 +570,7 @@ const Content: FC = () => {
                     layout="below"
                     description={
                       captureMsg ||
-                      `Сохранённых пар кадров: ${st.capture_count} • Папка: ${st.capture_dir}`
+                      t("capture.saved", { count: st.capture_count, dir: st.capture_dir })
                     }
                     onClick={() => {
                       triggerFrameCapture()
@@ -677,7 +581,7 @@ const Content: FC = () => {
                         .catch(console.error);
                     }}
                   >
-                    Сделать сравнительный снимок 720p + 1080p
+                    {t("capture.shoot")}
                   </ButtonItem>
                 </PanelSectionRow>
                 <PanelSectionRow>
@@ -691,7 +595,7 @@ const Content: FC = () => {
 
           {(st.lsfg_conflict?.has_conflict || st.lsfg_present || st.lsfg_conflict?.can_restore || lsfgMsg) && (
             <PanelSection
-              title={st.lsfg_conflict?.has_conflict ? "⚠️ Совместимость LSFG-VK Gamescope WSI" : "Совместимость с LSFG-VK"}
+              title={st.lsfg_conflict?.has_conflict ? t("lsfg.title_conflict") : t("lsfg.title")}
             >
               {(st.lsfg_conflict?.has_conflict || lsfgMsg) && (
                 <PanelSectionRow>
@@ -710,7 +614,7 @@ const Content: FC = () => {
                       color: st.lsfg_conflict?.has_conflict ? "#ffd6a5" : "#c7f9e5",
                     }}
                   >
-                    {lsfgMsg || st.lsfg_conflict?.message}
+                    {textOf(lsfgMsg) || textOf(st.lsfg_conflict?.message)}
                   </div>
                 </PanelSectionRow>
               )}
@@ -718,7 +622,7 @@ const Content: FC = () => {
                 <PanelSectionRow>
                   <ButtonItem
                     layout="below"
-                    description="Синхронно меняет workarounds.json и ~/.lsfg (настройка сохраняется после перезагрузки; восстановление в любой момент)"
+                    description={t("lsfg.fix_desc")}
                     onClick={() => {
                       fixLsfgGamescopeWsi()
                         .then((res) => {
@@ -728,7 +632,7 @@ const Content: FC = () => {
                         .catch(console.error);
                     }}
                   >
-                    Снять ограничение Gamescope WSI для LSFG одним нажатием
+                    {t("lsfg.fix")}
                   </ButtonItem>
                 </PanelSectionRow>
               )}
@@ -736,7 +640,7 @@ const Content: FC = () => {
                 <PanelSectionRow>
                   <ButtonItem
                     layout="below"
-                    description={lsfgMsg || "Вернуть исходные настройки Decky LSFG-VK (восстановит workarounds.json и ENABLE_GAMESCOPE_WSI=0)"}
+                    description={textOf(lsfgMsg) || t("lsfg.restore_desc")}
                     onClick={() => {
                       restoreLsfgGamescopeWsi()
                         .then((res) => {
@@ -746,29 +650,30 @@ const Content: FC = () => {
                         .catch(console.error);
                     }}
                   >
-                    Восстановить исходные настройки Decky LSFG-VK
+                    {t("lsfg.restore")}
                   </ButtonItem>
                 </PanelSectionRow>
               )}
             </PanelSection>
           )}
 
-          <PanelSection title="Восстановление и сброс">
+          <PanelSection title={t("sections.reset")}>
             <PanelSectionRow>
               <ButtonItem
                 layout="below"
-                description={resetMsg || `Сбросить глобальные параметры и модель к значениям по умолчанию и удалить все индивидуальные настройки (настроено игр: ${st.per_game_count ?? 0})`}
+                description={resetMsg || t("reset.desc", { count: st.per_game_count ?? 0 })}
                 onClick={() => {
                   const { appId, appName } = readGamingModeRunningApp();
                   resetPluginDefaults(appId, appName)
                     .then((next) => {
                       setSt(next);
-                      setResetMsg("Настройки Linux Auto SR сброшены к значениям по умолчанию!");
+                      // Фронтенд-сообщение (не бэкенд): переводим через t().
+                      setResetMsg(t("reset.done"));
                     })
                     .catch(console.error);
                 }}
               >
-                Сбросить настройки Auto SR к значениям по умолчанию
+                {t("reset.button")}
               </ButtonItem>
             </PanelSectionRow>
           </PanelSection>
@@ -785,8 +690,11 @@ const Content: FC = () => {
         <PanelSection>
           <PanelSectionRow>
             <ToggleField
-              label="Использовать индивидуальные настройки для этой игры"
-              description={`${curApp.app_name || `AppID ${curApp.app_id}`} • ${curApp.use_per_game ? "включены отдельные параметры для этой игры" : "используются глобальные настройки"}`}
+              label={t("per_game.label")}
+              description={t("per_game.desc", {
+                app: curApp.app_name || `AppID ${curApp.app_id}`,
+                state: curApp.use_per_game ? t("per_game.desc_on") : t("per_game.desc_off"),
+              })}
               checked={curApp.use_per_game}
               onChange={(val: boolean) => {
                 setUsePerGame(curApp.app_id, curApp.app_name, val)

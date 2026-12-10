@@ -7,11 +7,18 @@ Manages 100% NATIVE Bazzite host execution (ZERO Distrobox at runtime!):
       * Per-game: ~/Linux-Auto-SR/run/per_game/app_<SteamAppId>.cfg
   - User implicit Vulkan layer manifest: ~/.local/share/vulkan/implicit_layer.d/VkLayer_linux_autosr.json
   - Reversible ~/.lsfg + ~/.config/lsfg-vk/workarounds.json Gamescope WSI conflict fixer & restorer
+
+Контракт локализации ответов (LocalizedText): некоторые поля несут значение
+{"ru": <русский текст>, "en": <английский текст>} вместо обычной строки:
+  * get_state().lsfg_conflict.message (пустая строка — конфликта нет);
+  * fix_lsfg_gamescope_wsi().message;
+  * restore_lsfg_gamescope_wsi().message.
+ru-значения байт-в-байт равны строкам до локализации. trigger_frame_capture().message
+остаётся обычной строкой.
 """
 
 from __future__ import annotations
 
-import asyncio
 import json
 import os
 import pwd
@@ -23,7 +30,6 @@ except ImportError:  # Non-POSIX environments
 import shutil
 import signal
 import subprocess
-import threading
 import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -103,35 +109,18 @@ def _profile_from_model_file(model: Any) -> Optional[str]:
     return None
 
 
-# xrt-smi: кандидаты бинарника по порядку (спека §2.5); первый найденный — рабочий.
-XRT_SMI_PROBE_TMO = 5.0        # сек, таймаут пробы «xrt-smi --version»
-XRT_SMI_CMD_TMO = 10.0         # сек, таймаут команд «xrt-smi configure» (разовый сброс pmode)
-XRT_SMI_RECACHE_S = 30.0       # TTL кэша пробы
-# PATH для подпроцессов плагина: environ бэкенда Decky v4 «обнулён» (остаются лишь
-# DECKY_*-переменные), поэтому PATH/LANG задаём явно (08.12.2026, «Рогалик»).
-DEFAULT_SUBPROCESS_PATH = "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 # sysfs источников питания (статус питания AC, read-only для UI).
 POWER_SUPPLY_DIR = Path("/sys/class/power_supply")
-# Одноразовый сброс аппаратного pmode NPU в default (миграция с pmode-машины плагина v1):
-# на устройстве может остаться не-default аппаратный pmode от старой версии; под капотом
-# NPU теперь = режим по умолчанию. Маркер гарантирует РОВНО ОДНУ попытку; пишется при
-# любом результате (успех или ошибка — best-effort, повторных попыток нет).
-PMODE_DEFAULT_RESET_MARKER = ".pmode_default_reset_done"
-
-# Установка xrt-smi в один клик: каноничный инсталлятор проекта (идемпотентный;
-# ставит XRT 2.26 + Ryzen AI Runtime). Кандидаты ищутся в base_dir по порядку.
-XRT_INSTALL_SCRIPT_CANDIDATES = (
-    "repo/scripts/setup_ally_x_target.sh",
-    "scripts/setup_ally_x_target.sh",
+# Текст предупреждения, который Vulkan-слой пишет в run/last_warning.txt
+# (vk_layer_linux_autosr.cpp, write_last_warning). Используется в
+# _check_lsfg_wsi_conflict для сверки содержимого файла: если текст совпадает с этим
+# литералом — возвращается пара {ru, en}; иначе {ru: text, en: text} (EN-пользователь
+# увидит русский: произвольное предупреждение слоя бэкенд перевести не может —
+# задокументированное ограничение).
+GAMESCOPE_WSI_WARNING_RU = (
+    "Gamescope WSI отключён (ENABLE_GAMESCOPE_WSI=0, напр. ~/.lsfg): "
+    "720p не станет 1080p. Снимите ограничение кнопкой и перезапустите игру."
 )
-# Маркеры этапов «=== [N/4] ...» в выводе инсталлятора -> текст стадии для UI.
-XRT_INSTALL_STAGES: Dict[int, str] = {
-    1: "Подготовка контейнера autosr-npu (Distrobox)…",
-    2: "Установка пакетов сборки и зависимостей…",
-    3: "Скачивание и установка XRT 2.26 (xrt-smi, ~90 МБ)…",
-    4: "Установка Ryzen AI Runtime 1.9 (~2.4 ГБ)…",
-}
-XRT_INSTALL_LOG_TAIL = 40      # сколько последних строк лога показывать в UI
 
 
 def _default_global_state() -> Dict[str, Any]:
@@ -198,23 +187,6 @@ class Plugin:
                 st_home = self.user_home.stat()
                 if st_home.st_uid > 0:
                     self.target_uid, self.target_gid = st_home.st_uid, st_home.st_gid
-
-        # xrt-smi runtime state (не персистится)
-        self._xrt_smi_cache: Optional[Dict[str, Any]] = None
-        self._xrt_smi_probe_ts: float = 0.0
-        self._xrt_smi_last_logged: Optional[Dict[str, Any]] = None
-
-        # Установка xrt-smi в один клик (фон; статус опрашивается RPC-ом get_xrt_install_status).
-        # RLock: snapshot-методы вызываются и из-под захваченного замка (невозвратный Lock дал бы дедлок).
-        self._xrt_install_lock = threading.RLock()
-        self._xrt_install: Dict[str, Any] = {
-            "running": False,
-            "progress": 0,
-            "stage": "",
-            "message": "",
-            "exit_code": None,
-            "log_tail": [],
-        }
 
         decky.logger.info(
             f"Linux Auto SR backend: user_home={self.user_home}, base_dir={self.base_dir}, "
@@ -571,25 +543,56 @@ class Plugin:
 
         can_restore = self.lsfg_backup_path.exists()
         if has_lsfg_strip or has_workarounds_apps or warning_text:
-            if can_restore:
-                default_message = (
-                    "Decky LSFG-VK снова применил своё отключение ENABLE_GAMESCOPE_WSI — "
-                    "плагин включает его при каждом включении или восстановлении LSFG для игры, "
-                    "поэтому 720p-игры снова не получают супер-разрешение 1080p. "
-                    "Нажмите кнопку ниже, чтобы снова снять ограничение "
-                    "(резервная копия уже есть; изменение сохраняется после перезагрузки)."
-                )
+            if warning_text:
+                # Слой сам записал предупреждение в last_warning.txt. Если текст совпадает
+                # с известным C++-литералом (GAMESCOPE_WSI_WARNING_RU) — возвращаем пару
+                # {ru, en}; иначе возвращаем {ru: text, en: text}: EN-пользователь увидит
+                # русский (задокументированное ограничение — произвольный текст предупреждения
+                # слоя бэкенд перевести не может).
+                if warning_text == GAMESCOPE_WSI_WARNING_RU:
+                    message: Dict[str, str] = {
+                        "ru": warning_text,
+                        "en": "Gamescope WSI is disabled (ENABLE_GAMESCOPE_WSI=0, e.g. by ~/.lsfg): "
+                              "720p will not become 1080p. Lift the restriction with the button and restart the game.",
+                    }
+                else:
+                    message = {"ru": warning_text, "en": warning_text}
+            elif can_restore:
+                message = {
+                    "ru": (
+                        "Decky LSFG-VK снова применил своё отключение ENABLE_GAMESCOPE_WSI — "
+                        "плагин включает его при каждом включении или восстановлении LSFG для игры, "
+                        "поэтому 720p-игры снова не получают супер-разрешение 1080p. "
+                        "Нажмите кнопку ниже, чтобы снова снять ограничение "
+                        "(резервная копия уже есть; изменение сохраняется после перезагрузки)."
+                    ),
+                    "en": (
+                        "Decky LSFG-VK has once again disabled ENABLE_GAMESCOPE_WSI — "
+                        "the plugin applies this disable every time LSFG is enabled or restored for a game, "
+                        "so 720p games again miss the 1080p super-resolution. "
+                        "Click the button below to lift the restriction again "
+                        "(a backup already exists; the change persists after reboot)."
+                    ),
+                }
             else:
-                default_message = (
-                    "Обнаружен Decky LSFG-VK (~/.lsfg или workarounds.json), который отключает ENABLE_GAMESCOPE_WSI — "
-                    "из-за этого 720p-игры не получают супер-разрешение 1080p. "
-                    "Нажмите кнопку ниже, чтобы создать резервную копию и снять ограничение "
-                    "(изменение сохраняется после перезагрузки; восстановление в один клик в любой момент)."
-                )
+                message = {
+                    "ru": (
+                        "Обнаружен Decky LSFG-VK (~/.lsfg или workarounds.json), который отключает ENABLE_GAMESCOPE_WSI — "
+                        "из-за этого 720p-игры не получают супер-разрешение 1080p. "
+                        "Нажмите кнопку ниже, чтобы создать резервную копию и снять ограничение "
+                        "(изменение сохраняется после перезагрузки; восстановление в один клик в любой момент)."
+                    ),
+                    "en": (
+                        "Decky LSFG-VK detected (~/.lsfg or workarounds.json) disabling ENABLE_GAMESCOPE_WSI — "
+                        "because of this, 720p games miss the 1080p super-resolution. "
+                        "Click the button below to create a backup and lift the restriction "
+                        "(the change persists after reboot; one-click restore at any time)."
+                    ),
+                }
             return {
                 "has_conflict": True,
                 "can_restore": can_restore,
-                "message": warning_text or default_message,
+                "message": message,
             }
         return {"has_conflict": False, "can_restore": can_restore, "message": ""}
 
@@ -663,36 +666,6 @@ class Plugin:
         self._daemon_proc = None
         subprocess.run(["pkill", "-f", r"^/.*/autosr_dmabuf_daemon\.bin"], capture_output=True)
 
-    def _find_xrt_smi(self) -> Optional[Path]:
-        """4 кандидата бинарника xrt-smi по порядку (§A.1, спека §2.5); первый существующий — рабочий."""
-        which_path = shutil.which("xrt-smi")
-        candidates: List[Optional[Path]] = [
-            Path(which_path) if which_path else None,
-            self.base_dir / "bin" / "autosr-xrt-smi",
-            Path("/opt/xilinx/xrt/bin/xrt-smi"),
-            self.base_dir / "native_sdk" / "xrt" / "bin" / "unwrapped" / "xrt-smi",
-        ]
-        for cand in candidates:
-            if cand is not None and cand.exists():
-                return cand
-        return None
-
-    def _xrt_smi_env(self) -> Dict[str, str]:
-        """Детерминированное окружение для подпроцессов xrt-smi.
-
-        Decky v4 запускает бэкенды плагинов с «обнулённым» environ (остаются только
-        DECKY_*-переменные; проверено на «Рогалике» 08.12.2026: /proc/<pid>/environ),
-        поэтому на наследуемое окружение полагаться нельзя. Обёртка autosr-xrt-smi сама
-        проставляет LD_LIBRARY_PATH/PATH (source autosr-env.sh), но:
-          * shebang «#!/usr/bin/env bash» требует РАБОЧИЙ PATH для поиска bash;
-          * HOME нужен XRT-библиотекам для конфигурации.
-        """
-        return {
-            "HOME": str(self.user_home),
-            "PATH": DEFAULT_SUBPROCESS_PATH,
-            "LANG": "C.UTF-8",
-        }
-
     def _read_ac_online(self) -> Optional[bool]:
         """Подключено ли питание от сети: «online» у источника type=Mains в
         POWER_SUPPLY_DIR (08.12.2026, «Рогалик»: AC0). None — источник не найден
@@ -709,131 +682,6 @@ class Plugin:
             except OSError:
                 continue
         return None
-
-    def _probe_xrt_smi_attempt(
-        self, cmd: List[str], env: Dict[str, str], bin_s: str
-    ) -> Optional[Dict[str, Any]]:
-        """Одна попытка пробы. None = транспортная ошибка (исполнение/PATH) — вызывающий
-        переходит к следующей попытке. НИКОГДА не бросает."""
-        try:
-            r = subprocess.run(cmd, capture_output=True, text=True,
-                               timeout=XRT_SMI_PROBE_TMO, env=env)
-        except subprocess.TimeoutExpired:
-            decky.logger.warning(f"xrt-smi probe: timeout, cmd={cmd!r}")
-            return {"available": False, "path": bin_s, "error": "xrt-smi probe timeout"}
-        except OSError as exc:
-            # Например, «sudo» не найден — переходим к прямому вызову.
-            decky.logger.warning(f"xrt-smi probe: transport error, cmd={cmd!r}: {exc}")
-            return None
-        if r.returncode == 0:
-            return {"available": True, "path": bin_s, "error": ""}
-        # Диагностика: ХВОСТ stderr — строка «[xrt-smi] ERROR» с настоящей причиной
-        # находится в КОНЦЕ build-info блока «XRT build version: …».
-        decky.logger.warning(
-            f"xrt-smi probe: attempt rc={r.returncode}, cmd={cmd!r}, "
-            f"stderr_tail={(r.stderr or '')[-400:]!r}, stdout_tail={(r.stdout or '')[-200:]!r}"
-        )
-        out = (r.stderr or r.stdout or "").strip()
-        text = out.splitlines()[0] if out else f"xrt-smi exit code {r.returncode}"
-        return {"available": False, "path": bin_s, "error": text[:200]}
-
-    def _probe_xrt_smi(self, force: bool = False) -> Dict[str, Any]:
-        """Проба доступности xrt-smi («--version», timeout 5с). Кэш TTL 30с. НИКОГДА не бросает.
-        ВАЖНО: «list» в XRT 2.26.x — несуществующая команда (rc=1), проверено на устройстве
-        (ROG Xbox Ally X, XRT 2.26.89); «--version» — лёгкая read-only проба с rc=0.
-
-        Порядок попыток: «sudo -n» → прямой вызов (08.12.2026, «Рогалик»). Бэкенд наследует
-        RLIMIT_MEMLOCK=8 MiB юнита загрузчика (дефолт systemd), чего не хватает на 64-MiB
-        mmap устройства NPU («--version» опрашивает прошивку): прямой вызов → EAGAIN →
-        ложное «xrt-smi недоступна». sudo даёт root + PAM-квоту (2 GiB memlock,
-        /etc/security/limits.d «* memlock 2147484»); прямой вызов сработает, если юниту
-        загрузчика задан достаточный LimitMEMLOCK."""
-        if (
-            not force
-            and self._xrt_smi_cache is not None
-            and (time.time() - self._xrt_smi_probe_ts) < XRT_SMI_RECACHE_S
-        ):
-            return self._xrt_smi_cache
-
-        bin_path = self._find_xrt_smi()
-        if bin_path is None:
-            result: Dict[str, Any] = {
-                "available": False,
-                "path": "",
-                "error": "xrt-smi not found in PATH or known locations",
-            }
-        else:
-            env = self._xrt_smi_env()
-            bin_s = str(bin_path)
-            result = None
-            for use_sudo in (True, False):
-                cmd = (["sudo", "-n"] if use_sudo else []) + [bin_s, "--version"]
-                result = self._probe_xrt_smi_attempt(cmd, env, bin_s)
-                if result is None or result["available"]:
-                    break
-            if result is None:
-                result = {"available": False, "path": bin_s, "error": "xrt-smi probe failed"}
-
-        self._xrt_smi_cache = result
-        self._xrt_smi_probe_ts = time.time()
-        # Диагностика: логируем каждое ИЗМЕНЕНИЕ результата пробы (ранее «недоступна» в UI
-        # не имела трассы в логах; 08.12.2026).
-        if result != self._xrt_smi_last_logged:
-            self._xrt_smi_last_logged = dict(result)
-            decky.logger.info(
-                f"xrt-smi probe: available={result['available']}, "
-                f"path={result.get('path') or '-'}, error={result.get('error') or '-'}"
-            )
-        return result
-
-    def _reset_pmode_default_once(self) -> None:
-        """Разовый сброс аппаратного pmode NPU в default (миграция с плагина v1).
-
-        На устройстве может остаться не-default аппаратный pmode от старой версии плагина
-        (машина pmode удалена; под капотом NPU теперь = режим по умолчанию). Best-effort:
-        «xrt-smi configure --pmode default» (порядок попыток «sudo -n» → прямой вызов,
-        таймаут XRT_SMI_CMD_TMO). При ЛЮБОМ результате (успех или ошибка) пишется marker
-        PMODE_DEFAULT_RESET_MARKER — повторных попыток нет; при ошибке — только warning.
-        Вызывается из _main ДО _start_daemon через asyncio.to_thread (старт не блокирует;
-        до запуска демона, т.к. активная hwctx-сессия демона блокирует смену pmode на
-        уровне драйвера — см. комментарий в _main)."""
-        marker = self.run_dir / PMODE_DEFAULT_RESET_MARKER
-        if marker.exists():
-            return
-        ok = False
-        err = ""
-        bin_path = self._find_xrt_smi()
-        if bin_path is None:
-            err = "xrt-smi not found in PATH or known locations"
-        else:
-            env = self._xrt_smi_env()
-            err = "xrt-smi configure --pmode default failed"
-            for use_sudo in (True, False):
-                cmd = (["sudo", "-n"] if use_sudo else []) + [str(bin_path), "configure", "--pmode", "default"]
-                try:
-                    r = subprocess.run(cmd, capture_output=True, text=True,
-                                       timeout=XRT_SMI_CMD_TMO, env=env)
-                except subprocess.TimeoutExpired:
-                    err = "xrt-smi configure --pmode default: timeout"
-                    break
-                except OSError as exc:
-                    # Например, «sudo» не найден — пробуем прямой вызов.
-                    err = f"xrt-smi configure --pmode default failed: {exc}"
-                    continue
-                if r.returncode == 0:
-                    ok = True
-                    break
-                out = (r.stderr or r.stdout or "").strip()
-                err = (out.splitlines()[-1] if out else f"xrt-smi exit code {r.returncode}")[:200]
-        if ok:
-            decky.logger.info("Разовый сброс pmode NPU -> default: применён")
-        else:
-            decky.logger.warning(f"Разовый сброс pmode NPU -> default не удался ({err}); продолжаем")
-        # Маркер пишется при любом результате: сброс одноразовый (best-effort миграция).
-        try:
-            self._atomic_write_text(marker, "")
-        except OSError as exc:
-            decky.logger.warning(f"Не удалось записать marker сброса pmode {marker}: {exc}")
 
     def _start_daemon(self, model_path: Optional[str] = None) -> None:
         """Запуск демона: файл модели есть → --model <путь> --sock; файла нет → warning +
@@ -991,7 +839,6 @@ class Plugin:
             "model_file_missing": not (self.model_dir / eff_model).is_file(),
             "npu_duty_modes": list(VALID_NPU_DUTY_MODES),
             "ac_online": ac_online,
-            "xrt_smi": self._probe_xrt_smi(),
             "telemetry": tel,
             "lsfg_conflict": self._check_lsfg_wsi_conflict(),
             "lsfg_present": (self.user_home / ".lsfg").exists()
@@ -1113,128 +960,6 @@ class Plugin:
         self._save_state_and_live_cfg()
         return await self.get_state()
 
-    # ------------------------------------------------------------------
-    # Установка xrt-smi в один клик (вкладка «Главная», секция «Масштабирование», если утилита отсутствует)
-    # ------------------------------------------------------------------
-
-    def _xrt_install_snapshot(self) -> Dict[str, Any]:
-        with self._xrt_install_lock:
-            snap = dict(self._xrt_install)
-        snap["log_tail"] = list(snap.get("log_tail") or [])
-        return snap
-
-    async def get_xrt_install_status(self) -> Dict[str, Any]:
-        """Статус фоновой установки xrt-smi (опрашивается фронтом ~1 раз/сек)."""
-        return self._xrt_install_snapshot()
-
-    async def install_xrt_smi(self) -> Dict[str, Any]:
-        """Запуск каноничного инсталлятора проекта (XRT 2.26 + Ryzen AI Runtime) в фоне.
-
-        Инсталлятор идемпотентен (пропускает уже установленное). Повторный вызов во время
-        установки — no-op. Ограничение: если plugin_loader перезапущен во время установки,
-        статус теряется (сам процесс-инсталлятор продолжает работать в своей сессии).
-        """
-        with self._xrt_install_lock:
-            if self._xrt_install.get("running"):
-                return self._xrt_install_snapshot()
-            script = next(
-                (
-                    self.base_dir / rel
-                    for rel in XRT_INSTALL_SCRIPT_CANDIDATES
-                    if (self.base_dir / rel).is_file()
-                ),
-                None,
-            )
-            if script is None:
-                msg = (
-                    "Инсталлятор XRT не найден (ожидался "
-                    + " или ".join(str(self.base_dir / rel) for rel in XRT_INSTALL_SCRIPT_CANDIDATES)
-                    + "). Установите проект Linux Auto SR целиком через install.sh."
-                )
-                self._xrt_install.update(
-                    {"running": False, "progress": 0, "stage": "", "message": msg,
-                     "exit_code": None, "log_tail": []}
-                )
-                return self._xrt_install_snapshot()
-            self._xrt_install.update(
-                {"running": True, "progress": 0, "stage": "Запуск инсталлятора…",
-                 "message": "", "exit_code": None, "log_tail": []}
-            )
-            threading.Thread(
-                target=self._run_xrt_install, args=(script,), name="xrt-install", daemon=True
-            ).start()
-            return self._xrt_install_snapshot()
-
-    def _run_xrt_install(self, script: Path) -> None:
-        """Фоновое выполнение инсталлятора; прогресс — по маркерам этапов «=== [N/4]».
-
-        PATH/LANG задаём явно: environ бэкенда Decky v4 «обнулён», а инсталлятору нужны
-        distrobox/aria2c/unzip (08.12.2026)."""
-        env = os.environ.copy()
-        env["HOME"] = str(self.user_home)   # инсталлятор строит пути от ${HOME}
-        env["USER"] = self.target_user or self.user_home.name or "deck"
-        env["PATH"] = DEFAULT_SUBPROCESS_PATH
-        env["LANG"] = "C.UTF-8"
-        try:
-            proc = subprocess.Popen(
-                ["bash", str(script)],
-                stdout=subprocess.PIPE,
-                stderr=subprocess.STDOUT,
-                text=True,
-                start_new_session=True,
-                env=env,
-            )
-        except OSError as exc:
-            with self._xrt_install_lock:
-                self._xrt_install.update(
-                    {"running": False, "progress": 0, "stage": "",
-                     "message": f"Не удалось запустить инсталлятор: {exc}", "exit_code": None}
-                )
-            return
-        decky.logger.info(f"xrt-smi install: started {script}")
-        tail: List[str] = []
-        assert proc.stdout is not None
-        for line in proc.stdout:
-            line = line.rstrip("\n")
-            tail.append(line)
-            if len(tail) > XRT_INSTALL_LOG_TAIL:
-                tail.pop(0)
-            m = re.match(r"\s*===\s*\[(\d+)/(\d+)\]", line)
-            if m:
-                n, total = int(m.group(1)), max(int(m.group(2)), 1)
-                prog = max(int(n * 100 / total) - 12, 1)   # начало этапа: ~13/38/63/88%
-                stage = XRT_INSTALL_STAGES.get(n, f"Этап {n}/{total}: {line[:80]}")
-                with self._xrt_install_lock:
-                    self._xrt_install.update(
-                        {"progress": prog, "stage": stage, "log_tail": list(tail)}
-                    )
-                continue
-            if "COMPLETE" in line and "===" in line:
-                with self._xrt_install_lock:
-                    self._xrt_install.update({"progress": 99, "stage": "Завершение…", "log_tail": list(tail)})
-        rc = proc.wait()
-        if rc == 0:
-            probe = self._probe_xrt_smi(force=True)
-            if probe.get("available"):
-                # (текст 10.12.2026: прежнее обещание «применяется режим мощности NPU»
-                #  удалено — соответствующая машина удалена; xrt-smi нужна для разового
-                #  сброса аппаратного режима в default и диагностики)
-                msg = "xrt-smi успешно установлена!"
-                prog, stg = 100, "Готово"
-            else:
-                msg = ("Инсталлятор завершён (rc=0), но xrt-smi всё ещё недоступна: "
-                       + (probe.get("error") or "проба не пройдена"))
-                prog, stg = 100, "Завершено с предупреждением"
-        else:
-            msg = f"Инсталлятор завершился с ошибкой (rc={rc}). Подробности — в логе ниже."
-            prog, stg = 100, "Ошибка"
-        with self._xrt_install_lock:
-            self._xrt_install.update(
-                {"running": False, "progress": prog, "stage": stg,
-                 "message": msg, "exit_code": rc, "log_tail": tail}
-            )
-        decky.logger.info(f"xrt-smi install finished: rc={rc}, message={msg}")
-
     async def fix_lsfg_gamescope_wsi(self) -> Dict[str, Any]:
         """Back up original LSFG workarounds.json & ~/.lsfg, then neutralize both so decky-lsfg-vk never unsets ENABLE_GAMESCOPE_WSI."""
         bak: Dict[str, Any] = {}
@@ -1288,7 +1013,10 @@ class Plugin:
 
         return {
             "ok": True,
-            "message": "Полная резервная копия создана: LSFG-VK больше не отключает Gamescope WSI, и это сохраняется после перезагрузки! Учтите: при следующем включении или восстановлении LSFG для игры плагин вернёт своё отключение — предупреждение появится снова, и достаточно будет нажать эту кнопку ещё раз. Вернуть всё как было можно кнопкой «Восстановить исходные настройки Decky LSFG-VK».",
+            "message": {
+                "ru": "Полная резервная копия создана: LSFG-VK больше не отключает Gamescope WSI, и это сохраняется после перезагрузки! Учтите: при следующем включении или восстановлении LSFG для игры плагин вернёт своё отключение — предупреждение появится снова, и достаточно будет нажать эту кнопку ещё раз. Вернуть всё как было можно кнопкой «Восстановить исходные настройки Decky LSFG-VK».",
+                "en": "Full backup created: LSFG-VK no longer disables Gamescope WSI, and this persists after reboot! Note: the next time LSFG is enabled or restored for a game, the plugin will re-apply its disable — the warning will reappear and you'll just need to click this button again. You can revert everything with the \"Restore Decky LSFG-VK original settings\" button.",
+            },
         }
 
     async def restore_lsfg_gamescope_wsi(self) -> Dict[str, Any]:
@@ -1318,7 +1046,10 @@ class Plugin:
 
         return {
             "ok": True,
-            "message": "Исходные workarounds.json и ~/.lsfg Decky LSFG-VK полностью восстановлены!",
+            "message": {
+                "ru": "Исходные workarounds.json и ~/.lsfg Decky LSFG-VK полностью восстановлены!",
+                "en": "Decky LSFG-VK's original workarounds.json and ~/.lsfg have been fully restored!",
+            },
         }
 
     async def reset_plugin_defaults(self, app_id: str = "", app_name: str = "") -> Dict[str, Any]:
@@ -1352,13 +1083,6 @@ class Plugin:
     async def _main(self) -> None:
         self._save_state_and_live_cfg()
         self._write_implicit_layer_manifest(bool(self._state["global_inject"]))
-        # Одноразовый сброс аппаратного pmode NPU -> default (миграция с pmode-машины плагина
-        # v1): best-effort в отдельном потоке — старт не блокирует. ВАЖНО: строго ДО запуска
-        # демона — демон держит активную hwctx-сессию, а драйвер отказывает в смене pmode при
-        # активной сессии (прецедент v1: «Can not set turbo when there is active hwctx»);
-        # маркер пишется при любом результате, поэтому неудачный сброс иначе не повторился бы.
-        # Порядок проверен старой машиной v1: probe/применение pmode -> затем запуск демона.
-        await asyncio.to_thread(self._reset_pmode_default_once)
         if self._state["enabled"]:
             self._start_daemon()
         decky.logger.info("Linux Auto SR Decky plugin initialized (720p -> 1080p XDNA 2 NPU, Per-Game & 10-bit SDR ready)")
