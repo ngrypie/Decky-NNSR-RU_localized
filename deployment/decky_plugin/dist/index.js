@@ -88,6 +88,7 @@ const setEnabled = callable("set_enabled");
 const setGlobalInject = callable("set_global_inject");
 const setProfile = callable("set_profile");
 const setNpuPmode = callable("set_npu_pmode");
+const setNpuDutyMode = callable("set_npu_duty_mode");
 const setPacingMode = callable("set_pacing_mode");
 const setResGain = callable("set_res_gain");
 const setSharpness = callable("set_sharpness");
@@ -149,6 +150,24 @@ const PACING_MODE_LABELS = {
     zero_lag: {
         label: "Маска",
         description: "Приоритет минимальной задержки: кадр выводится сразу, не дожидаясь выравнивания; движущиеся участки доводятся маской движения по размытой яркости. Для соревновательных FPS, где задержка важнее стабильности картинки.",
+    },
+};
+// Режимы доли кадров, апскеляемых NPU (ключ бэкенда npu_duty_mode: full / 3q / half,
+// default full; порядок списка задаёт бэкенд через st.npu_duty_modes). Подписи —
+// Plain language: что происходит с картинкой и FPS, без терминологии демона.
+const DUTY_ORDER = ["full", "3q", "half"];
+const DUTY_LABELS = {
+    full: {
+        label: "Полный",
+        description: "Каждый кадр обрабатывается нейросетью — максимальная детализация картинки. Базовая частота кадров. Рекомендуется.",
+    },
+    "3q": {
+        label: "3 из 4",
+        description: "Нейросеть обрабатывает 3 кадра из 4: каждый четвёртый кадр дорисовывается по предыдущему. Прибавка около 3–4 FPS. На спокойных и медленно движущихся сценах разница незаметна; в быстром движении детализация чуть ниже.",
+    },
+    half: {
+        label: "Половинный",
+        description: "Нейросеть обрабатывает каждый второй кадр, остальные дорисовываются по предыдущему. Прибавка около 7–8 FPS. На спокойных сценах незаметно; в быстром движении детализация заметно ниже.",
     },
 };
 // Стиль плашек (дизайн §0): нейтральная база + цветовые варианты.
@@ -282,6 +301,12 @@ const Content = () => {
     const npuMeta = PMODE_LABELS[npuOrder[npuValue]];
     // Имя выбранного режима в начале description: индикаторы теперь иконки (09.12.2026).
     const npuDesc = npuMeta ? `${npuMeta.label}: ${npuMeta.description}` : undefined;
+    // Режимы доли кадров NPU для слайдера (порядок задаёт бэкенд через st.npu_duty_modes);
+    // гейт «старый бэкенд»: без npu_duty_mode в стейте слайдер не рисуется.
+    const dutyModes = st.npu_duty_modes && st.npu_duty_modes.length ? st.npu_duty_modes : [...DUTY_ORDER];
+    const dutyIdx = dutyModes.indexOf(st.npu_duty_mode ?? "");
+    const dutyValue = dutyIdx >= 0 ? dutyIdx : 0; // неизвестное значение → «Полный» (защитный clamp)
+    const dutyMeta = DUTY_LABELS[dutyModes[dutyValue]];
     const tel = st.telemetry;
     const statusPill = tel && tel.active && !tel.stale
         ? tel.upscaling_enabled
@@ -347,6 +372,17 @@ const Content = () => {
                                         return;
                                     setNpuPmode(mode, activeAppId).then(setSt).catch(console.error);
                                 } }))),
+                    st.npu_duty_mode !== undefined && (window.SP_REACT.createElement(DFL.PanelSectionRow, null,
+                        window.SP_REACT.createElement(DFL.SliderField, { label: "\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u043A\u0430\u0434\u0440\u043E\u0432 NPU", description: dutyMeta ? `${dutyMeta.label}: ${dutyMeta.description}` : undefined, value: dutyValue, min: 0, max: dutyModes.length - 1, step: 1, showValue: false, notchCount: dutyModes.length, notchTicksVisible: true, notchLabels: dutyModes.map((m, i) => ({ notchIndex: i, label: DUTY_LABELS[m]?.label ?? m })), onChange: (val) => {
+                                const mode = dutyModes[Math.round(val)];
+                                if (!mode || mode === st.npu_duty_mode)
+                                    return;
+                                const prev = st.npu_duty_mode;
+                                setSt({ ...st, npu_duty_mode: mode });
+                                setNpuDutyMode(mode, activeAppId)
+                                    .then(setSt)
+                                    .catch(() => { setSt({ ...st, npu_duty_mode: prev }); console.error("set_npu_duty_mode failed"); });
+                            } }))),
                     !st.xrt_smi.available && install?.running ? (window.SP_REACT.createElement(window.SP_REACT.Fragment, null,
                         window.SP_REACT.createElement(DFL.PanelSectionRow, null,
                             window.SP_REACT.createElement("div", { style: { fontSize: "11px", opacity: 0.85, marginBottom: "4px" } },

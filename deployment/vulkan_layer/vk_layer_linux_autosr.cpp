@@ -56,6 +56,15 @@ constexpr uint32_t S2D_H = 360;
 constexpr size_t IN_SLOT_BYTES = 12ULL * S2D_W * S2D_H;   // 2,764,800 B
 constexpr size_t OUT_SLOT_BYTES = 27ULL * S2D_W * S2D_H;  // 6,220,800 B
 
+// Duty-политика доли кадров NPU (cfg npu_duty_mode, 10.12.2026): период P кадров между джобами NPU.
+// Код cfg -> период: 0=full (P=0, пропусков нет; джоба на КАЖДЫЙ кадр), 1=3q (P=4, пропуск fid%4==0),
+// 2=half (P=2, пропуск каждого 2-го кадра). Смысл: duty-закон overhead ≈ 4.7 мс × duty — сокращение
+// занятости NPU возвращает FPS. Пропущенный кадр рендерится comp-only из READY-слота предыдущей джобы.
+// fid 1-based монотонный (fetch_add+1): первый кадр fid=1 всегда получает джобу при любом P.
+constexpr uint64_t NPU_DUTY_PERIOD_FULL = 0; // cfg-код 0: пропусков нет
+constexpr uint64_t NPU_DUTY_PERIOD_3Q = 4;   // cfg-код 1: пропуск 1 кадра из 4 (fid%4==0)
+constexpr uint64_t NPU_DUTY_PERIOD_HALF = 2; // cfg-код 2: пропуск каждого 2-го кадра (fid%2==0)
+
 struct PrePushConsts {
     uint32_t lr_w;
     uint32_t lr_h;
@@ -559,6 +568,8 @@ struct SwapchainState {
     std::atomic<uint64_t> motion_gated_frames{0};
     std::atomic<uint64_t> coherent_1f_frames{0};
     std::atomic<uint64_t> reused_slot_frames{0};
+    std::atomic<uint64_t> policy_skipped_frames{0}; // кадры, пропущенные duty-политикой (cfg npu_duty_mode);
+                                                    // мерит частоту срабатывания политики, в т.ч. при оффлайн-демоне
 
     std::mutex worker_mtx;
     std::condition_variable worker_cv;
@@ -587,6 +598,7 @@ struct SwapchainState {
     std::atomic<float> cfg_res_gain{1.0f};
     std::atomic<float> cfg_sharpness{0.0f};
     std::atomic<uint32_t> cfg_pacing_mode{0}; // 0=auto, 1=coherent_1f, 2=zero_lag
+    std::atomic<uint32_t> cfg_npu_duty_mode{0}; // 0=full, 1=3q, 2=half (доля кадров NPU, 10.12.2026)
     std::atomic<bool> cfg_show_overlay{false};
     // Смещения баннера оверлея от левого верхнего угла кадра, px (live cfg, 09.12.2026).
     std::atomic<int32_t> cfg_overlay_x{16};
@@ -870,6 +882,7 @@ static void write_telemetry_json_atomic(SwapchainState& st, bool is_active) {
     compute_frame_pacing_percentiles(st, p50_ms, p95_ms, p99_ms, p99_jitter_ms);
 
     const uint32_t pmode = st.cfg_pacing_mode.load(std::memory_order_relaxed);
+    const uint32_t duty = st.cfg_npu_duty_mode.load(std::memory_order_relaxed);
     long long now_sec = std::chrono::duration_cast<std::chrono::seconds>(
         std::chrono::system_clock::now().time_since_epoch()).count();
 
@@ -897,7 +910,9 @@ static void write_telemetry_json_atomic(SwapchainState& st, bool is_active) {
         "  \"motion_gated_frames\": %llu,\n"
         "  \"coherent_1f_frames\": %llu,\n"
         "  \"reused_slot_frames\": %llu,\n"
+        "  \"policy_skipped_frames\": %llu,\n"
         "  \"pacing_mode\": \"%s\",\n"
+        "  \"npu_duty_mode\": \"%s\",\n"
         "  \"over_fps_motion_gate\": %s,\n"
         "  \"res_gain\": %.2f,\n"
         "  \"sharpness\": %.2f,\n"
@@ -927,7 +942,9 @@ static void write_telemetry_json_atomic(SwapchainState& st, bool is_active) {
         (unsigned long long)st.motion_gated_frames.load(std::memory_order_relaxed),
         (unsigned long long)st.coherent_1f_frames.load(std::memory_order_relaxed),
         (unsigned long long)st.reused_slot_frames.load(std::memory_order_relaxed),
+        (unsigned long long)st.policy_skipped_frames.load(std::memory_order_relaxed),
         (pmode == 1u ? "coherent_1f" : (pmode == 2u ? "zero_lag" : "auto")),
+        (duty == 1u ? "3q" : (duty == 2u ? "half" : "full")),
         st.over_fps_active.load(std::memory_order_relaxed) ? "true" : "false",
         st.cfg_res_gain.load(std::memory_order_relaxed),
         st.cfg_sharpness.load(std::memory_order_relaxed),
@@ -981,6 +998,19 @@ static void poll_decky_live_config(SwapchainState& st) {
                 if (std::strncmp(v, "coherent_1f", 11) == 0 || v[0] == '1') pm = 1;
                 else if (std::strncmp(v, "zero_lag", 8) == 0 || v[0] == '2') pm = 2;
                 st.cfg_pacing_mode.store(pm, std::memory_order_relaxed);
+            } else if (std::strncmp(line, "npu_duty_mode=", 14) == 0) {
+                // Доля кадров NPU: ТОЧНОЕ строковое сравнение (full/3q/half). Числовые алиасы
+                // сознательно НЕ вводим (в отличие от легаси-алиасов pacing_mode выше — НЕ
+                // «синхронизируйте» эти два парсера вслепую, 10.12.2026). Неизвестное значение ->
+                // игнор: состояние не меняем (остается последнее валидное). Ветка работает и для
+                // per-game (ключ не завязан на allow_capture_id; per-game читается этим же парсером).
+                std::string v(line + 14);
+                while (!v.empty() && (v.back() == '\n' || v.back() == '\r' || v.back() == ' ' || v.back() == '\t')) {
+                    v.pop_back();
+                }
+                if (v == "full") st.cfg_npu_duty_mode.store(0u, std::memory_order_relaxed);
+                else if (v == "3q") st.cfg_npu_duty_mode.store(1u, std::memory_order_relaxed);
+                else if (v == "half") st.cfg_npu_duty_mode.store(2u, std::memory_order_relaxed);
             } else if (std::strncmp(line, "overlay_x=", 10) == 0) {
                 int ox = std::atoi(line + 10);
                 if (ox < 0) ox = 0;
@@ -2655,6 +2685,7 @@ static VkResult VKAPI_CALL hooked_QueuePresentKHR(VkQueue queue, const VkPresent
     const uint32_t pacing_mode = st->cfg_pacing_mode.load(std::memory_order_relaxed);
     const bool show_overlay = st->cfg_show_overlay.load(std::memory_order_relaxed);
     const uint32_t capture_id = st->cfg_capture_id.load(std::memory_order_relaxed);
+    const uint32_t npu_duty_mode = st->cfg_npu_duty_mode.load(std::memory_order_relaxed);
     const uint32_t swizzle_bgra = is_bgra_format(st->app_format) ? 1u : 0u;
 
     // Handle live_enabled 1 <-> 0 transitions: retire pending & READY slots so re-enable never flashes a stale ghost frame!
@@ -2890,6 +2921,16 @@ static VkResult VKAPI_CALL hooked_QueuePresentKHR(VkQueue queue, const VkPresent
     int fidx = -1;
     const float live_mult = live_enabled ? live_res_gain : 0.0f;
 
+    // Duty-политика доли кадров NPU (cfg npu_duty_mode): на кадрах fid % P == 0 джоба воркеру
+    // НЕ отправляется — кадр рендерится comp-only из READY-слота предыдущей джобы (или через
+    // use_cur_only_ds, если READY нет). Решение вычисляется ОДИН раз до захвата worker_mtx
+    // и используется консистентно внутри замка. При mode==0 (full) policy_skip всегда false —
+    // новые ветки недостижимы, поведение побитово идентично прежнему.
+    const uint64_t duty_period = (npu_duty_mode == 1u) ? NPU_DUTY_PERIOD_3Q
+                            : (npu_duty_mode == 2u) ? NPU_DUTY_PERIOD_HALF
+                                                     : NPU_DUTY_PERIOD_FULL;
+    const bool policy_skip = (duty_period > 0u) && (fid % duty_period == 0u);
+
     {
         std::lock_guard<std::mutex> lk(st->worker_mtx);
         ack_snap = st->ack;
@@ -2904,22 +2945,32 @@ static VkResult VKAPI_CALL hooked_QueuePresentKHR(VkQueue queue, const VkPresent
                     }
                 }
             }
-            if (is_online && st->pending_slot < 0) {
-                for (uint32_t s = 0; s < RING_SLOTS; ++s) {
-                    if (st->slot_state[s] == SwapchainState::SLOT_FREE &&
-                        int(s) != st->npu_busy_slot &&
-                        int(s) != st->pending_slot) {
-                        s_write = int(s);
-                        st->slot_state[s] = SwapchainState::SLOT_GPU_PRE;
-                        st->slot_src_fid[s] = fid;
-                        st->slot_used_until_fid[s] = std::max(st->slot_used_until_fid[s], fid);
-                        break;
+            if (policy_skip) {
+                // Duty-политика: джоба на этот кадр не отправляется — в скан свободных слотов НЕ
+                // входим (s_write остаётся -1) и в skipped_pre_frames НЕ считаем (там collision-кейсы:
+                // джоба-кадр без свободного слота). Кадр рендерится композит-шейдером из READY-слота
+                // предыдущей джобы (has_ready ниже) либо через use_cur_only_ds (READY нет).
+                // Важно: рост reused_slot_frames/motion_gated_frames на таких кадрах закономерен
+                // (~25-50% кадров при 3q/half) — это НЕ регрессия.
+                st->policy_skipped_frames.fetch_add(1, std::memory_order_relaxed);
+            } else {
+                if (is_online && st->pending_slot < 0) {
+                    for (uint32_t s = 0; s < RING_SLOTS; ++s) {
+                        if (st->slot_state[s] == SwapchainState::SLOT_FREE &&
+                            int(s) != st->npu_busy_slot &&
+                            int(s) != st->pending_slot) {
+                            s_write = int(s);
+                            st->slot_state[s] = SwapchainState::SLOT_GPU_PRE;
+                            st->slot_src_fid[s] = fid;
+                            st->slot_used_until_fid[s] = std::max(st->slot_used_until_fid[s], fid);
+                            break;
+                        }
                     }
                 }
-            }
-            if (is_online && s_write < 0) {
-                st->skipped_pre_frames.fetch_add(1, std::memory_order_relaxed);
-                cur_skipped_pre = true;
+                if (is_online && s_write < 0) {
+                    st->skipped_pre_frames.fetch_add(1, std::memory_order_relaxed);
+                    cur_skipped_pre = true;
+                }
             }
 
             const bool has_ready = is_online && st->has_npu_output.load(std::memory_order_acquire);

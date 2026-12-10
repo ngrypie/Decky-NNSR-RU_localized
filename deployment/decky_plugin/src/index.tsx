@@ -58,6 +58,8 @@ interface AutoSRState {
   active_model: string;
   model_file_missing?: boolean;
   npu_pmodes: string[];
+  npu_duty_mode?: string;
+  npu_duty_modes?: string[];
   ac_online: boolean | null; // питание от сети (null — источник не найден)
   xrt_smi: { available: boolean; path: string; error: string };
   npu_pmode_applied: string;
@@ -100,6 +102,7 @@ const setEnabled = callable<[enabled: boolean, app_id?: string], AutoSRState>("s
 const setGlobalInject = callable<[global_inject: boolean], AutoSRState>("set_global_inject");
 const setProfile = callable<[profile: "quality" | "perf", app_id?: string], AutoSRState>("set_profile");
 const setNpuPmode = callable<[pmode: string, app_id?: string], AutoSRState>("set_npu_pmode");
+const setNpuDutyMode = callable<[mode: string, app_id?: string], AutoSRState>("set_npu_duty_mode");
 const setPacingMode = callable<[pacing_mode: "auto" | "coherent_1f" | "zero_lag", app_id?: string], AutoSRState>("set_pacing_mode");
 const setResGain = callable<[res_gain: number, app_id?: string], AutoSRState>("set_res_gain");
 const setSharpness = callable<[sharpness: number, app_id?: string], AutoSRState>("set_sharpness");
@@ -168,6 +171,28 @@ const PACING_MODE_LABELS: Record<string, { label: string; description: string }>
     label: "Маска",
     description:
       "Приоритет минимальной задержки: кадр выводится сразу, не дожидаясь выравнивания; движущиеся участки доводятся маской движения по размытой яркости. Для соревновательных FPS, где задержка важнее стабильности картинки.",
+  },
+};
+
+// Режимы доли кадров, апскеляемых NPU (ключ бэкенда npu_duty_mode: full / 3q / half,
+// default full; порядок списка задаёт бэкенд через st.npu_duty_modes). Подписи —
+// Plain language: что происходит с картинкой и FPS, без терминологии демона.
+const DUTY_ORDER = ["full", "3q", "half"] as const;
+const DUTY_LABELS: Record<string, { label: string; description: string }> = {
+  full: {
+    label: "Полный",
+    description:
+      "Каждый кадр обрабатывается нейросетью — максимальная детализация картинки. Базовая частота кадров. Рекомендуется.",
+  },
+  "3q": {
+    label: "3 из 4",
+    description:
+      "Нейросеть обрабатывает 3 кадра из 4: каждый четвёртый кадр дорисовывается по предыдущему. Прибавка около 3–4 FPS. На спокойных и медленно движущихся сценах разница незаметна; в быстром движении детализация чуть ниже.",
+  },
+  half: {
+    label: "Половинный",
+    description:
+      "Нейросеть обрабатывает каждый второй кадр, остальные дорисовываются по предыдущему. Прибавка около 7–8 FPS. На спокойных сценах незаметно; в быстром движении детализация заметно ниже.",
   },
 };
 
@@ -314,6 +339,13 @@ const Content: FC = () => {
   // Имя выбранного режима в начале description: индикаторы теперь иконки (09.12.2026).
   const npuDesc = npuMeta ? `${npuMeta.label}: ${npuMeta.description}` : undefined;
 
+  // Режимы доли кадров NPU для слайдера (порядок задаёт бэкенд через st.npu_duty_modes);
+  // гейт «старый бэкенд»: без npu_duty_mode в стейте слайдер не рисуется.
+  const dutyModes: string[] = st.npu_duty_modes && st.npu_duty_modes.length ? st.npu_duty_modes : [...DUTY_ORDER];
+  const dutyIdx = dutyModes.indexOf(st.npu_duty_mode ?? "");
+  const dutyValue = dutyIdx >= 0 ? dutyIdx : 0; // неизвестное значение → «Полный» (защитный clamp)
+  const dutyMeta = DUTY_LABELS[dutyModes[dutyValue]];
+
   const tel = st.telemetry;
   const statusPill = tel && tel.active && !tel.stale
     ? tel.upscaling_enabled
@@ -435,9 +467,37 @@ const Content: FC = () => {
               </div>
             </PanelSectionRow>
 
+            {st.npu_duty_mode !== undefined && (
+              <PanelSectionRow>
+                {/* Слайдер доли кадров NPU (npu_duty_mode: full / 3q / half) — пара к профилю
+                    мощности NPU; текстовые нотчи, как у «Режим выравнивания» (10.12.2026). */}
+                <SliderField
+                  label="Обработка кадров NPU"
+                  description={dutyMeta ? `${dutyMeta.label}: ${dutyMeta.description}` : undefined}
+                  value={dutyValue}
+                  min={0}
+                  max={dutyModes.length - 1}
+                  step={1}
+                  showValue={false}
+                  notchCount={dutyModes.length}
+                  notchTicksVisible={true}
+                  notchLabels={dutyModes.map((m, i) => ({ notchIndex: i, label: DUTY_LABELS[m]?.label ?? m }))}
+                  onChange={(val: number) => {
+                    const mode = dutyModes[Math.round(val)];
+                    if (!mode || mode === st.npu_duty_mode) return;
+                    const prev = st.npu_duty_mode;
+                    setSt({ ...st, npu_duty_mode: mode });
+                    setNpuDutyMode(mode, activeAppId)
+                      .then(setSt)
+                      .catch(() => { setSt({ ...st, npu_duty_mode: prev }); console.error("set_npu_duty_mode failed"); });
+                  }}
+                />
+              </PanelSectionRow>
+            )}
+
             {/* Установка xrt-smi — перенесена со старой NPU-вкладки (удалена
                 (09.12.2026): видна только когда утилита недоступна, сразу под
-                слайдером профиля NPU (выбор сохраняется, применится потом). */}
+                слайдерами NPU (выбор сохраняется, применится потом). */}
             {!st.xrt_smi.available && install?.running ? (
               <>
                 <PanelSectionRow>

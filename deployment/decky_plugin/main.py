@@ -73,9 +73,14 @@ LEGACY_FILE_PREFIXES: Tuple[Tuple[str, str], ...] = (
 
 VALID_PMODES = ("default", "powersaver", "balanced", "performance", "turbo")
 VALID_PACING_MODES = ("auto", "coherent_1f", "zero_lag")
+# Режимы доли кадров NPU (backend, 10.12.2026): сколько кадров апскелирует NPU.
+# "full" — каждый кадр; "3q" — 3 из 4; "half" — каждый 2-й. В layer маппится в коды 0/1/2
+# (парсер слоя — ТОЧНОЕ строковое сравнение, числовых алиасов нет сознательно).
+VALID_NPU_DUTY_MODES = ("full", "3q", "half")
+DEFAULT_NPU_DUTY_MODE = "full"
 
 PER_GAME_FIELDS = ("enabled", "profile", "npu_pmode", "pacing_mode", "res_gain",
-                   "sharpness", "show_overlay", "overlay_x", "overlay_y")
+                   "sharpness", "show_overlay", "overlay_x", "overlay_y", "npu_duty_mode")
 
 
 def _normalize_profile(profile: Any) -> str:
@@ -130,6 +135,7 @@ def _default_global_state() -> Dict[str, Any]:
         "profile": DEFAULT_PROFILE,
         "npu_pmode": "default",
         "pacing_mode": "auto",
+        "npu_duty_mode": DEFAULT_NPU_DUTY_MODE,
         "res_gain": 1.0,
         "sharpness": 0.0,
         "show_overlay": False,
@@ -266,7 +272,9 @@ class Plugin:
         Ключи-эпохи: «profile» (исходный), «model» (промежуточный, значения — имена файлов
         из временного 7-модельного whitelist). Оба сводятся к «profile» ∈ {quality, perf};
         ключ «model» в итоговое состояние НЕ попадает. Per-game npu_pmode при отсутствии
-        НЕ досеивается (эффект falls back к глобальному, решение §0.4).
+        НЕ досеивается (эффект falls back к глобальному, решение §0.4). npu_duty_mode:
+        невалидное глобальное значение -> дефолт; невалидное per-game -> удаление ключа
+        (эффект = наследование глобального, 10.12.2026).
         """
         if self.state_path.exists():
             try:
@@ -282,6 +290,7 @@ class Plugin:
                     "show_overlay",
                     "debug_mode",
                     "capture_id",
+                    "npu_duty_mode",
                 ):
                     if k in loaded:
                         self._state[k] = loaded[k]
@@ -315,6 +324,15 @@ class Plugin:
                     self._state["profile"] = DEFAULT_PROFILE
                 pmode = loaded.get("npu_pmode")
                 self._state["npu_pmode"] = pmode if pmode in VALID_PMODES else "default"
+                # npu_duty_mode: валидация по образцу npu_pmode; невалидное глобальное значение ->
+                # дефолт + warning (10.12.2026).
+                duty = loaded.get("npu_duty_mode", DEFAULT_NPU_DUTY_MODE)
+                if duty not in VALID_NPU_DUTY_MODES:
+                    decky.logger.warning(
+                        f"Bad npu_duty_mode in saved state: {duty!r} — используется '{DEFAULT_NPU_DUTY_MODE}'"
+                    )
+                    duty = DEFAULT_NPU_DUTY_MODE
+                self._state["npu_duty_mode"] = duty
                 if isinstance(loaded.get("per_game"), dict):
                     cleaned: Dict[str, Dict[str, Any]] = {}
                     for app_id, entry in loaded["per_game"].items():
@@ -341,6 +359,16 @@ class Plugin:
                             elif "npu_pmode" in item:
                                 item["npu_pmode"] = "default"
                             # нет ключа -> НЕ досеивать (эффект falls back к глобальному, §0.4)
+                            # npu_duty_mode (правка B, 10.12.2026): невалидное значение в per-game
+                            # записи -> УДАЛИТЬ ключ (эффект = наследование глобального); default
+                            # НЕ подставлять (иначе per-game "full" жёстко переопределил бы
+                            # глобальный "half"). Нет ключа -> не досеивать (§0.4).
+                            if "npu_duty_mode" in item and item["npu_duty_mode"] not in VALID_NPU_DUTY_MODES:
+                                decky.logger.warning(
+                                    f"Bad npu_duty_mode {item['npu_duty_mode']!r} in per-game entry "
+                                    f"'{app_id}' — ключ удалён (наследуется глобальное значение)"
+                                )
+                                item.pop("npu_duty_mode")
                             cleaned[str(app_id).strip()] = item
                     self._state["per_game"] = cleaned
             except Exception as exc:
@@ -357,6 +385,11 @@ class Plugin:
             f"overlay_x={int(cfg.get('overlay_x', 16))}",
             f"overlay_y={int(cfg.get('overlay_y', 16))}",
         ]
+        # npu_duty_mode пишем ТОЛЬКО если ключ присутствует в cfg (§0.4): в глобальном state
+        # он всегда есть (дефолт) -> пишется всегда; в per-game — только если явно задан
+        # (иначе сломается наследование глобального значения).
+        if "npu_duty_mode" in cfg:
+            lines.append(f"npu_duty_mode={cfg['npu_duty_mode']}")
         if include_capture_id:
             lines.append(f"capture_id={int(cfg.get('capture_id', 0))}")
         return "\n".join(lines) + "\n"
@@ -412,6 +445,8 @@ class Plugin:
             "exe_name": "",
             "frame_idx": 0,
             "npu_frames": 0,
+            "npu_duty_mode": DEFAULT_NPU_DUTY_MODE,
+            "policy_skipped_frames": 0,
             "stale": True,
         }
         if not self.telemetry_path.exists():
@@ -1053,6 +1088,7 @@ class Plugin:
             "global_inject": bool(self._state["global_inject"]),
             "profile": eff_profile,
             "npu_pmode": eff_pmode,
+            "npu_duty_mode": str(eff.get("npu_duty_mode", DEFAULT_NPU_DUTY_MODE)),
             "pacing_mode": str(eff["pacing_mode"]),
             "res_gain": float(eff["res_gain"]),
             "sharpness": float(eff["sharpness"]),
@@ -1069,6 +1105,7 @@ class Plugin:
             "active_model": eff_model,
             "model_file_missing": not (self.model_dir / eff_model).is_file(),
             "npu_pmodes": list(VALID_PMODES),
+            "npu_duty_modes": list(VALID_NPU_DUTY_MODES),
             "ac_online": ac_online,
             "xrt_smi": self._probe_xrt_smi(),
             "npu_pmode_applied": self._pmode_applied,
@@ -1088,6 +1125,8 @@ class Plugin:
         per_game: Dict[str, Dict[str, Any]] = self._state.setdefault("per_game", {})
         if use_per_game:
             if aid not in per_game:
+                # npu_duty_mode сознательно НЕ досеиваем: нет ключа -> наследуем глобальное
+                # значение (§0.4; аналогично поведению пер-игрового npu_pmode при загрузке state).
                 per_game[aid] = {
                     "name": str(app_name or f"AppID {aid}"),
                     "enabled": bool(self._state["enabled"]),
@@ -1153,6 +1192,19 @@ class Plugin:
             raise ValueError(f"Unsupported pacing_mode '{pacing_mode}', expected one of {VALID_PACING_MODES}")
         tgt = self._target_cfg(app_id)
         tgt["pacing_mode"] = pacing_mode
+        self._save_state_and_live_cfg()
+        return await self.get_state(app_id)
+
+    async def set_npu_duty_mode(self, mode: str, app_id: str = "") -> Dict[str, Any]:
+        """Режим доли кадров NPU (full/3q/half): сокращение занятости NPU возвращает FPS
+        (duty-закон: overhead ≈ 4.7 мс × duty). В отличие от set_npu_pmode — БЕЗ перезапуска
+        демона и БЕЗ гейтинга: слой перечитывает значение из live cfg «на горячую» (атомик
+        cfg_npu_duty_mode, housekeeping-пот); смена режима на лету ретайрита слотов не требует. Первый кадр после
+        смены режима рендерится без READY (use_cur_only_ds) — существующая ветка слоя."""
+        if mode not in VALID_NPU_DUTY_MODES:
+            raise ValueError(f"Unsupported npu_duty_mode '{mode}', expected one of {VALID_NPU_DUTY_MODES}")
+        tgt = self._target_cfg(app_id)
+        tgt["npu_duty_mode"] = mode
         self._save_state_and_live_cfg()
         return await self.get_state(app_id)
 
