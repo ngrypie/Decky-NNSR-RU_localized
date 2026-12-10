@@ -60,6 +60,8 @@ constexpr size_t OUT_SLOT_BYTES = 27ULL * S2D_W * S2D_H;  // 6,220,800 B
 // Период P кадров между джобами NPU. Код cfg -> значение -> период: 0="100" (P=0, пропусков нет;
 // джоба на КАЖДЫЙ кадр), 1="66" (P=3, пропуск fid%3==0), 2="50" (P=2, пропуск каждого 2-го кадра).
 // Смысл: duty-закон overhead ≈ 4.7 мс × duty — сокращение занятости NPU возвращает FPS.
+// ГЕЙТ по pacing-режиму (10.12.2026): duty-пропуск только в auto (cfg_pacing_mode=0);
+// в coherent_1f/zero_lag принудительно 100% (требование темпоральной стабильности).
 // Пропущенный кадр — ПОЛНЫЙ БАЙПАС: слой вообще не вмешивается в конвейер (graphics-blit virt->real
 // + OSD, т.е. переиспользуется байпас-путь live_enabled=false); presented-кадр = оригинальный кадр
 // игры. Блендинг устаревшего residual на skip-кадрах исключён (жалоба пользователя на «скачки» в
@@ -887,7 +889,9 @@ static void write_telemetry_json_atomic(SwapchainState& st, bool is_active) {
     compute_frame_pacing_percentiles(st, p50_ms, p95_ms, p99_ms, p99_jitter_ms);
 
     const uint32_t pmode = st.cfg_pacing_mode.load(std::memory_order_relaxed);
-    const uint32_t duty = st.cfg_npu_duty_mode.load(std::memory_order_relaxed);
+    // ЭФФЕКТИВНЫЙ duty: вне auto-режима выравнивания слой принудительно выводит 100%
+    // (duty_period=0, пропусков нет) — телеметрия должна отражать фактическое поведение.
+    const uint32_t duty = (pmode != 0u) ? 0u : st.cfg_npu_duty_mode.load(std::memory_order_relaxed);
     long long now_sec = std::chrono::duration_cast<std::chrono::seconds>(
         std::chrono::system_clock::now().time_since_epoch()).count();
 
@@ -2931,12 +2935,16 @@ static VkResult VKAPI_CALL hooked_QueuePresentKHR(VkQueue queue, const VkPresent
     // Duty-политика доли кадров NPU (cfg npu_duty_mode): на кадрах fid % P == 0 джоба воркеру
     // НЕ отправляется — кадр идёт ПОЛНЫМ БАЙПАСОМ: слой не вмешивается в конвейер, presented-кадр =
     // оригинальный кадр игры (переиспользуется байпас-путь !live_enabled, см. рендер-развилку ниже).
+    // ГЕЙТ по pacing-режиму (требование пользователя 10.12.2026): duty-пропуск действует ТОЛЬКО в
+    // автоматическом режиме выравнивания (pacing_mode=0, auto); в coherent_1f/zero_lag принудительно
+    // 100% (duty_period=0) — требование темпоральной стабильности.
     // Решение вычисляется ОДИН раз до захвата worker_mtx и используется консистентно внутри замка.
-    // При коде 0 ("100") duty_period=0 -> policy_skip всегда false — новые ветки недостижимы,
-    // поведение побитово идентично прежнему.
-    const uint64_t duty_period = (npu_duty_mode == 1u) ? NPU_DUTY_PERIOD_66
+    // При коде 0 ("100") либо любом не-auto pacing-режиме duty_period=0 -> policy_skip всегда
+    // false — новые ветки недостижимы, поведение побитово идентично прежнему.
+    const uint64_t duty_period = (pacing_mode != 0u) ? NPU_DUTY_PERIOD_100
+                            : (npu_duty_mode == 1u) ? NPU_DUTY_PERIOD_66
                             : (npu_duty_mode == 2u) ? NPU_DUTY_PERIOD_50
-                                                     : NPU_DUTY_PERIOD_100;
+                                                    : NPU_DUTY_PERIOD_100;
     const bool policy_skip = (duty_period > 0u) && (fid % duty_period == 0u);
 
     {
