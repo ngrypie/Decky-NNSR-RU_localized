@@ -56,14 +56,19 @@ constexpr uint32_t S2D_H = 360;
 constexpr size_t IN_SLOT_BYTES = 12ULL * S2D_W * S2D_H;   // 2,764,800 B
 constexpr size_t OUT_SLOT_BYTES = 27ULL * S2D_W * S2D_H;  // 6,220,800 B
 
-// Duty-политика доли кадров NPU (cfg npu_duty_mode, 10.12.2026): период P кадров между джобами NPU.
-// Код cfg -> период: 0=full (P=0, пропусков нет; джоба на КАЖДЫЙ кадр), 1=3q (P=4, пропуск fid%4==0),
-// 2=half (P=2, пропуск каждого 2-го кадра). Смысл: duty-закон overhead ≈ 4.7 мс × duty — сокращение
-// занятости NPU возвращает FPS. Пропущенный кадр рендерится comp-only из READY-слота предыдущей джобы.
-// fid 1-based монотонный (fetch_add+1): первый кадр fid=1 всегда получает джобу при любом P.
-constexpr uint64_t NPU_DUTY_PERIOD_FULL = 0; // cfg-код 0: пропусков нет
-constexpr uint64_t NPU_DUTY_PERIOD_3Q = 4;   // cfg-код 1: пропуск 1 кадра из 4 (fid%4==0)
-constexpr uint64_t NPU_DUTY_PERIOD_HALF = 2; // cfg-код 2: пропуск каждого 2-го кадра (fid%2==0)
+// Duty-политика доли кадров NPU (cfg npu_duty_mode, 10.12.2026): доля кадров, апскеливаемых NPU.
+// Период P кадров между джобами NPU. Код cfg -> значение -> период: 0="100" (P=0, пропусков нет;
+// джоба на КАЖДЫЙ кадр), 1="66" (P=3, пропуск fid%3==0), 2="50" (P=2, пропуск каждого 2-го кадра).
+// Смысл: duty-закон overhead ≈ 4.7 мс × duty — сокращение занятости NPU возвращает FPS.
+// Пропущенный кадр — ПОЛНЫЙ БАЙПАС: слой вообще не вмешивается в конвейер (graphics-blit virt->real
+// + OSD, т.е. переиспользуется байпас-путь live_enabled=false); presented-кадр = оригинальный кадр
+// игры. Блендинг устаревшего residual на skip-кадрах исключён (жалоба пользователя на «скачки» в
+// pacing-режиме, 10.12.2026). Легаси-строки cfg (full/3q/half) маппятся коды 0/1/2 тем же парсером.
+// fid 1-based монотонный (fetch_add+1): первый кадр fid=1 всегда получает джобу при любом P
+// (1 % 3 != 0, 1 % 2 != 0).
+constexpr uint64_t NPU_DUTY_PERIOD_100 = 0; // cfg-код 0 ("100"): пропусков нет
+constexpr uint64_t NPU_DUTY_PERIOD_66 = 3;  // cfg-код 1 ("66"): пропуск 1 кадра из 3 (fid%3==0)
+constexpr uint64_t NPU_DUTY_PERIOD_50 = 2;  // cfg-код 2 ("50"): пропуск каждого 2-го кадра (fid%2==0)
 
 struct PrePushConsts {
     uint32_t lr_w;
@@ -598,7 +603,7 @@ struct SwapchainState {
     std::atomic<float> cfg_res_gain{1.0f};
     std::atomic<float> cfg_sharpness{0.0f};
     std::atomic<uint32_t> cfg_pacing_mode{0}; // 0=auto, 1=coherent_1f, 2=zero_lag
-    std::atomic<uint32_t> cfg_npu_duty_mode{0}; // 0=full, 1=3q, 2=half (доля кадров NPU, 10.12.2026)
+    std::atomic<uint32_t> cfg_npu_duty_mode{0}; // 0="100", 1="66", 2="50" (доля кадров NPU, 10.12.2026)
     std::atomic<bool> cfg_show_overlay{false};
     // Смещения баннера оверлея от левого верхнего угла кадра, px (live cfg, 09.12.2026).
     std::atomic<int32_t> cfg_overlay_x{16};
@@ -944,7 +949,7 @@ static void write_telemetry_json_atomic(SwapchainState& st, bool is_active) {
         (unsigned long long)st.reused_slot_frames.load(std::memory_order_relaxed),
         (unsigned long long)st.policy_skipped_frames.load(std::memory_order_relaxed),
         (pmode == 1u ? "coherent_1f" : (pmode == 2u ? "zero_lag" : "auto")),
-        (duty == 1u ? "3q" : (duty == 2u ? "half" : "full")),
+        (duty == 1u ? "66" : (duty == 2u ? "50" : "100")),
         st.over_fps_active.load(std::memory_order_relaxed) ? "true" : "false",
         st.cfg_res_gain.load(std::memory_order_relaxed),
         st.cfg_sharpness.load(std::memory_order_relaxed),
@@ -999,8 +1004,10 @@ static void poll_decky_live_config(SwapchainState& st) {
                 else if (std::strncmp(v, "zero_lag", 8) == 0 || v[0] == '2') pm = 2;
                 st.cfg_pacing_mode.store(pm, std::memory_order_relaxed);
             } else if (std::strncmp(line, "npu_duty_mode=", 14) == 0) {
-                // Доля кадров NPU: ТОЧНОЕ строковое сравнение (full/3q/half). Числовые алиасы
-                // сознательно НЕ вводим (в отличие от легаси-алиасов pacing_mode выше — НЕ
+                // Доля кадров NPU: ТОЧНОЕ строковое сравнение («100»/«66»/«50»). Легаси-алиасы
+                // («full»->0, «3q»->1, «half»->2) — ТОЛЬКО для совместимости со старым live-cfg
+                // (diag-скрипты) и старых cfg на устройстве; числовых алиасов, кроме этих строк,
+                // сознательно нет (в отличие от легаси-алиасов pacing_mode выше — НЕ
                 // «синхронизируйте» эти два парсера вслепую, 10.12.2026). Неизвестное значение ->
                 // игнор: состояние не меняем (остается последнее валидное). Ветка работает и для
                 // per-game (ключ не завязан на allow_capture_id; per-game читается этим же парсером).
@@ -1008,9 +1015,9 @@ static void poll_decky_live_config(SwapchainState& st) {
                 while (!v.empty() && (v.back() == '\n' || v.back() == '\r' || v.back() == ' ' || v.back() == '\t')) {
                     v.pop_back();
                 }
-                if (v == "full") st.cfg_npu_duty_mode.store(0u, std::memory_order_relaxed);
-                else if (v == "3q") st.cfg_npu_duty_mode.store(1u, std::memory_order_relaxed);
-                else if (v == "half") st.cfg_npu_duty_mode.store(2u, std::memory_order_relaxed);
+                if (v == "100" || v == "full") st.cfg_npu_duty_mode.store(0u, std::memory_order_relaxed);
+                else if (v == "66" || v == "3q") st.cfg_npu_duty_mode.store(1u, std::memory_order_relaxed);
+                else if (v == "50" || v == "half") st.cfg_npu_duty_mode.store(2u, std::memory_order_relaxed);
             } else if (std::strncmp(line, "overlay_x=", 10) == 0) {
                 int ox = std::atoi(line + 10);
                 if (ox < 0) ox = 0;
@@ -2922,13 +2929,14 @@ static VkResult VKAPI_CALL hooked_QueuePresentKHR(VkQueue queue, const VkPresent
     const float live_mult = live_enabled ? live_res_gain : 0.0f;
 
     // Duty-политика доли кадров NPU (cfg npu_duty_mode): на кадрах fid % P == 0 джоба воркеру
-    // НЕ отправляется — кадр рендерится comp-only из READY-слота предыдущей джобы (или через
-    // use_cur_only_ds, если READY нет). Решение вычисляется ОДИН раз до захвата worker_mtx
-    // и используется консистентно внутри замка. При mode==0 (full) policy_skip всегда false —
-    // новые ветки недостижимы, поведение побитово идентично прежнему.
-    const uint64_t duty_period = (npu_duty_mode == 1u) ? NPU_DUTY_PERIOD_3Q
-                            : (npu_duty_mode == 2u) ? NPU_DUTY_PERIOD_HALF
-                                                     : NPU_DUTY_PERIOD_FULL;
+    // НЕ отправляется — кадр идёт ПОЛНЫМ БАЙПАСОМ: слой не вмешивается в конвейер, presented-кадр =
+    // оригинальный кадр игры (переиспользуется байпас-путь !live_enabled, см. рендер-развилку ниже).
+    // Решение вычисляется ОДИН раз до захвата worker_mtx и используется консистентно внутри замка.
+    // При коде 0 ("100") duty_period=0 -> policy_skip всегда false — новые ветки недостижимы,
+    // поведение побитово идентично прежнему.
+    const uint64_t duty_period = (npu_duty_mode == 1u) ? NPU_DUTY_PERIOD_66
+                            : (npu_duty_mode == 2u) ? NPU_DUTY_PERIOD_50
+                                                     : NPU_DUTY_PERIOD_100;
     const bool policy_skip = (duty_period > 0u) && (fid % duty_period == 0u);
 
     {
@@ -2946,12 +2954,14 @@ static VkResult VKAPI_CALL hooked_QueuePresentKHR(VkQueue queue, const VkPresent
                 }
             }
             if (policy_skip) {
-                // Duty-политика: джоба на этот кадр не отправляется — в скан свободных слотов НЕ
-                // входим (s_write остаётся -1) и в skipped_pre_frames НЕ считаем (там collision-кейсы:
-                // джоба-кадр без свободного слота). Кадр рендерится композит-шейдером из READY-слота
-                // предыдущей джобы (has_ready ниже) либо через use_cur_only_ds (READY нет).
-                // Важно: рост reused_slot_frames/motion_gated_frames на таких кадрах закономерен
-                // (~25-50% кадров при 3q/half) — это НЕ регрессия.
+                // Duty-политика: джоба на этот кадр не отправляется и слой ВООБЩЕ не вмешивается
+                // в конвейер — кадр идёт полным байпасом (рендер-развилка ниже: !live_enabled ||
+                // policy_skip; presented-кадр = оригинальный кадр игры). В скан свободных слотов
+                // НЕ входим (s_write остаётся -1) и в skipped_pre_frames НЕ считаем (там
+                // collision-кейсы: джоба-кадр без свободного слота). Блок has_ready/READY-слота/
+                // reused/motion-gate ниже пропускается ЦЕЛИКОМ: на skip-кадрах эти счётчики не
+                // растут вовсе (блендинг устаревшего residual исключён — старый комментарий про
+                // «закономерный рост reused_slot/motion_gated ~25-50%» утратил силу, 10.12.2026).
                 st->policy_skipped_frames.fetch_add(1, std::memory_order_relaxed);
             } else {
                 if (is_online && st->pending_slot < 0) {
@@ -2971,37 +2981,37 @@ static VkResult VKAPI_CALL hooked_QueuePresentKHR(VkQueue queue, const VkPresent
                     st->skipped_pre_frames.fetch_add(1, std::memory_order_relaxed);
                     cur_skipped_pre = true;
                 }
-            }
 
-            const bool has_ready = is_online && st->has_npu_output.load(std::memory_order_acquire);
-            if (has_ready) {
-                s_comp = st->ready_slot.load(std::memory_order_acquire);
-                st->slot_used_until_fid[s_comp] = std::max(st->slot_used_until_fid[s_comp], fid);
-                const uint64_t npu_seq = st->ready_npu_seq.load(std::memory_order_acquire);
-                const bool is_fresh_slot = (npu_seq != st->last_presented_npu_seq);
-                const bool is_lockstep = (st->ready_npu_fid + 1ULL >= fid);
-                st->last_presented_npu_seq = npu_seq;
-                if (!is_fresh_slot) {
-                    st->reused_slot_frames.fetch_add(1, std::memory_order_relaxed);
-                    cur_reused_slot = true;
-                }
-                if (pacing_mode == 2u) {
+                const bool has_ready = is_online && st->has_npu_output.load(std::memory_order_acquire);
+                if (has_ready) {
+                    s_comp = st->ready_slot.load(std::memory_order_acquire);
+                    st->slot_used_until_fid[s_comp] = std::max(st->slot_used_until_fid[s_comp], fid);
+                    const uint64_t npu_seq = st->ready_npu_seq.load(std::memory_order_acquire);
+                    const bool is_fresh_slot = (npu_seq != st->last_presented_npu_seq);
+                    const bool is_lockstep = (st->ready_npu_fid + 1ULL >= fid);
+                    st->last_presented_npu_seq = npu_seq;
+                    if (!is_fresh_slot) {
+                        st->reused_slot_frames.fetch_add(1, std::memory_order_relaxed);
+                        cur_reused_slot = true;
+                    }
+                    if (pacing_mode == 2u) {
+                        eff_motion_gate = 1u;
+                    } else if (pacing_mode == 1u) {
+                        eff_motion_gate = is_fresh_slot ? 0u : 1u;
+                    } else {
+                        eff_motion_gate = (is_fresh_slot && is_lockstep && !st->over_fps_active.load(std::memory_order_relaxed)) ? 0u : 1u;
+                    }
+                    if (eff_motion_gate != 0u) {
+                        st->motion_gated_frames.fetch_add(1, std::memory_order_relaxed);
+                    } else {
+                        st->coherent_1f_frames.fetch_add(1, std::memory_order_relaxed);
+                    }
+                    gain = live_mult;
+                } else {
+                    use_cur_only_ds = true;
+                    gain = 0.0f;
                     eff_motion_gate = 1u;
-                } else if (pacing_mode == 1u) {
-                    eff_motion_gate = is_fresh_slot ? 0u : 1u;
-                } else {
-                    eff_motion_gate = (is_fresh_slot && is_lockstep && !st->over_fps_active.load(std::memory_order_relaxed)) ? 0u : 1u;
                 }
-                if (eff_motion_gate != 0u) {
-                    st->motion_gated_frames.fetch_add(1, std::memory_order_relaxed);
-                } else {
-                    st->coherent_1f_frames.fetch_add(1, std::memory_order_relaxed);
-                }
-                gain = live_mult;
-            } else {
-                use_cur_only_ds = true;
-                gain = 0.0f;
-                eff_motion_gate = 1u;
             }
         }
     }
@@ -3040,8 +3050,10 @@ static VkResult VKAPI_CALL hooked_QueuePresentKHR(VkQueue queue, const VkPresent
                                 VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT, nullptr};
 
     bool frame_used_npu = false;
-    if (!live_enabled) {
-        // TRUE ZERO-NPU BYPASS PATH: skip pre_pipe & NPU completely (0% NPU load, ~0W clock-gated Auto DPM!)
+    if (!live_enabled || policy_skip) {
+        // TRUE ZERO-NPU BYPASS PATH: skip pre_pipe & NPU completely (0% NPU load, ~0W clock-gated Auto DPM!).
+        // Тот же путь обслуживает и skip-кадры duty-политики (policy_skip): слой не вмешивается
+        // в конвейер, presented-кадр = оригинальный кадр игры (полный байпас, 10.12.2026).
         VkCommandBuffer cmd = st->cmds[idx];
         dd.begin_cmd(cmd, &bi);
 
@@ -3518,7 +3530,10 @@ static VkResult VKAPI_CALL hooked_QueuePresentKHR(VkQueue queue, const VkPresent
         std::snprintf(p_sr, sizeof(p_sr), "%s/cap_%u_1080p_sr.ppm", cdir.c_str(), capture_id);
         dump_image_ppm(dd, queue, *st, st->virt_imgs[idx], VK_IMAGE_LAYOUT_PRESENT_SRC_KHR,
                        LR_W, LR_H, st->app_format, p_lr);
-        if (live_enabled || !(present_qflags & VK_QUEUE_GRAPHICS_BIT)) {
+        // SR-дамп hr_imgs допустим только если кадр реально композитился NPU-пайплайном: на
+        // байпас-кадрах (policy_skip при live_enabled) в hr_imgs[idx] лежит устаревший SR-кадр —
+        // для них дамним через dump_bypass_sr_ppm (актуальный байпас-кадр), как при !live_enabled.
+        if (((live_enabled && !policy_skip) || !(present_qflags & VK_QUEUE_GRAPHICS_BIT))) {
             dump_image_ppm(dd, queue, *st, st->hr_imgs[idx], VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
                            HR_W, HR_H, st->app_format, p_sr);
         } else {

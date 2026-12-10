@@ -11,6 +11,7 @@ Manages 100% NATIVE Bazzite host execution (ZERO Distrobox at runtime!):
 
 from __future__ import annotations
 
+import asyncio
 import json
 import os
 import pwd
@@ -71,15 +72,17 @@ LEGACY_FILE_PREFIXES: Tuple[Tuple[str, str], ...] = (
     ("s2d_xax60", "quality"),
 )
 
-VALID_PMODES = ("default", "powersaver", "balanced", "performance", "turbo")
 VALID_PACING_MODES = ("auto", "coherent_1f", "zero_lag")
-# Режимы доли кадров NPU (backend, 10.12.2026): сколько кадров апскелирует NPU.
-# "full" — каждый кадр; "3q" — 3 из 4; "half" — каждый 2-й. В layer маппится в коды 0/1/2
-# (парсер слоя — ТОЧНОЕ строковое сравнение, числовых алиасов нет сознательно).
-VALID_NPU_DUTY_MODES = ("full", "3q", "half")
-DEFAULT_NPU_DUTY_MODE = "full"
+# Режимы доли кадров NPU (backend v2, 10.12.2026): процент кадров, апскеливаемых NPU.
+# Процентные строки (порядок кортежа = порядок слайдера UI): "100" — каждый кадр; "66" — 2 из 3
+# (пропуск fid%3==0); "50" — каждый 2-й кадр (пропуск fid%2==0). В layer маппится в коды 0/1/2
+# (парсер слоя — ТОЧНОЕ строковое сравнение; легаси full/3q/half принимает ТОЛЬКО парсер слоя).
+VALID_NPU_DUTY_MODES = ("100", "66", "50")
+DEFAULT_NPU_DUTY_MODE = "100"
+# Легаси-значения (плагин v1) -> текущие: миграция только в _load_state (10.12.2026).
+LEGACY_NPU_DUTY_MODE_MAP: Dict[str, str] = {"full": "100", "3q": "66", "half": "50"}
 
-PER_GAME_FIELDS = ("enabled", "profile", "npu_pmode", "pacing_mode", "res_gain",
+PER_GAME_FIELDS = ("enabled", "profile", "pacing_mode", "res_gain",
                    "sharpness", "show_overlay", "overlay_x", "overlay_y", "npu_duty_mode")
 
 
@@ -102,15 +105,18 @@ def _profile_from_model_file(model: Any) -> Optional[str]:
 
 # xrt-smi: кандидаты бинарника по порядку (спека §2.5); первый найденный — рабочий.
 XRT_SMI_PROBE_TMO = 5.0        # сек, таймаут пробы «xrt-smi --version»
-XRT_SMI_APPLY_TMO = 10.0       # сек, таймаут «xrt-smi configure --pmode»
-PMODE_RECACHE_S = 30.0         # TTL кэша пробы
-PMODE_STABLE_POLLS = 2         # debounce: сколько poll-ов подряд должен держаться (app_id, pmode)
-PMODE_ERROR_MAX_LEN = 160      # обрезка текста ошибки для UI
+XRT_SMI_CMD_TMO = 10.0         # сек, таймаут команд «xrt-smi configure» (разовый сброс pmode)
+XRT_SMI_RECACHE_S = 30.0       # TTL кэша пробы
 # PATH для подпроцессов плагина: environ бэкенда Decky v4 «обнулён» (остаются лишь
 # DECKY_*-переменные), поэтому PATH/LANG задаём явно (08.12.2026, «Рогалик»).
 DEFAULT_SUBPROCESS_PATH = "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
-# sysfs источников питания (проверка «подключено ли питание от сети» для Turbo-pmode).
+# sysfs источников питания (статус питания AC, read-only для UI).
 POWER_SUPPLY_DIR = Path("/sys/class/power_supply")
+# Одноразовый сброс аппаратного pmode NPU в default (миграция с pmode-машины плагина v1):
+# на устройстве может остаться не-default аппаратный pmode от старой версии; под капотом
+# NPU теперь = режим по умолчанию. Маркер гарантирует РОВНО ОДНУ попытку; пишется при
+# любом результате (успех или ошибка — best-effort, повторных попыток нет).
+PMODE_DEFAULT_RESET_MARKER = ".pmode_default_reset_done"
 
 # Установка xrt-smi в один клик: каноничный инсталлятор проекта (идемпотентный;
 # ставит XRT 2.26 + Ryzen AI Runtime). Кандидаты ищутся в base_dir по порядку.
@@ -133,7 +139,6 @@ def _default_global_state() -> Dict[str, Any]:
         "enabled": True,
         "global_inject": True,
         "profile": DEFAULT_PROFILE,
-        "npu_pmode": "default",
         "pacing_mode": "auto",
         "npu_duty_mode": DEFAULT_NPU_DUTY_MODE,
         "res_gain": 1.0,
@@ -194,18 +199,10 @@ class Plugin:
                 if st_home.st_uid > 0:
                     self.target_uid, self.target_gid = st_home.st_uid, st_home.st_gid
 
-        # xrt-smi / NPU pmode runtime state (не персистится; см. §A.5 architecture)
+        # xrt-smi runtime state (не персистится)
         self._xrt_smi_cache: Optional[Dict[str, Any]] = None
         self._xrt_smi_probe_ts: float = 0.0
         self._xrt_smi_last_logged: Optional[Dict[str, Any]] = None
-        self._pmode_last_observed: Tuple[str, str] = ("", "")   # (app_id, eff_pmode)
-        self._pmode_stable_count: int = 0
-        self._pmode_last_attempted: str = ""                    # последняя ПРОБОВАННАЯ команда (независимо от успеха)
-        self._pmode_applied: str = ""                           # для ответа npu_pmode_applied
-        self._pmode_apply_error: str = ""                       # для ответа npu_pmode_error
-        # Последний наблюдавшийся статус питания для детекции события «батарея → сеть»
-        # (автовбор Турбо при подключении шнура, 09.12.2026). None — ещё не опрашивали.
-        self._last_ac_online: Optional[bool] = None
 
         # Установка xrt-smi в один клик (фон; статус опрашивается RPC-ом get_xrt_install_status).
         # RLock: snapshot-методы вызываются и из-под захваченного замка (невозвратный Lock дал бы дедлок).
@@ -271,10 +268,11 @@ class Plugin:
 
         Ключи-эпохи: «profile» (исходный), «model» (промежуточный, значения — имена файлов
         из временного 7-модельного whitelist). Оба сводятся к «profile» ∈ {quality, perf};
-        ключ «model» в итоговое состояние НЕ попадает. Per-game npu_pmode при отсутствии
-        НЕ досеивается (эффект falls back к глобальному, решение §0.4). npu_duty_mode:
-        невалидное глобальное значение -> дефолт; невалидное per-game -> удаление ключа
-        (эффект = наследование глобального, 10.12.2026).
+        ключ «model» в итоговое состояние НЕ попадает. npu_duty_mode: легаси-значения
+        (full/3q/half) мигрируют в 100/66/50 с warning; невалидное глобальное значение ->
+        дефолт + warning; невалидное per-game -> удаление ключа (эффект = наследование
+        глобального, 10.12.2026). Ключ npu_pmode (эпоха pmode-машины плагина v1) удаляется
+        из загруженного состояния и из per-game-записей — не должен персистится.
         """
         if self.state_path.exists():
             try:
@@ -322,11 +320,17 @@ class Plugin:
                         decky.logger.warning(f"Model '{raw_model}' migrated to profile '{migrated}'")
                 else:
                     self._state["profile"] = DEFAULT_PROFILE
-                pmode = loaded.get("npu_pmode")
-                self._state["npu_pmode"] = pmode if pmode in VALID_PMODES else "default"
-                # npu_duty_mode: валидация по образцу npu_pmode; невалидное глобальное значение ->
-                # дефолт + warning (10.12.2026).
+                # Одноразовая миграция: ключ npu_pmode (эпоха pmode-машины плагина v1)
+                # удаляется и НЕ персистится (машина pmode удалена, NPU = режим по умолчанию).
+                loaded.pop("npu_pmode", None)
+                # npu_duty_mode: легаси full/3q/half -> 100/66/50 (миграция с warning);
+                # невалидное не-легаси значение -> дефолт + warning (10.12.2026).
                 duty = loaded.get("npu_duty_mode", DEFAULT_NPU_DUTY_MODE)
+                if isinstance(duty, str) and duty in LEGACY_NPU_DUTY_MODE_MAP:
+                    decky.logger.warning(
+                        f"Legacy npu_duty_mode '{duty}' migrated to '{LEGACY_NPU_DUTY_MODE_MAP[duty]}'"
+                    )
+                    duty = LEGACY_NPU_DUTY_MODE_MAP[duty]
                 if duty not in VALID_NPU_DUTY_MODES:
                     decky.logger.warning(
                         f"Bad npu_duty_mode in saved state: {duty!r} — используется '{DEFAULT_NPU_DUTY_MODE}'"
@@ -353,22 +357,28 @@ class Plugin:
                                 else:
                                     item["profile"] = migrated
                             # нет ни profile, ни model -> ключ не добавлять (эффект = глобальный профиль, §0.4)
-                            pg_pmode = item.get("npu_pmode")
-                            if isinstance(pg_pmode, str) and pg_pmode in VALID_PMODES:
-                                pass   # оставить как есть
-                            elif "npu_pmode" in item:
-                                item["npu_pmode"] = "default"
-                            # нет ключа -> НЕ досеивать (эффект falls back к глобальному, §0.4)
-                            # npu_duty_mode (правка B, 10.12.2026): невалидное значение в per-game
-                            # записи -> УДАЛИТЬ ключ (эффект = наследование глобального); default
-                            # НЕ подставлять (иначе per-game "full" жёстко переопределил бы
-                            # глобальный "half"). Нет ключа -> не досеивать (§0.4).
-                            if "npu_duty_mode" in item and item["npu_duty_mode"] not in VALID_NPU_DUTY_MODES:
-                                decky.logger.warning(
-                                    f"Bad npu_duty_mode {item['npu_duty_mode']!r} in per-game entry "
-                                    f"'{app_id}' — ключ удалён (наследуется глобальное значение)"
-                                )
-                                item.pop("npu_duty_mode")
+                            # Одноразовая миграция: ключ npu_pmode (эпоха плагина v1) удаляется
+                            # из записи и НЕ персистится.
+                            item.pop("npu_pmode", None)
+                            # npu_duty_mode (10.12.2026): легаси full/3q/half мигрируют в
+                            # 100/66/50 (с warning); невалидное не-легаси значение -> УДАЛИТЬ ключ
+                            # (эффект = наследование глобального); default НЕ подставлять (иначе
+                            # per-game жёстко переопределил бы глобальное значение). Нет ключа ->
+                            # не досеивать (§0.4).
+                            if "npu_duty_mode" in item:
+                                pg_duty = item["npu_duty_mode"]
+                                if isinstance(pg_duty, str) and pg_duty in LEGACY_NPU_DUTY_MODE_MAP:
+                                    decky.logger.warning(
+                                        f"Legacy npu_duty_mode {pg_duty!r} in per-game entry "
+                                        f"'{app_id}' migrated to '{LEGACY_NPU_DUTY_MODE_MAP[pg_duty]}'"
+                                    )
+                                    item["npu_duty_mode"] = LEGACY_NPU_DUTY_MODE_MAP[pg_duty]
+                                elif pg_duty not in VALID_NPU_DUTY_MODES:
+                                    decky.logger.warning(
+                                        f"Bad npu_duty_mode {pg_duty!r} in per-game entry "
+                                        f"'{app_id}' — ключ удалён (наследуется глобальное значение)"
+                                    )
+                                    item.pop("npu_duty_mode")
                             cleaned[str(app_id).strip()] = item
                     self._state["per_game"] = cleaned
             except Exception as exc:
@@ -700,73 +710,6 @@ class Plugin:
                 continue
         return None
 
-    def _reset_turbo_offline(self, cur: Dict[str, Any], ac_online: Optional[bool]) -> bool:
-        """Автоматический сброс Турбо → «Производительность» при отключении шнура
-        питания (08.12.2026).
-
-        Турбо требует подключения к сети: без сети UI запрещает его выбор, но если
-        Турбо уже был выбран в момент отключения шнура, эффективная область
-        сбрасывается на «performance» и сохраняется в той же области (запись
-        per-game текущей игры либо глобальное состояние). Срабатывает один раз на
-        событие: после сброса в состоянии уже нет «turbo». Возвращает True, если
-        сброс был выполнен; ac_online=None (нет sysfs) сброса не вызывает."""
-        if ac_online is not False:
-            return False
-        app_id = str(cur.get("app_id") or "")
-        if cur.get("use_per_game") and app_id:
-            pg = self._state.get("per_game", {}).get(app_id)
-            if pg is not None and pg.get("npu_pmode") == "turbo":
-                pg["npu_pmode"] = "performance"
-                self._save_state_and_live_cfg()
-                decky.logger.warning(
-                    f"NPU pmode auto-reset: turbo -> performance "
-                    f"(устройство от батареи; per-game app_id={app_id})"
-                )
-                return True
-        if self._state.get("npu_pmode") == "turbo":
-            self._state["npu_pmode"] = "performance"
-            self._save_state_and_live_cfg()
-            decky.logger.warning(
-                "NPU pmode auto-reset: turbo -> performance (устройство от батареи; глобально)"
-            )
-            return True
-        return False
-
-    def _auto_turbo_on_ac(self, cur: Dict[str, Any], ac_online: Optional[bool]) -> bool:
-        """Автоматический выбор Турбо при подключении шнура питания (09.12.2026,
-        симметрично _reset_turbo_offline).
-
-        Срабатывает РОВНО на событие «батарея → сеть» (предыдущий опрос False,
-        текущий True): эффективная область (пер-игровая запись текущей игры при
-        включённых индивидуальных настройках, иначе глобальное состояние)
-        переключается на «turbo» и сохраняется. На первом опросе (предыдущий
-        статус неизвестен, None) НЕ срабатывает — иначе каждый запуск QAM
-        навязывал бы турбо вместо выбора пользователя. Возвращает True, если
-        переключение выполнено; применение — через штатный debounce
-        _sync_npu_pmode на том же/следующем poll."""
-        if ac_online is not True or self._last_ac_online is not False:
-            return False
-        app_id = str(cur.get("app_id") or "")
-        if cur.get("use_per_game") and app_id:
-            pg = self._state.get("per_game", {}).get(app_id)
-            if pg is not None:
-                if pg.get("npu_pmode") != "turbo":
-                    pg["npu_pmode"] = "turbo"
-                    self._save_state_and_live_cfg()
-                    decky.logger.warning(
-                        f"NPU pmode auto-select: -> turbo (подключено питание; per-game app_id={app_id})"
-                    )
-                    return True
-                return False
-        if self._state.get("npu_pmode") != "turbo":
-            self._state["npu_pmode"] = "turbo"
-            self._save_state_and_live_cfg()
-            decky.logger.warning(
-                "NPU pmode auto-select: -> turbo (подключено питание; глобально)"
-            )
-            return True
-        return False
-
     def _probe_xrt_smi_attempt(
         self, cmd: List[str], env: Dict[str, str], bin_s: str
     ) -> Optional[Dict[str, Any]]:
@@ -808,7 +751,7 @@ class Plugin:
         if (
             not force
             and self._xrt_smi_cache is not None
-            and (time.time() - self._xrt_smi_probe_ts) < PMODE_RECACHE_S
+            and (time.time() - self._xrt_smi_probe_ts) < XRT_SMI_RECACHE_S
         ):
             return self._xrt_smi_cache
 
@@ -843,104 +786,54 @@ class Plugin:
             )
         return result
 
-    @staticmethod
-    def _xrt_pmode_error_text(r: "subprocess.CompletedProcess[str]") -> str:
-        """При ОШИБКЕ xrt-smi печатает build-info блок («XRT build version: …», hash,
-        PID/UID/HOST…); настоящая причина — строка «[xrt-smi] ERROR» в конце.
-        Проверено на «Рогалике» 08.12.2026: configure от deck (без root) даёт
-        «DRM_IOCTL_AMDXDNA_SET_STATE IOCTL failed (err=-13): Permission denied»."""
-        combined = (r.stderr or "") + (r.stdout or "")
-        if "Permission denied" in combined or "err=-13" in combined:
-            return "access denied (root required)"
-        err_line = next((ln for ln in combined.splitlines() if "[xrt-smi] ERROR" in ln), "")
-        msg = err_line or (r.stderr or "").strip() or (r.stdout or "").strip() or f"xrt-smi exit code {r.returncode}"
-        return msg[:PMODE_ERROR_MAX_LEN]
+    def _reset_pmode_default_once(self) -> None:
+        """Разовый сброс аппаратного pmode NPU в default (миграция с плагина v1).
 
-    def _resume_daemon_after_pmode(self) -> None:
-        """Возобновление демона после краткой паузы под применение Турбо (09.12.2026)."""
-        r = self._user_systemd_run(["start", "linux-autosr-daemon.service"])
-        if r is None or r.returncode != 0:
-            self._start_daemon()
-
-    def _apply_npu_pmode(self, pmode: str) -> Tuple[bool, str]:
-        """«xrt-smi configure --pmode <pmode>», timeout 10с.
-
-        Порядок попыток: «sudo -n» → прямой вызов (08.12.2026, «Рогалик»). Применение pmode
-        требует root: DRM_IOCTL_AMDXDNA_SET_STATE от deck → EACCES. sudo также даёт 2 GiB
-        memlock-квоту (прямой вызов бэкенда с 8 MiB не может создать 64-MiB mmap устройства).
-
-        Турбо (09.12.2026, «Рогалик»): драйвер запрещает переключение при активной
-        hwctx-сессии (dmesg «aie2_pm_set_mode: Can not set turbo when there is active
-        hwctx»), поэтому для Турбо демон кратко приостанавливается и возобновляется после
-        применения — несколько секунд апскейл идёт в обход NPU.
-        """
-        probe = self._xrt_smi_cache if self._xrt_smi_cache is not None else self._probe_xrt_smi()
-        if not probe.get("available"):
-            return (False, "xrt-smi unavailable")
-        bin_path = str(probe.get("path") or "")
-        paused = False
-        if pmode == "turbo" and self.manage_processes and self._is_daemon_running():
-            self._stop_daemon()
-            paused = True
-            for _ in range(20):
-                if not self._is_daemon_running():
-                    break
-                time.sleep(0.1)
-        try:
-            errors: List[str] = []
+        На устройстве может остаться не-default аппаратный pmode от старой версии плагина
+        (машина pmode удалена; под капотом NPU теперь = режим по умолчанию). Best-effort:
+        «xrt-smi configure --pmode default» (порядок попыток «sudo -n» → прямой вызов,
+        таймаут XRT_SMI_CMD_TMO). При ЛЮБОМ результате (успех или ошибка) пишется marker
+        PMODE_DEFAULT_RESET_MARKER — повторных попыток нет; при ошибке — только warning.
+        Вызывается из _main ДО _start_daemon через asyncio.to_thread (старт не блокирует;
+        до запуска демона, т.к. активная hwctx-сессия демона блокирует смену pmode на
+        уровне драйвера — см. комментарий в _main)."""
+        marker = self.run_dir / PMODE_DEFAULT_RESET_MARKER
+        if marker.exists():
+            return
+        ok = False
+        err = ""
+        bin_path = self._find_xrt_smi()
+        if bin_path is None:
+            err = "xrt-smi not found in PATH or known locations"
+        else:
+            env = self._xrt_smi_env()
+            err = "xrt-smi configure --pmode default failed"
             for use_sudo in (True, False):
-                cmd = (["sudo", "-n"] if use_sudo else []) + [bin_path, "configure", "--pmode", pmode]
+                cmd = (["sudo", "-n"] if use_sudo else []) + [str(bin_path), "configure", "--pmode", "default"]
                 try:
                     r = subprocess.run(cmd, capture_output=True, text=True,
-                                       timeout=XRT_SMI_APPLY_TMO, env=self._xrt_smi_env())
+                                       timeout=XRT_SMI_CMD_TMO, env=env)
                 except subprocess.TimeoutExpired:
-                    return (False, "xrt-smi timeout")
-                except PermissionError:
-                    errors.append("access denied (root required)")
-                    continue
+                    err = "xrt-smi configure --pmode default: timeout"
+                    break
                 except OSError as exc:
                     # Например, «sudo» не найден — пробуем прямой вызов.
-                    errors.append(f"xrt-smi apply failed: {exc}"[:PMODE_ERROR_MAX_LEN])
+                    err = f"xrt-smi configure --pmode default failed: {exc}"
                     continue
                 if r.returncode == 0:
-                    return (True, "")
-                errors.append(self._xrt_pmode_error_text(r))
-            # Приоритет — настоящая причина драйвера (строка «[xrt-smi] ERROR»), затем
-            # честный «access denied», и лишь результат последней попытки. Раньше шум
-            # прямого фолбэка (EAGAIN на 8-MiB mmap) затмевал EINVAL драйвера — UI
-            # показывал «resource temporarily unavailable» вместо причины (09.12.2026).
-            real = next((e for e in errors if "[xrt-smi] ERROR" in e), None)
-            access_denied = next((e for e in errors if "access denied" in e), None)
-            err = real or access_denied or (errors[-1] if errors else "xrt-smi apply failed")
-            decky.logger.warning(f"xrt-smi apply pmode={pmode} failed: {err}")
-            return (False, err)
-        finally:
-            if paused:
-                self._resume_daemon_after_pmode()
-
-    def _sync_npu_pmode(self, app_id: str, eff_pmode: str) -> None:
-        """Авто-sync pmode из get_state: debounce 2 poll + ≤1 попытка на значение (§A.5)."""
-        probe = self._probe_xrt_smi()
-        if not probe["available"]:
-            # не спамить; при появлении утилиты счётчик начнётся заново
-            self._pmode_stable_count = 0
-            return
-        cur = (app_id, eff_pmode)
-        if cur == self._pmode_last_observed:
-            self._pmode_stable_count += 1
-        else:
-            self._pmode_last_observed = cur
-            self._pmode_stable_count = 1   # защита от мерцания app_id ↔ ""
-        if self._pmode_stable_count < PMODE_STABLE_POLLS:
-            return
-        if eff_pmode == self._pmode_last_attempted:
-            return
-        ok, err = self._apply_npu_pmode(eff_pmode)
-        self._pmode_last_attempted = eff_pmode
+                    ok = True
+                    break
+                out = (r.stderr or r.stdout or "").strip()
+                err = (out.splitlines()[-1] if out else f"xrt-smi exit code {r.returncode}")[:200]
         if ok:
-            self._pmode_applied, self._pmode_apply_error = eff_pmode, ""
+            decky.logger.info("Разовый сброс pmode NPU -> default: применён")
         else:
-            self._pmode_applied, self._pmode_apply_error = "", err
+            decky.logger.warning(f"Разовый сброс pmode NPU -> default не удался ({err}); продолжаем")
+        # Маркер пишется при любом результате: сброс одноразовый (best-effort миграция).
+        try:
+            self._atomic_write_text(marker, "")
+        except OSError as exc:
+            decky.logger.warning(f"Не удалось записать marker сброса pmode {marker}: {exc}")
 
     def _start_daemon(self, model_path: Optional[str] = None) -> None:
         """Запуск демона: файл модели есть → --model <путь> --sock; файла нет → warning +
@@ -1062,14 +955,9 @@ class Plugin:
     async def get_state(self, app_id: str = "", app_name: str = "") -> Dict[str, Any]:
         tel = self._read_live_telemetry()
         cur = self._detect_running_app(app_id, app_name, telemetry=tel)
-        # Питание читаем один раз на poll: и для автосброса Турбо, и для ответа (§0.5).
-        # Порядок: сначала сброс при отключении шнура, затем автвыбор Турбо при
-        # событии «батарея → сеть» (09.12.2026), затем фиксация статуса для
-        # детекции перехода на следующем poll.
+        # Питание читаем один раз на poll для ответа (§0.5; read-only — без гейтинга и
+        # автосбросов: pmode-машина плагина v1 удалена, 10.12.2026).
         ac_online = self._read_ac_online()
-        self._reset_turbo_offline(cur, ac_online)
-        self._auto_turbo_on_ac(cur, ac_online)
-        self._last_ac_online = ac_online
         eff = dict(self._state)
         if cur["use_per_game"]:
             pg = self._state["per_game"][cur["app_id"]]
@@ -1079,15 +967,12 @@ class Plugin:
 
         eff_profile = _normalize_profile(eff.get("profile") or DEFAULT_PROFILE)
         eff_model = PROFILE_MODEL_FILE[eff_profile]
-        eff_pmode = str(eff.get("npu_pmode") or "default")
         self._sync_daemon_to_effective(bool(eff["enabled"]), eff_model)
-        self._sync_npu_pmode(cur["app_id"], eff_pmode)
         # Ответ строится ЯВНО (без spread): внутренний per_game в ответ не попадает (§0.5)
         return {
             "enabled": bool(eff["enabled"]),
             "global_inject": bool(self._state["global_inject"]),
             "profile": eff_profile,
-            "npu_pmode": eff_pmode,
             "npu_duty_mode": str(eff.get("npu_duty_mode", DEFAULT_NPU_DUTY_MODE)),
             "pacing_mode": str(eff["pacing_mode"]),
             "res_gain": float(eff["res_gain"]),
@@ -1104,12 +989,9 @@ class Plugin:
             "launch_option": f"{self.base_dir}/bin/autosr-launch %command%",
             "active_model": eff_model,
             "model_file_missing": not (self.model_dir / eff_model).is_file(),
-            "npu_pmodes": list(VALID_PMODES),
             "npu_duty_modes": list(VALID_NPU_DUTY_MODES),
             "ac_online": ac_online,
             "xrt_smi": self._probe_xrt_smi(),
-            "npu_pmode_applied": self._pmode_applied,
-            "npu_pmode_error": self._pmode_apply_error,
             "telemetry": tel,
             "lsfg_conflict": self._check_lsfg_wsi_conflict(),
             "lsfg_present": (self.user_home / ".lsfg").exists()
@@ -1126,12 +1008,11 @@ class Plugin:
         if use_per_game:
             if aid not in per_game:
                 # npu_duty_mode сознательно НЕ досеиваем: нет ключа -> наследуем глобальное
-                # значение (§0.4; аналогично поведению пер-игрового npu_pmode при загрузке state).
+                # значение (§0.4).
                 per_game[aid] = {
                     "name": str(app_name or f"AppID {aid}"),
                     "enabled": bool(self._state["enabled"]),
                     "profile": str(self._state["profile"]),
-                    "npu_pmode": str(self._state["npu_pmode"]),
                     "pacing_mode": str(self._state["pacing_mode"]),
                     "res_gain": float(self._state["res_gain"]),
                     "sharpness": float(self._state["sharpness"]),
@@ -1196,11 +1077,12 @@ class Plugin:
         return await self.get_state(app_id)
 
     async def set_npu_duty_mode(self, mode: str, app_id: str = "") -> Dict[str, Any]:
-        """Режим доли кадров NPU (full/3q/half): сокращение занятости NPU возвращает FPS
-        (duty-закон: overhead ≈ 4.7 мс × duty). В отличие от set_npu_pmode — БЕЗ перезапуска
-        демона и БЕЗ гейтинга: слой перечитывает значение из live cfg «на горячую» (атомик
-        cfg_npu_duty_mode, housekeeping-пот); смена режима на лету ретайрита слотов не требует. Первый кадр после
-        смены режима рендерится без READY (use_cur_only_ds) — существующая ветка слоя."""
+        """Режим доли кадров NPU («100»/«66»/«50»): сокращение занятости NPU возвращает FPS
+        (duty-закон: overhead ≈ 4.7 мс × duty). Смена режима — БЕЗ перезапуска демона и БЕЗ
+        гейтинга: слой перечитывает значение из live cfg «на горячую» (атомик cfg_npu_duty_mode,
+        housekeeping-поток); смена режима на лету ретайрита слотов не требует. Skip-кадры идут
+        полным байпасом (presented-кадр = оригинальный кадр игры); первый кадр fid=1 получает
+        джобу при любом режиме (1 % 3 != 0, 1 % 2 != 0)."""
         if mode not in VALID_NPU_DUTY_MODES:
             raise ValueError(f"Unsupported npu_duty_mode '{mode}', expected one of {VALID_NPU_DUTY_MODES}")
         tgt = self._target_cfg(app_id)
@@ -1230,30 +1112,6 @@ class Plugin:
             self.capture_dir.mkdir(parents=True, exist_ok=True)
         self._save_state_and_live_cfg()
         return await self.get_state()
-
-    async def set_npu_pmode(self, pmode: str, app_id: str = "") -> Dict[str, Any]:
-        if pmode not in VALID_PMODES:
-            raise ValueError(f"Unsupported pmode '{pmode}', expected one of {VALID_PMODES}")
-        # Гейтинг Турбо на бэкенде (09.12.2026): от батареи выбор запрещён — UI не
-        # показывает остановку, а прямой вызов RPC отбивается. None (нет sysfs) не
-        # ограничивает. Автосброс при отключении шнура — _reset_turbo_offline.
-        if pmode == "turbo" and self._read_ac_online() is False:
-            raise ValueError("turbo requires AC power (device is on battery)")
-        tgt = self._target_cfg(app_id)
-        tgt["npu_pmode"] = pmode
-        self._save_state_and_live_cfg()
-        # НЕМЕДЛЕННЫЙ проб применения: минует debounce И _pmode_last_attempted
-        # (явное действие пользователя = явная повторная попытка, §0.3.3)
-        probe = self._probe_xrt_smi(force=True)
-        if probe["available"]:
-            ok, err = self._apply_npu_pmode(pmode)
-            self._pmode_last_attempted = pmode
-            if ok:
-                self._pmode_applied, self._pmode_apply_error = pmode, ""
-            else:
-                self._pmode_applied, self._pmode_apply_error = "", err
-        self._pmode_stable_count = 0
-        return await self.get_state(app_id)
 
     # ------------------------------------------------------------------
     # Установка xrt-smi в один клик (вкладка «Главная», секция «Масштабирование», если утилита отсутствует)
@@ -1358,7 +1216,10 @@ class Plugin:
         if rc == 0:
             probe = self._probe_xrt_smi(force=True)
             if probe.get("available"):
-                msg = "xrt-smi успешно установлена! Режим мощности NPU теперь применяется."
+                # (текст 10.12.2026: прежнее обещание «применяется режим мощности NPU»
+                #  удалено — соответствующая машина удалена; xrt-smi нужна для разового
+                #  сброса аппаратного режима в default и диагностики)
+                msg = "xrt-smi успешно установлена!"
                 prog, stg = 100, "Готово"
             else:
                 msg = ("Инсталлятор завершён (rc=0), но xrt-smi всё ещё недоступна: "
@@ -1463,15 +1324,11 @@ class Plugin:
     async def reset_plugin_defaults(self, app_id: str = "", app_name: str = "") -> Dict[str, Any]:
         """Reset all Linux Auto SR global and per-game settings back to factory defaults."""
         prev_cap = int(self._state.get("capture_id", 0))
-        self._state = _default_global_state()   # model=DEFAULT_MODEL, npu_pmode="default", per_game={}, ...
+        self._state = _default_global_state()   # model=DEFAULT_MODEL, per_game={}, ...
         self._state["capture_id"] = prev_cap    # capture_id сохраняем (как и прежде)
         self._write_implicit_layer_manifest(bool(self._state["global_inject"]))
         # per_game пуст -> _write_per_game_cfg_files удалит все per_game/*.cfg
         self._save_state_and_live_cfg()
-        # свежий цикл debounce; _pmode_last_attempted НЕ сбрасываем (анти-спам, §A.9):
-        # pmode "default" применится sync-механизмом следующего get_state, если он отличается
-        # от последнего пробованного значения
-        self._pmode_last_observed, self._pmode_stable_count = ("", ""), 0
         if self._state["enabled"]:
             self._start_daemon()   # дефолтная модель (model_path=None -> глобальный state)
         return await self.get_state(app_id, app_name)
@@ -1495,18 +1352,13 @@ class Plugin:
     async def _main(self) -> None:
         self._save_state_and_live_cfg()
         self._write_implicit_layer_manifest(bool(self._state["global_inject"]))
-        # Самовосстановление глобального npu_pmode после перезагрузки устройства
-        # (pmode не персиститится — допущение спеки §8.2; force-проба + немедленное применение)
-        probe = self._probe_xrt_smi(force=True)
-        if probe["available"]:
-            eff_pmode = str(self._state.get("npu_pmode") or "default")
-            ok, err = self._apply_npu_pmode(eff_pmode)
-            self._pmode_last_attempted = eff_pmode
-            if ok:
-                self._pmode_applied, self._pmode_apply_error = eff_pmode, ""
-            else:
-                self._pmode_applied, self._pmode_apply_error = "", err
-        self._pmode_last_observed, self._pmode_stable_count = ("", ""), 0
+        # Одноразовый сброс аппаратного pmode NPU -> default (миграция с pmode-машины плагина
+        # v1): best-effort в отдельном потоке — старт не блокирует. ВАЖНО: строго ДО запуска
+        # демона — демон держит активную hwctx-сессию, а драйвер отказывает в смене pmode при
+        # активной сессии (прецедент v1: «Can not set turbo when there is active hwctx»);
+        # маркер пишется при любом результате, поэтому неудачный сброс иначе не повторился бы.
+        # Порядок проверен старой машиной v1: probe/применение pmode -> затем запуск демона.
+        await asyncio.to_thread(self._reset_pmode_default_once)
         if self._state["enabled"]:
             self._start_daemon()
         decky.logger.info("Linux Auto SR Decky plugin initialized (720p -> 1080p XDNA 2 NPU, Per-Game & 10-bit SDR ready)")

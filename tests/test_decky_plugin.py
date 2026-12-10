@@ -1,7 +1,7 @@
 """Unit tests for the Decky Loader 3.x plugin backend (deployment/decky_plugin/main.py)
 and live decky_live.cfg / implicit Vulkan layer manifest generation.
 
-Контракт: две модели (профили) quality/perf + pmode + установка xrt-smi в один клик.
+Контракт: две модели (профили) quality/perf + установка xrt-smi в один клик.
 """
 
 import asyncio
@@ -58,11 +58,11 @@ def test_decky_plugin_metadata_and_frontend_files_exist():
     # строки и в \uXXXX-escaped-виде (см. _decode_js_escapes).
     dist_txt = _decode_js_escapes((DECKY_DIR / "dist/index.js").read_text(encoding="utf-8"))
     for label, txt in (("src/index.tsx", src_txt), ("dist/index.js", dist_txt)):
-        # Текущий контракт: set_profile + pmode + one-click установка xrt-smi + 3 заголовка вкладок
-        # (вкладка «Режим NPU» удалена 09.12.2026: статус применения больше не показывается,
-        # ошибка применения — плашкой над слайдером NPU на вкладке «Главная»)
+        # Текущий контракт: set_profile + one-click установка xrt-smi + 3 заголовка вкладок
+        # (вкладка «Режим NPU» удалена 09.12.2026; pmode-машина плагина v1 удалена
+        # 10.12.2026 — set_npu_pmode и его плашки из контракта исчезли)
         assert "set_profile" in txt, f"Expected 'set_profile' in {label}"
-        assert "set_npu_pmode" in txt, f"Expected 'set_npu_pmode' in {label}"
+        assert "set_npu_pmode" not in txt, f"Stale 'set_npu_pmode' in {label}"
         assert "install_xrt_smi" in txt, f"Expected 'install_xrt_smi' in {label}"
         assert "get_xrt_install_status" in txt, f"Expected 'get_xrt_install_status' in {label}"
         assert "Главная" in txt, f"Expected tab title 'Главная' in {label}"
@@ -70,17 +70,19 @@ def test_decky_plugin_metadata_and_frontend_files_exist():
         assert "Режим NPU" not in txt, f"Stale 'Режим NPU' tab in {label}"
         assert "Применён режим" not in txt, f"Stale pmode success plate in {label}"
         assert "Ожидание применения" not in txt, f"Stale pmode idle plate in {label}"
-        assert "Не удалось применить режим NPU" in txt, f"Missing pmode error plate in {label}"
+        assert "Не удалось применить режим NPU" not in txt, f"Stale pmode error plate in {label}"
         assert "Установить xrt-smi в один клик" in txt, f"Missing xrt-smi install button in {label}"
         assert "Обработка активна" not in txt, f"Stale 'Включить' toggle description in {label}"
         assert "Дополнительно" in txt, f"Expected tab title 'Дополнительно' in {label}"
-        # Переименованный раздел мощности NPU (08.12.2026): «Профиль производительности NPU»
-        assert "Профиль производительности NPU" in txt, f"Expected NPU perf-profile title in {label}"
+        # Раздел pmode «Профиль производительности NPU» удалён вместе с машиной pmode
+        # (10.12.2026); слайдер доли кадров NPU — «Обработка кадров NPU» в секции «Масштабирование»
+        assert "Профиль производительности NPU" not in txt, f"Stale NPU perf-profile title in {label}"
         assert "Режим мощности NPU" not in txt, f"Stale 'Режим мощности NPU' title in {label}"
         # Убранная информация про усечение 2^-9 в заголовке профилей моделей
         assert "усечение 2^-9" not in txt, f"Stale truncation info in {label}"
-        # Турбо некликабелен без сети: фронт читает ac_online и вешает disabled
-        assert "ac_online" in txt, f"Expected 'ac_online' usage in {label}"
+        # (ассерт «ac_online» в txt удалён 10.12.2026: гейтинг Турбо по питанию удалён,
+        #  фронт больше не использует ac_online как значение; поле ответа бэкенда
+        #  покрыто test_decky_ac_online_detection)
         # CSS-фиксы слайдеров (08.12.2026): кламп трека по колонке + слот значения
         assert "SliderControlPanelGroup" in txt, f"Missing slider clamp rule in {label}"
         assert "max-content" in txt, f"Missing slider value-slot rule in {label}"
@@ -92,14 +94,11 @@ def test_decky_plugin_metadata_and_frontend_files_exist():
         # Резкость: читаемая формулировка вместо «резкость против звона» (08.12.2026)
         assert "Резкость против звона" not in txt, f"Stale sharpness label in {label}"
         assert "Резкость изображения" in txt, f"Missing sharpness label in {label}"
-        # NPU: слайдер переехал на вкладку «Главная», имена режимов — иконки (09.12.2026)
+        # NPU: слайдер переехал на вкладку «Главная» (09.12.2026)
         assert "Мощность NPU" not in txt, f"Stale NPU slider label in {label}"
-        assert "⚡" in txt, f"Missing NPU notch icons in {label}"
         assert "Масштабирование" in txt, f"Missing scaling section title in {label}"
-        # Укрупнение иконок NPU: обёртка-класс + scoped-правило (09.12.2026)
-        assert "autosr-npu-slider" in txt, f"Missing NPU slider icon wrapper in {label}"
-        # Турбо: автовыбор при подключении питания — в описании режима (09.12.2026)
-        assert "выбирается автоматически" in txt, f"Missing turbo auto-select note in {label}"
+        # Класс-обёртка иконок NPU удалён вместе с pmode-слайдером v1 (10.12.2026)
+        assert "autosr-npu-slider" not in txt, f"Stale NPU slider icon wrapper in {label}"
         # Плашка «Применяется для игры» убрана: тогл per-game вынесен над вкладками (09.12.2026)
         assert "Применяется для игры" not in txt, f"Stale scope plate in {label}"
         # Плашки/статус: border-box, иначе width:100% выступает за колонку вправо
@@ -142,12 +141,13 @@ def test_decky_plugin_backend_state_live_cfg_and_implicit_manifest(tmp_path: Pat
         assert "faugus_flatpak_installed" not in st
         assert "per_game" not in st
 
-        # Контракт pmode с честной деградацией без xrt-smi
-        assert st["npu_pmode"] == "default"
-        assert st["npu_pmodes"] == ["default", "powersaver", "balanced", "performance", "turbo"]
+        # Честная деградация без xrt-smi (pmode-машина плагина v1 удалена 10.12.2026:
+        # полей npu_pmode/npu_pmodes/npu_pmode_applied/npu_pmode_error в ответе нет)
+        assert "npu_pmode" not in st
+        assert "npu_pmodes" not in st
+        assert "npu_pmode_applied" not in st
+        assert "npu_pmode_error" not in st
         assert st["xrt_smi"]["available"] is False
-        assert st["npu_pmode_applied"] == ""
-        assert st["npu_pmode_error"] == ""
 
         # Дефолтный режим Decky — глобальный, без аргументов запуска
         m_global = json.loads(plugin.implicit_layer_json.read_text())
@@ -347,31 +347,20 @@ def test_decky_per_game_profiles_and_reset_defaults(tmp_path: Path, monkeypatch)
         assert "sharpness=0.200" in pg_cfg
         assert "profile=" not in pg_cfg
 
-        # Пер-игровой pmode хранится в пер-игровой зоне; глобальная зона не тронута
-        st = await plugin.set_npu_pmode("turbo", "3483510")
-        assert st["npu_pmode"] == "turbo"
-        assert plugin._state["per_game"]["3483510"]["npu_pmode"] == "turbo"
-        with pytest.raises(ValueError):
-            await plugin.set_npu_pmode("TURBO")
-        with pytest.raises(ValueError):
-            await plugin.set_npu_pmode("")
-
         # Глобальные значения должны остаться нетронутыми!
         st_global = await plugin.get_state()
         assert st_global["enabled"] is True
         assert st_global["profile"] == "quality"
         assert st_global["active_model"] == DEFAULT_MODEL
-        assert st_global["npu_pmode"] == "default"
         assert st_global["sharpness"] == 0.0
 
-        # Сброс к дефолтам чистит пер-игровые конфиги и восстанавливает profile/pmode
+        # Сброс к дефолтам чистит пер-игровые конфиги и восстанавливает profile
         st_reset = await plugin.reset_plugin_defaults("3483510", "The Adventures of Elliot")
         assert st_reset["per_game_count"] == 0
         assert st_reset["current_app"]["use_per_game"] is False
         assert not (base_dir / "run" / "per_game" / "app_3483510.cfg").exists()
         assert st_reset["profile"] == "quality"
         assert st_reset["active_model"] == DEFAULT_MODEL
-        assert st_reset["npu_pmode"] == "default"
 
     asyncio.run(_run())
 
@@ -385,7 +374,6 @@ def test_decky_profile_migration_from_legacy_and_model_keys(tmp_path: Path, monk
     assert mod.VALID_PROFILES == ("quality", "perf")
     assert mod.PROFILE_MODEL_FILE == {"quality": DEFAULT_MODEL, "perf": PERF_MODEL}
     assert mod.DEFAULT_MODEL == DEFAULT_MODEL
-    assert mod.VALID_PMODES == ("default", "powersaver", "balanced", "performance", "turbo")
 
     Plugin = mod.Plugin
     base_dir = tmp_path / "Linux-Auto-SR"
@@ -409,7 +397,6 @@ def test_decky_profile_migration_from_legacy_and_model_keys(tmp_path: Path, monk
         st = await plugin.get_state()
         assert st["profile"] == "quality"      # xax60 -> quality
         assert st["active_model"] == DEFAULT_MODEL
-        assert st["npu_pmode"] == "default"
         assert st["enabled"] is False
         assert "model" not in st               # ключ эпохи model не протекает
 
@@ -461,7 +448,6 @@ def test_decky_profile_migration_from_legacy_and_model_keys(tmp_path: Path, monk
         plugin3 = Plugin(base_dir=base_dir, user_home=user_home, manage_processes=False)
         st3 = await plugin3.get_state()
         assert st3["profile"] == "perf"
-        assert st3["npu_pmode"] == "default"
         assert "model" not in st3
 
     asyncio.run(_run())
@@ -626,56 +612,6 @@ def test_decky_ac_online_detection(tmp_path: Path, monkeypatch):
     asyncio.run(_run())
 
 
-def test_decky_turbo_auto_reset_offline(tmp_path: Path, monkeypatch):
-    """Автосброс Турбо при отключении шнура (08.12.2026): глобальная область и
-    per-game-область; при питание есть (True) или sysfs нет (None) — сброса нет."""
-    monkeypatch.setattr("shutil.which", lambda name: None)
-    spec = importlib.util.spec_from_file_location("decky_autosr_main", DECKY_DIR / "main.py")
-    assert spec is not None and spec.loader is not None
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    Plugin = mod.Plugin
-    plugin = Plugin(base_dir=tmp_path / "Linux-Auto-SR", user_home=tmp_path / "home",
-                    manage_processes=False)
-
-    # Глобальная область: turbo + без сети → performance, сохранено на диск
-    plugin._state["npu_pmode"] = "turbo"
-    cur_global = {"app_id": "", "use_per_game": False}
-    assert plugin._reset_turbo_offline(cur_global, False) is True
-    assert plugin._state["npu_pmode"] == "performance"
-    saved = json.loads(plugin.state_path.read_text())
-    assert saved["npu_pmode"] == "performance"
-
-    # Питание есть / sysfs нет — сброса нет
-    plugin._state["npu_pmode"] = "turbo"
-    assert plugin._reset_turbo_offline(cur_global, True) is False
-    assert plugin._state["npu_pmode"] == "turbo"
-    assert plugin._reset_turbo_offline(cur_global, None) is False
-    assert plugin._state["npu_pmode"] == "turbo"
-
-    # Per-game: сбрасывается запись только текущей игры
-    plugin._state["per_game"]["777"] = {"npu_pmode": "turbo"}
-    plugin._state["per_game"]["888"] = {"npu_pmode": "turbo"}
-    cur_pg = {"app_id": "777", "use_per_game": True}
-    assert plugin._reset_turbo_offline(cur_pg, False) is True
-    assert plugin._state["per_game"]["777"]["npu_pmode"] == "performance"
-    assert plugin._state["per_game"]["888"]["npu_pmode"] == "turbo"
-
-    # Интеграция get_state: без сети + turbo → в ответе performance
-    plugin._state["per_game"]["777"] = {"npu_pmode": "turbo"}
-    monkeypatch.setattr(plugin, "_read_ac_online", lambda: False)
-    monkeypatch.setattr(
-        plugin, "_detect_running_app",
-        lambda *a, **kw: {"app_id": "777", "app_name": "X", "use_per_game": True},
-    )
-
-    async def _run():
-        await plugin._main()
-        st = await plugin.get_state(app_id="777")
-        assert st["npu_pmode"] == "performance"
-        assert st["ac_online"] is False
-
-    asyncio.run(_run())
 
 
 def test_decky_overlay_offset_clamp_and_live_cfg(tmp_path: Path, monkeypatch):
@@ -729,71 +665,3 @@ def test_decky_overlay_offset_persistence(tmp_path: Path, monkeypatch):
         assert st["overlay_y"] == 200
 
     asyncio.run(_run2())
-
-
-def test_decky_pmode_apply_error_priority(tmp_path: Path, monkeypatch):
-    """Настоящая причина драйвера важнее шума прямого фолбэка (09.12.2026):
-    sudo-попытка даёт EINVAL со строкой «[xrt-smi] ERROR», прямой — EAGAIN
-    «Resource temporarily unavailable»; в ответе обязана быть первая."""
-    monkeypatch.setattr("shutil.which", lambda name: None)
-    Plugin = _load_plugin_cls()
-    plugin = Plugin(base_dir=tmp_path / "Linux-Auto-SR", user_home=tmp_path / "home", manage_processes=False)
-
-    class _R:
-        def __init__(self, rc: int, err: str) -> None:
-            self.returncode = rc
-            self.stderr = err
-            self.stdout = ""
-
-    calls = []
-
-    def fake_run(cmd, **kw):
-        calls.append(list(cmd))
-        if cmd[0] == "sudo":
-            return _R(1, "[xrt-smi] ERROR: DRM_IOCTL_AMDXDNA_SET_STATE IOCTL failed (err=-22): Invalid argument\n")
-        return _R(1, "Failed to mmap device: Resource temporarily unavailable\n")
-
-    monkeypatch.setattr("subprocess.run", fake_run)
-    plugin._xrt_smi_cache = {"available": True, "path": "/xrt-smi", "error": ""}
-
-    ok, err = plugin._apply_npu_pmode("performance")
-    assert ok is False
-    assert "err=-22" in err
-    assert "unavailable" not in err
-    assert calls[0][0] == "sudo"
-
-
-def test_decky_turbo_ac_gate_and_auto_select(tmp_path: Path, monkeypatch):
-    """Гейтинг Турбо по питанию (09.12.2026): от батареи выбор отбивается бэкендом,
-    на событие «батарея → сеть» турбо выбирается автоматически, при отключении шнура
-    автосбрасывается в performance."""
-    monkeypatch.setattr("shutil.which", lambda name: None)
-    Plugin = _load_plugin_cls()
-    plugin = Plugin(base_dir=tmp_path / "Linux-Auto-SR", user_home=tmp_path / "home", manage_processes=False)
-    ac = {"v": None}
-    monkeypatch.setattr(plugin, "_read_ac_online", lambda: ac["v"])
-
-    async def _run():
-        await plugin._main()
-        # Первый poll при неизвестном статусе: автвыбор НЕ срабатывает (выбор пользователя)
-        ac["v"] = True
-        st = await plugin.get_state()
-        assert st["npu_pmode"] == "default"
-        # Отключение шнура: статус зафиксирован, pmode=default — сброс не нужен
-        ac["v"] = False
-        st = await plugin.get_state()
-        assert st["ac_online"] is False
-        # От батареи выбор турбо отбивается бэкендом (защита в глубину к UI-фильтру)
-        with pytest.raises(ValueError):
-            await plugin.set_npu_pmode("turbo")
-        # Событие «батарея → сеть»: турбо выбирается автоматически
-        ac["v"] = True
-        st = await plugin.get_state()
-        assert st["npu_pmode"] == "turbo"
-        assert plugin._state["npu_pmode"] == "turbo"
-        # Отключение шнура при турбо: автосброс в performance
-        ac["v"] = False
-        st = await plugin.get_state()
-        assert st["npu_pmode"] == "performance"
-
-    asyncio.run(_run())

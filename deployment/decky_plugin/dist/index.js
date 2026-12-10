@@ -87,7 +87,6 @@ const setUsePerGame = callable("set_use_per_game");
 const setEnabled = callable("set_enabled");
 const setGlobalInject = callable("set_global_inject");
 const setProfile = callable("set_profile");
-const setNpuPmode = callable("set_npu_pmode");
 const setNpuDutyMode = callable("set_npu_duty_mode");
 const setPacingMode = callable("set_pacing_mode");
 const setResGain = callable("set_res_gain");
@@ -115,24 +114,6 @@ const MODEL_TAB_ITEMS = [
         description: "свыше 60 FPS",
     },
 ];
-// Русские подписи режимов мощности NPU (статическая мапия; порядок списка задаёт бэкенд через st.npu_pmodes).
-const PMODE_LABELS = {
-    default: { label: "По умолчанию", description: "Система сама управляет питанием NPU. Рекомендуется." },
-    powersaver: { label: "Экономия энергии", description: "Минимальное потребление NPU; возможны снижение FPS и рост времени кадра." },
-    balanced: { label: "Сбалансированный", description: "Баланс между производительностью NPU и энергопотреблением." },
-    performance: { label: "Производительность", description: "Максимальная производительность NPU; выше энергопотребление." },
-    turbo: { label: "Турбо", description: "Требует подключения к сети питания: от батареи недоступен, при подключении шнура выбирается автоматически. При применении кратко останавливает демон NPU: драйвер не переключает Турбо при активной сессии." },
-};
-// Короткие иконки остановок слайдера NPU (текстовые имена не умещались под
-// треком, 09.12.2026): ⚙️ система, 🔋 экономия, ⚖️ баланс, 🚀 максимум, ⚡ турбо.
-// Имя выбранного режима — в начале description слайдера.
-const PMODE_NOTCH_LABELS = {
-    default: "⚙️",
-    powersaver: "🔋",
-    balanced: "⚖️",
-    performance: "🚀",
-    turbo: "⚡",
-};
 // Режимы выравнивания кадров: ключи бэкенда стабильны (auto / coherent_1f /
 // zero_lag, см. VALID_PACING_MODES), UI отображает их слайдером из трёх
 // остановок; описание выбранного режима показывается под слайдером (08.12.2026).
@@ -152,22 +133,23 @@ const PACING_MODE_LABELS = {
         description: "Приоритет минимальной задержки: кадр выводится сразу, не дожидаясь выравнивания; движущиеся участки доводятся маской движения по размытой яркости. Для соревновательных FPS, где задержка важнее стабильности картинки.",
     },
 };
-// Режимы доли кадров, апскеляемых NPU (ключ бэкенда npu_duty_mode: full / 3q / half,
-// default full; порядок списка задаёт бэкенд через st.npu_duty_modes). Подписи —
-// Plain language: что происходит с картинкой и FPS, без терминологии демона.
-const DUTY_ORDER = ["full", "3q", "half"];
+// Режимы доли кадров, апскеляемых NPU (ключ бэкенда npu_duty_mode: "100" / "66" / "50",
+// порядок списка задаёт бэкенд через st.npu_duty_modes). Ключи — проценты кадров,
+// идущих через NPU. Подписи — Plain language: что происходит с картинкой, без
+// терминологии демона.
+const DUTY_ORDER = ["100", "66", "50"];
 const DUTY_LABELS = {
-    full: {
-        label: "Полный",
-        description: "Каждый кадр обрабатывается нейросетью — максимальная детализация картинки. Базовая частота кадров. Рекомендуется.",
+    "100": {
+        label: "100%",
+        description: "Все кадры подвергаются NPU-апскейлу. Максимальное качество.",
     },
-    "3q": {
-        label: "3 из 4",
-        description: "Нейросеть обрабатывает 3 кадра из 4: каждый четвёртый кадр дорисовывается по предыдущему. Прибавка около 3–4 FPS. На спокойных и медленно движущихся сценах разница незаметна; в быстром движении детализация чуть ниже.",
+    "66": {
+        label: "66%",
+        description: "2/3 кадров подвергаются NPU-апскейлу. Едва заметное ухудшение качества ради чуть большей производительности.",
     },
-    half: {
-        label: "Половинный",
-        description: "Нейросеть обрабатывает каждый второй кадр, остальные дорисовываются по предыдущему. Прибавка около 7–8 FPS. На спокойных сценах незаметно; в быстром движении детализация заметно ниже.",
+    "50": {
+        label: "50%",
+        description: "Чуть ниже качество изображения и темпоральная стабильность в обмен на часть потерянной производительности.",
     },
 };
 // Стиль плашек (дизайн §0): нейтральная база + цветовые варианты.
@@ -188,20 +170,6 @@ const warnPlateStyle = {
     color: "#ffd6a5",
 };
 const WarnPlate = ({ children }) => (window.SP_REACT.createElement("div", { style: warnPlateStyle }, children));
-// Плашка ошибки применения pmode (09.12.2026): старая NPU-вкладка удалена,
-// статус больше не показывается; над слайдером «Профиль производительности NPU»
-// на вкладке «Главная» рендерится ТОЛЬКО ошибка (тот же WarnPlate, что и раньше).
-// Успешное применение/ожидание/недоступность xrt-smi — молчим (недоступность
-// покрывает подсказка-секция установки xrt-smi под слайдером).
-const PmodeErrorPlate = ({ st }) => {
-    if (!(st.xrt_smi.available && st.npu_pmode_error))
-        return null;
-    return (window.SP_REACT.createElement(DFL.PanelSectionRow, null,
-        window.SP_REACT.createElement(WarnPlate, null,
-            "\u26A0\uFE0F \u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043F\u0440\u0438\u043C\u0435\u043D\u0438\u0442\u044C \u0440\u0435\u0436\u0438\u043C NPU: ",
-            st.npu_pmode_error,
-            ". \u041D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0430 \u0441\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u0430 \u2014 \u043F\u043E\u0432\u0442\u043E\u0440\u043D\u0430\u044F \u043F\u043E\u043F\u044B\u0442\u043A\u0430 \u043F\u0440\u0438 \u0441\u043B\u0435\u0434\u0443\u044E\u0449\u0435\u043C \u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0438.")));
-};
 function readGamingModeRunningApp() {
     try {
         const running = typeof SteamUIStore !== "undefined" ? SteamUIStore?.MainRunningApp : undefined;
@@ -288,24 +256,11 @@ const Content = () => {
     // Тогл per-game показывается только при запущенной игре; над вкладками, поэтому
     // его высота вычитается из обёртки Tabs (см. autosr-tabs-wrap ниже).
     const showPerGameToggle = Boolean(curApp && curApp.app_id);
-    // Режимы мощности NPU для слайдера (порядок задаёт бэкенд через st.npu_pmodes).
-    // Турбо требует питания от сети: при явном «не в сети» остановка исключается из
-    // слайдера — тот же гейтинг, что у старого disabled ButtonItem (08.12.2026 →
-    // слайдер-схема 09.12.2026).
-    const npuModes = st.npu_pmodes && st.npu_pmodes.length
-        ? st.npu_pmodes
-        : ["default", "powersaver", "balanced", "performance", "turbo"];
-    const npuOrder = st.ac_online === false ? npuModes.filter((m) => m !== "turbo") : npuModes;
-    const npuIdx = npuOrder.indexOf(st.npu_pmode);
-    const npuValue = npuIdx >= 0 ? npuIdx : npuOrder.length - 1;
-    const npuMeta = PMODE_LABELS[npuOrder[npuValue]];
-    // Имя выбранного режима в начале description: индикаторы теперь иконки (09.12.2026).
-    const npuDesc = npuMeta ? `${npuMeta.label}: ${npuMeta.description}` : undefined;
     // Режимы доли кадров NPU для слайдера (порядок задаёт бэкенд через st.npu_duty_modes);
     // гейт «старый бэкенд»: без npu_duty_mode в стейте слайдер не рисуется.
     const dutyModes = st.npu_duty_modes && st.npu_duty_modes.length ? st.npu_duty_modes : [...DUTY_ORDER];
     const dutyIdx = dutyModes.indexOf(st.npu_duty_mode ?? "");
-    const dutyValue = dutyIdx >= 0 ? dutyIdx : 0; // неизвестное значение → «Полный» (защитный clamp)
+    const dutyValue = dutyIdx >= 0 ? dutyIdx : 0; // неизвестное значение → «100%» (защитный clamp)
     const dutyMeta = DUTY_LABELS[dutyModes[dutyValue]];
     const tel = st.telemetry;
     const statusPill = tel && tel.active && !tel.stale
@@ -363,15 +318,6 @@ const Content = () => {
                                 setSt({ ...st, pacing_mode: mode });
                                 setPacingMode(mode, activeAppId).then(setSt).catch(console.error);
                             } })),
-                    window.SP_REACT.createElement(PmodeErrorPlate, { st: st }),
-                    window.SP_REACT.createElement(DFL.PanelSectionRow, null,
-                        window.SP_REACT.createElement("div", { className: "autosr-npu-slider" },
-                            window.SP_REACT.createElement(DFL.SliderField, { label: "\u041F\u0440\u043E\u0444\u0438\u043B\u044C \u043F\u0440\u043E\u0438\u0437\u0432\u043E\u0434\u0438\u0442\u0435\u043B\u044C\u043D\u043E\u0441\u0442\u0438 NPU", description: npuDesc, value: npuValue, min: 0, max: npuOrder.length - 1, step: 1, showValue: false, notchCount: npuOrder.length, notchTicksVisible: true, notchLabels: npuOrder.map((m, i) => ({ notchIndex: i, label: PMODE_NOTCH_LABELS[m] || m })), onChange: (val) => {
-                                    const mode = npuOrder[Math.round(val)];
-                                    if (!mode || mode === st.npu_pmode)
-                                        return;
-                                    setNpuPmode(mode, activeAppId).then(setSt).catch(console.error);
-                                } }))),
                     st.npu_duty_mode !== undefined && (window.SP_REACT.createElement(DFL.PanelSectionRow, null,
                         window.SP_REACT.createElement(DFL.SliderField, { label: "\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u043A\u0430\u0434\u0440\u043E\u0432 NPU", description: dutyMeta ? `${dutyMeta.label}: ${dutyMeta.description}` : undefined, value: dutyValue, min: 0, max: dutyModes.length - 1, step: 1, showValue: false, notchCount: dutyModes.length, notchTicksVisible: true, notchLabels: dutyModes.map((m, i) => ({ notchIndex: i, label: DUTY_LABELS[m]?.label ?? m })), onChange: (val) => {
                                 const mode = dutyModes[Math.round(val)];
@@ -541,7 +487,7 @@ const Content = () => {
                             } }, "\u0412\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C \u0438\u0441\u0445\u043E\u0434\u043D\u044B\u0435 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438 Decky LSFG-VK"))))),
                 window.SP_REACT.createElement(DFL.PanelSection, { title: "\u0412\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435 \u0438 \u0441\u0431\u0440\u043E\u0441" },
                     window.SP_REACT.createElement(DFL.PanelSectionRow, null,
-                        window.SP_REACT.createElement(DFL.ButtonItem, { layout: "below", description: resetMsg || `Сбросить глобальные параметры, модель и режим NPU к значениям по умолчанию и удалить все индивидуальные настройки (настроено игр: ${st.per_game_count ?? 0})`, onClick: () => {
+                        window.SP_REACT.createElement(DFL.ButtonItem, { layout: "below", description: resetMsg || `Сбросить глобальные параметры и модель к значениям по умолчанию и удалить все индивидуальные настройки (настроено игр: ${st.per_game_count ?? 0})`, onClick: () => {
                                 const { appId, appName } = readGamingModeRunningApp();
                                 resetPluginDefaults(appId, appName)
                                     .then((next) => {
@@ -588,14 +534,6 @@ const Content = () => {
         .autosr-tabs-wrap div[aria-hidden="true"]:has(> span) {
           flex-shrink: 0;
           min-width: max-content;
-        }
-        /* Иконки профиля NPU чуть крупнее: CSS загрузчика делает notch-подписи
-           мелкими (10px, проверено в DOM 09.12.2026). Скоуп — только обёртка
-           NPU-слайдера; внутри SliderControlPanelGroup текста, кроме иконок,
-           нет (label/description/value — снаружи группы). */
-        .autosr-npu-slider [class*="SliderControlPanelGroup"] div {
-          font-size: 14px;
-          line-height: 1.2;
         }
       `),
         window.SP_REACT.createElement("div", { className: "autosr-tabs-wrap", style: {
